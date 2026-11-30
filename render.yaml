@@ -1,0 +1,19 @@
+# Blueprint Render : https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: bot-crypto-simulation
+    runtime: docker
+    rootDir: crypto-bot
+    plan: starter          # le plan gratuit s'endort et n'a pas de disque : le bot s'arrêterait
+    healthCheckPath: /api/sante
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false        # à saisir dans l'interface Render
+      - key: CODE_ADMIN
+        sync: false
+      - key: DOSSIER_DATA
+        value: /data
+    disk:
+      name: donnees
+      mountPath: /data
+      sizeGB: 1

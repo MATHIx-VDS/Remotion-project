@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="fr" class="bg-slate-950">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#020617">
+  <title>Bot crypto IA — Simulation</title>
+  <!-- Tailwind via CDN (aucune compilation nécessaire) -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    .chiffres { font-variant-numeric: tabular-nums; }
+    @keyframes pulse-rouge { 0%,100% { box-shadow: 0 0 0 0 rgba(239,68,68,.55); } 50% { box-shadow: 0 0 0 10px rgba(239,68,68,0); } }
+    .badge-pause { animation: pulse-rouge 1.6s infinite; }
+    .filtre[aria-pressed="true"] { background:#e2e8f0; color:#0f172a; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen pb-16">
+
+  <!-- Mention permanente : toujours visible, même en défilant -->
+  <div class="fixed top-0 inset-x-0 z-50 bg-amber-400 text-slate-950 text-center text-sm font-extrabold tracking-wide py-1.5 shadow-lg"
+       style="padding-top: max(0.375rem, env(safe-area-inset-top));">
+    ⚠️ SIMULATION – ARGENT FICTIF ⚠️
+  </div>
+
+  <main class="max-w-xl mx-auto px-4 pt-12 space-y-4">
+
+    <!-- Sélecteur direct / replay -->
+    <div class="flex items-center justify-between gap-2 text-xs">
+      <div class="inline-flex rounded-full bg-slate-800 p-1" role="group" aria-label="Source">
+        <button data-source="direct" class="btn-source px-3 py-1 rounded-full font-semibold">● Direct</button>
+        <button data-source="replay" class="btn-source px-3 py-1 rounded-full font-semibold">⏪ Replay</button>
+      </div>
+      <span id="mode-ia" class="text-slate-400 truncate"></span>
+    </div>
+
+    <!-- EN-TÊTE : valeur, performance, jour, pause -->
+    <section class="rounded-3xl bg-gradient-to-br from-slate-900 to-slate-800 p-5 shadow-xl ring-1 ring-white/5">
+      <div class="flex items-center justify-between">
+        <span id="jour" class="text-lg font-black tracking-tight text-sky-300">Jour –</span>
+        <span id="heure" class="text-xs text-slate-400 chiffres"></span>
+      </div>
+      <div class="mt-2 text-slate-400 text-sm">Valeur du portefeuille</div>
+      <div class="flex items-end gap-3 flex-wrap">
+        <div id="valeur" class="text-5xl font-black chiffres leading-none">–</div>
+        <div id="perf" class="text-xl font-bold chiffres mb-0.5">–</div>
+      </div>
+      <div id="depart" class="text-xs text-slate-500 mt-1"></div>
+
+      <div id="badge-pause" class="hidden mt-4 rounded-2xl bg-red-600 text-white p-3 badge-pause">
+        <div class="text-2xl font-black text-center tracking-wide">⛔ ACHATS EN PAUSE</div>
+        <ul id="pauses" class="mt-1 text-sm space-y-1"></ul>
+      </div>
+
+      <div id="positions" class="mt-4 grid grid-cols-1 gap-2"></div>
+    </section>
+
+    <!-- Bandeau replay -->
+    <section id="bloc-replay" class="hidden rounded-2xl bg-slate-900 p-4 ring-1 ring-violet-500/30 space-y-3">
+      <h2 class="font-bold text-violet-300">⏪ Mode replay</h2>
+      <div id="replay-statut" class="text-sm text-slate-300"></div>
+      <div class="h-2 rounded-full bg-slate-800 overflow-hidden"><div id="replay-barre" class="h-full bg-violet-400 transition-all" style="width:0%"></div></div>
+      <form id="form-replay" class="grid grid-cols-2 gap-2 text-sm">
+        <label class="col-span-1">Journée
+          <input id="replay-date" type="date" class="mt-1 w-full rounded-lg bg-slate-800 px-2 py-2">
+        </label>
+        <label class="col-span-1">Vitesse
+          <select id="replay-delai" class="mt-1 w-full rounded-lg bg-slate-800 px-2 py-2">
+            <option value="1">Lente (1 s / 15 min)</option>
+            <option value="0.3" selected>Normale (0,3 s)</option>
+            <option value="0">Max</option>
+          </select>
+        </label>
+        <label class="col-span-2 flex items-center gap-2"><input id="replay-sans-ia" type="checkbox" class="w-4 h-4"> IA de démo (gratuit, sans Claude)</label>
+        <input id="replay-code" type="password" placeholder="Code admin" class="hidden col-span-2 rounded-lg bg-slate-800 px-2 py-2">
+        <button class="col-span-1 rounded-lg bg-violet-500 font-bold py-2 text-slate-950" type="submit">▶ Lancer</button>
+        <button id="replay-stop" class="col-span-1 rounded-lg bg-slate-700 font-bold py-2" type="button">■ Arrêter</button>
+      </form>
+      <p class="text-xs text-slate-500">Rejoue une journée des 7 derniers jours au pas de 15 min. Les actus d'une journée ancienne peuvent manquer (flux RSS récents seulement) ; les baleines utilisent le relevé actuel.</p>
+    </section>
+
+    <!-- GRAPHIQUE -->
+    <section class="rounded-2xl bg-slate-900 p-4 ring-1 ring-white/5">
+      <h2 class="font-bold mb-2">Valeur du portefeuille dans le temps</h2>
+      <div id="graphique" class="relative h-52 select-none touch-none"></div>
+    </section>
+
+    <!-- ÉTAT DU MARCHÉ -->
+    <section class="rounded-2xl bg-slate-900 p-4 ring-1 ring-white/5 space-y-3">
+      <h2 class="font-bold">État du marché</h2>
+      <div id="prix" class="grid grid-cols-3 gap-2"></div>
+      <div>
+        <div class="flex justify-between text-sm"><span>Peur & Avidité</span><span id="fng-texte" class="font-bold chiffres">–</span></div>
+        <div class="relative mt-1 h-3 rounded-full" style="background: linear-gradient(90deg,#dc2626,#f59e0b 50%,#16a34a);">
+          <div id="fng-curseur" class="absolute -top-1 h-5 w-1.5 rounded bg-white ring-2 ring-slate-950" style="left:50%"></div>
+        </div>
+        <div class="flex justify-between text-[10px] text-slate-500 mt-0.5"><span>Peur extrême</span><span>Avidité extrême</span></div>
+      </div>
+      <div class="grid grid-cols-3 gap-2 text-center">
+        <div class="rounded-xl bg-slate-800 p-2"><div id="c-actus" class="text-2xl font-black chiffres">0</div><div class="text-[11px] text-slate-400">actus lues</div></div>
+        <div class="rounded-xl bg-slate-800 p-2"><div id="c-alertes" class="text-2xl font-black chiffres">0</div><div class="text-[11px] text-slate-400">alertes</div></div>
+        <div class="rounded-xl bg-slate-800 p-2"><div id="c-trades" class="text-2xl font-black chiffres">0</div><div class="text-[11px] text-slate-400">trades</div></div>
+      </div>
+    </section>
+
+    <!-- BALEINES -->
+    <section class="rounded-2xl bg-slate-900 p-4 ring-1 ring-white/5">
+      <h2 class="font-bold">🐋 Baleines <span class="text-xs font-normal text-slate-400">— top 30 Hyperliquid</span></h2>
+      <div id="baleines" class="mt-3 space-y-3"></div>
+    </section>
+
+    <!-- ACTUS ET BALEINES -->
+    <section class="rounded-2xl bg-slate-900 p-4 ring-1 ring-white/5">
+      <h2 class="font-bold">📰 Actus et baleines</h2>
+      <div id="resume-baleines" class="mt-1 text-xs text-slate-400"></div>
+      <div class="flex gap-2 mt-3 text-sm" role="group" aria-label="Filtrer les actus">
+        <button class="filtre px-3 py-1 rounded-full bg-slate-800" data-filtre="toutes" aria-pressed="true">Toutes</button>
+        <button class="filtre px-3 py-1 rounded-full bg-slate-800" data-filtre="alertes" aria-pressed="false">Alertes</button>
+        <button class="filtre px-3 py-1 rounded-full bg-slate-800" data-filtre="bot" aria-pressed="false">Cryptos du bot</button>
+      </div>
+      <ul id="actus" class="mt-3 space-y-2"></ul>
+    </section>
+
+    <!-- JOURNAL DES TRADES -->
+    <section class="rounded-2xl bg-slate-900 p-4 ring-1 ring-white/5">
+      <h2 class="font-bold">📒 Journal des trades</h2>
+      <ul id="trades" class="mt-3 space-y-2"></ul>
+      <details class="mt-4">
+        <summary class="text-sm text-slate-400 cursor-pointer">Dernières décisions de l'IA (y compris « rien » et refus)</summary>
+        <ul id="decisions" class="mt-2 space-y-2 text-sm"></ul>
+      </details>
+    </section>
+
+    <p class="text-center text-xs text-slate-500 pt-2">
+      Simulation pédagogique – argent fictif. Aucun ordre réel n'est passé. Ceci n'est pas un conseil en investissement.
+    </p>
+  </main>
+
+<script>
+// ===================================================================
+// Tableau de bord — interroge /api/etat et redessine la page.
+// ===================================================================
+const $ = (id) => document.getElementById(id);
+const eur = (v, d = 2) => (v ?? 0).toLocaleString("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d }) + " €";
+const pct = (v) => v == null ? "–" : (v > 0 ? "+" : "") + v.toLocaleString("fr-FR", { maximumFractionDigits: 2 }) + " %";
+const couleurSigne = (v) => v > 0 ? "text-emerald-400" : v < 0 ? "text-red-400" : "text-slate-300";
+const heure = (ts) => new Date(ts * 1000).toLocaleString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+const jourHeure = (ts) => new Date(ts * 1000).toLocaleString("fr-FR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+// Les titres d'actus viennent de flux RSS externes : on échappe TOUJOURS le HTML.
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const lienSur = (u) => /^https?:\/\//i.test(u || "") ? u : null;
+const prixFmt = (v) => v >= 1000 ? v.toLocaleString("fr-FR", { maximumFractionDigits: 0 }) : v.toLocaleString("fr-FR", { maximumFractionDigits: 2 });
+
+let source = new URLSearchParams(location.search).get("source") === "replay" ? "replay" : "direct";
+let filtre = "toutes";
+let dernier = null;
+
+// --- Sélecteurs -------------------------------------------------------
+document.querySelectorAll(".btn-source").forEach((b) => b.addEventListener("click", () => {
+  source = b.dataset.source;
+  history.replaceState(null, "", source === "replay" ? "?source=replay" : location.pathname);
+  rafraichir();
+}));
+document.querySelectorAll(".filtre").forEach((b) => b.addEventListener("click", () => {
+  filtre = b.dataset.filtre;
+  document.querySelectorAll(".filtre").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  if (dernier) dessinerActus(dernier.actus);
+}));
+
+// --- Rendu ------------------------------------------------------------
+function dessiner(d) {
+  dernier = d;
+  document.querySelectorAll(".btn-source").forEach((b) => {
+    const actif = b.dataset.source === source;
+    b.className = "btn-source px-3 py-1 rounded-full font-semibold " + (actif ? (source === "replay" ? "bg-violet-500 text-slate-950" : "bg-emerald-500 text-slate-950") : "text-slate-300");
+  });
+  $("mode-ia").textContent = "IA : " + (d.mode_ia === "demo" ? "démo (règles simples)" : d.mode_ia);
+
+  const pf = d.portefeuille;
+  $("jour").textContent = "Jour " + d.jour;
+  $("heure").textContent = (source === "replay" ? "Heure simulée " : "") + jourHeure(d.maintenant);
+  $("valeur").textContent = eur(pf.valeur_totale_eur);
+  $("perf").textContent = pct(pf.performance_depuis_depart_pct);
+  $("perf").className = "text-xl font-bold chiffres mb-0.5 " + couleurSigne(pf.performance_depuis_depart_pct);
+  $("depart").textContent = `Départ : ${eur(d.capital_depart, 0)} fictifs · Liquidités : ${eur(pf.liquidites_eur)}`;
+
+  // Badge pause
+  $("badge-pause").classList.toggle("hidden", !d.achats_en_pause);
+  $("pauses").innerHTML = d.pauses.map((p) => {
+    const min = Math.max(0, Math.round((p.fin - d.maintenant) / 60));
+    const cible = p.cible === "MARCHE" ? "Tout le marché" : p.cible;
+    return `<li><b>${esc(cible)}</b> · encore ${Math.floor(min / 60)} h ${String(min % 60).padStart(2, "0")} — ${esc(p.raison)}</li>`;
+  }).join("");
+
+  // Positions
+  $("positions").innerHTML = Object.entries(pf.positions).map(([c, p]) => `
+    <div class="flex items-center justify-between rounded-xl bg-slate-950/60 px-3 py-2 text-sm">
+      <span class="font-bold">${c}</span>
+      <span class="chiffres text-slate-300">${eur(p.valeur_eur)}</span>
+      <span class="chiffres font-bold ${couleurSigne(p.performance_pct)}">${pct(p.performance_pct)}</span>
+    </div>`).join("") || `<div class="text-sm text-slate-500">Aucune position ouverte : 100 % en liquidités.</div>`;
+
+  // Replay
+  $("bloc-replay").classList.toggle("hidden", source !== "replay");
+  const r = d.replay || {};
+  const libelles = { chargement: "Chargement des données…", en_cours: "En cours", termine: "Terminé", arrete: "Arrêté", erreur: "Erreur" };
+  $("replay-statut").textContent = r.statut ? `${libelles[r.statut] || r.statut} — journée du ${r.date} · ${r.progression ?? 0} %${r.message ? " · " + r.message : ""}` : "Aucun replay lancé pour l'instant.";
+  $("replay-barre").style.width = (r.progression || 0) + "%";
+  $("replay-code").classList.toggle("hidden", !d.code_admin_requis);
+
+  dessinerGraphique(d.historique, d.capital_depart);
+
+  // Marché
+  $("prix").innerHTML = ["BTC", "ETH", "SOL"].map((c) => {
+    const p = d.marche.prix[c];
+    return `<div class="rounded-xl bg-slate-800 p-2 text-center">
+      <div class="text-xs text-slate-400 font-bold">${c}</div>
+      <div class="font-black chiffres">${p ? prixFmt(p.eur) + " €" : "–"}</div>
+      <div class="text-xs font-bold chiffres ${couleurSigne(p?.variation_24h_pct)}">${p ? pct(p.variation_24h_pct) + " 24 h" : ""}</div>
+    </div>`;
+  }).join("");
+  const f = d.marche.peur_avidite;
+  $("fng-texte").textContent = f ? `${f.valeur} · ${f.libelle}` : "–";
+  $("fng-curseur").style.left = `calc(${f ? f.valeur : 50}% - 3px)`;
+  $("c-actus").textContent = d.marche.actus_lues;
+  $("c-alertes").textContent = d.marche.alertes;
+  $("c-trades").textContent = d.marche.trades;
+
+  // Baleines : une barre par crypto, vert = hausse, rouge = baisse
+  $("baleines").innerHTML = d.baleines.length ? d.baleines.map((b) => {
+    const h = b.pct_hausse;
+    const largeur = h == null ? 50 : h;
+    return `<div>
+      <div class="flex justify-between text-sm"><span class="font-bold">${b.crypto}</span>
+        <span class="chiffres text-slate-300">${h == null ? "aucune position" : `${h.toLocaleString("fr-FR")} % du volume à la hausse`}</span></div>
+      <div class="mt-1 flex h-5 rounded-md overflow-hidden gap-[2px] ${h == null ? "opacity-30" : ""}">
+        <div class="bg-emerald-500 rounded-l-md" style="width:${largeur}%"></div>
+        <div class="bg-red-500 rounded-r-md flex-1"></div>
+      </div>
+      <div class="flex justify-between text-xs mt-0.5 chiffres">
+        <span class="text-emerald-400">▲ ${b.nb_hausse} à la hausse</span>
+        <span class="text-red-400">${b.nb_baisse} à la baisse ▼</span>
+      </div></div>`;
+  }).join("") : `<div class="text-sm text-slate-500">En attente du premier relevé…</div>`;
+  $("resume-baleines").textContent = d.baleines.length ? "Baleines : " + d.baleines.map((b) =>
+    `${b.crypto} ${b.pct_hausse == null ? "–" : b.pct_hausse >= 50 ? "▲ " + b.pct_hausse + " %" : "▼ " + (100 - b.pct_hausse).toFixed(1) + " %"}`).join(" · ") : "";
+
+  dessinerActus(d.actus);
+
+  // Trades
+  $("trades").innerHTML = d.trades.map((t) => {
+    const achat = t.action === "ACHAT";
+    const stop = t.origine === "STOP_LOSS";
+    return `<li class="rounded-xl bg-slate-800 p-3">
+      <div class="flex items-center gap-2 text-sm">
+        <span class="px-2 py-0.5 rounded-md text-xs font-black ${stop ? "bg-orange-500 text-slate-950" : achat ? "bg-emerald-500 text-slate-950" : "bg-sky-400 text-slate-950"}">${stop ? "STOP-LOSS" : t.action}</span>
+        <b>${t.crypto}</b><span class="chiffres">${eur(t.montant_eur)}</span>
+        <span class="ml-auto text-xs text-slate-400 chiffres">${jourHeure(t.ts)}</span>
+      </div>
+      <div class="text-xs text-slate-400 mt-1 chiffres">à ${prixFmt(t.prix_eur)} € · frais ${eur(t.frais_eur)}${t.pnl_eur != null ? ` · <span class="${couleurSigne(t.pnl_eur)} font-bold">${t.pnl_eur > 0 ? "+" : ""}${eur(t.pnl_eur)}</span>` : ""}</div>
+      <div class="text-sm mt-1 italic text-slate-200">🤖 « ${esc(t.raison)} »</div>
+    </li>`;
+  }).join("") || `<li class="text-sm text-slate-500">Aucun trade pour l'instant. L'IA décide toutes les 15 minutes.</li>`;
+
+  const st = { EXECUTE: "✅ exécuté", AJUSTE: "✂️ ajusté", REFUSE: "🛑 refusé", RIEN: "⏸ rien" };
+  $("decisions").innerHTML = d.decisions.map((x) => `<li class="rounded-lg bg-slate-800 p-2">
+    <div class="flex gap-2 text-xs text-slate-400"><span class="chiffres">${jourHeure(x.ts)}</span><span>${st[x.statut] || x.statut}</span>
+      <span class="ml-auto font-bold text-slate-200">${esc(x.action)} ${x.action !== "RIEN" ? esc(x.crypto) + " " + eur(x.montant_eur) : ""}</span></div>
+    <div class="mt-1">${esc(x.raison)}</div>${x.detail ? `<div class="text-xs text-amber-300 mt-1">${esc(x.detail)}</div>` : ""}</li>`).join("")
+    || `<li class="text-slate-500">Aucune décision encore.</li>`;
+}
+
+function dessinerActus(actus) {
+  const bot = ["BTC", "ETH", "SOL", "MARCHE"];
+  const liste = actus.filter((a) => filtre === "toutes" || (filtre === "alertes" ? a.alerte : bot.includes(a.crypto)));
+  $("actus").innerHTML = liste.map((a) => {
+    const mauvaise = a.alerte && a.sentiment === "MAUVAISE";
+    const bonne = a.alerte && a.sentiment === "BONNE";
+    const cadre = mauvaise ? "ring-2 ring-red-500 bg-red-950/40" : bonne ? "ring-2 ring-emerald-500 bg-emerald-950/40" : "bg-slate-800";
+    const etiquette = a.crypto == null ? `<span class="text-slate-500">non analysée</span>`
+      : `<span class="font-bold">${a.crypto === "MARCHE" ? "MARCHÉ" : esc(a.crypto)}</span> · ${mauvaise ? "🔴 mauvaise" : bonne ? "🟢 bonne" : esc((a.sentiment || "").toLowerCase())}`;
+    const lien = lienSur(a.lien);
+    const titre = lien ? `<a href="${esc(lien)}" target="_blank" rel="noopener noreferrer" class="hover:underline">${esc(a.titre)}</a>` : esc(a.titre);
+    return `<li class="rounded-xl p-3 ${cadre}">
+      <div class="flex gap-2 text-[11px] text-slate-400"><span>${esc(a.source)}</span><span class="chiffres">${jourHeure(a.ts_pub)}</span><span class="ml-auto">${etiquette}</span></div>
+      <div class="text-sm mt-1 font-semibold leading-snug">${titre}</div>
+      ${a.resume_fr && a.resume_fr !== a.titre ? `<div class="text-xs text-slate-300 mt-1">${esc(a.resume_fr)}</div>` : ""}
+    </li>`;
+  }).join("") || `<li class="text-sm text-slate-500">Aucune actu dans ce filtre.</li>`;
+}
+
+// --- Graphique SVG (une série : la valeur du portefeuille) -------------
+function dessinerGraphique(points, depart) {
+  const boite = $("graphique");
+  const L = boite.clientWidth, H = boite.clientHeight;
+  if (points.length < 2) {
+    boite.innerHTML = `<div class="h-full grid place-items-center text-sm text-slate-500">Le graphique apparaîtra après quelques minutes.</div>`;
+    return;
+  }
+  const m = { g: 44, d: 8, h: 10, b: 22 };
+  const xs = points.map((p) => p[0]), ys = points.map((p) => p[1]);
+  let yMin = Math.min(...ys, depart), yMax = Math.max(...ys, depart);
+  const marge = Math.max((yMax - yMin) * 0.1, 0.5); yMin -= marge; yMax += marge;
+  const x = (t) => m.g + (t - xs[0]) / (xs.at(-1) - xs[0] || 1) * (L - m.g - m.d);
+  const y = (v) => m.h + (yMax - v) / (yMax - yMin) * (H - m.h - m.b);
+  const haut = ys.at(-1) >= depart;
+  const coul = haut ? "#34d399" : "#f87171";
+  const ligne = points.map((p, i) => `${i ? "L" : "M"}${x(p[0]).toFixed(1)},${y(p[1]).toFixed(1)}`).join("");
+  const aire = `${ligne}L${x(xs.at(-1)).toFixed(1)},${H - m.b}L${m.g},${H - m.b}Z`;
+  const ticks = [yMin + marge, (yMin + yMax) / 2, yMax - marge];
+  const tx = [xs[0], (xs[0] + xs.at(-1)) / 2, xs.at(-1)];
+  boite.innerHTML = `<svg width="${L}" height="${H}" role="img" aria-label="Valeur du portefeuille dans le temps">
+    <defs><linearGradient id="deg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${coul}" stop-opacity=".25"/><stop offset="1" stop-color="${coul}" stop-opacity="0"/></linearGradient></defs>
+    ${ticks.map((v) => `<line x1="${m.g}" x2="${L - m.d}" y1="${y(v)}" y2="${y(v)}" stroke="#1e293b"/><text x="${m.g - 6}" y="${y(v) + 4}" text-anchor="end" font-size="10" fill="#64748b">${v.toFixed(v < 1000 ? 1 : 0)}€</text>`).join("")}
+    <line x1="${m.g}" x2="${L - m.d}" y1="${y(depart)}" y2="${y(depart)}" stroke="#94a3b8" stroke-dasharray="3 4" stroke-width="1"/>
+    <text x="${L - m.d}" y="${y(depart) - 4}" text-anchor="end" font-size="10" fill="#94a3b8">départ</text>
+    ${tx.map((t, i) => `<text x="${x(t)}" y="${H - 6}" text-anchor="${["start", "middle", "end"][i]}" font-size="10" fill="#64748b">${jourHeure(t)}</text>`).join("")}
+    <path d="${aire}" fill="url(#deg)"/>
+    <path d="${ligne}" fill="none" stroke="${coul}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="${x(xs.at(-1))}" cy="${y(ys.at(-1))}" r="4" fill="${coul}" stroke="#0f172a" stroke-width="2"/>
+    <g id="curseur" style="display:none"><line id="cur-l" y1="${m.h}" y2="${H - m.b}" stroke="#cbd5e1" stroke-width="1"/><circle id="cur-p" r="4" fill="${coul}" stroke="#0f172a" stroke-width="2"/></g>
+  </svg><div id="infobulle" class="absolute pointer-events-none hidden rounded-lg bg-slate-100 text-slate-900 text-xs px-2 py-1 font-semibold chiffres shadow"></div>`;
+
+  // Survol / toucher : réticule + infobulle
+  const svg = boite.querySelector("svg"), cur = boite.querySelector("#curseur"), bulle = boite.querySelector("#infobulle");
+  const montrer = (cx) => {
+    const t = xs[0] + (cx - m.g) / (L - m.g - m.d) * (xs.at(-1) - xs[0]);
+    let i = 0; for (let k = 1; k < xs.length; k++) if (Math.abs(xs[k] - t) < Math.abs(xs[i] - t)) i = k;
+    const px = x(xs[i]), py = y(ys[i]);
+    cur.style.display = ""; boite.querySelector("#cur-l").setAttribute("x1", px); boite.querySelector("#cur-l").setAttribute("x2", px);
+    boite.querySelector("#cur-p").setAttribute("cx", px); boite.querySelector("#cur-p").setAttribute("cy", py);
+    bulle.innerHTML = `${jourHeure(xs[i])} · ${eur(ys[i])}`; bulle.classList.remove("hidden");
+    bulle.style.left = Math.min(Math.max(px - bulle.offsetWidth / 2, 0), L - bulle.offsetWidth) + "px"; bulle.style.top = "-4px";
+  };
+  const cacher = () => { cur.style.display = "none"; bulle.classList.add("hidden"); };
+  svg.addEventListener("pointermove", (e) => montrer(e.clientX - svg.getBoundingClientRect().left));
+  svg.addEventListener("pointerleave", cacher);
+}
+
+// --- Replay -------------------------------------------------------------
+const hier = new Date(Date.now() - 86400000);
+$("replay-date").value = hier.toISOString().slice(0, 10);
+$("replay-date").max = new Date().toISOString().slice(0, 10);
+$("replay-date").min = new Date(Date.now() - 6 * 86400000).toISOString().slice(0, 10);
+async function appelReplay(url, corps) {
+  const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corps) });
+  if (!r.ok) alert((await r.json().catch(() => ({}))).detail || "Erreur");
+  rafraichir();
+}
+$("form-replay").addEventListener("submit", (e) => {
+  e.preventDefault();
+  appelReplay("/api/replay", { date: $("replay-date").value, delai: parseFloat($("replay-delai").value), sans_ia: $("replay-sans-ia").checked, code: $("replay-code").value });
+});
+$("replay-stop").addEventListener("click", () => appelReplay("/api/replay/stop", { code: $("replay-code").value }));
+
+// --- Boucle de rafraîchissement ----------------------------------------
+async function rafraichir() {
+  try {
+    const r = await fetch(`/api/etat?source=${source}`);
+    if (r.ok) dessiner(await r.json());
+  } catch (e) { console.warn(e); }
+}
+async function boucle() {
+  await rafraichir();
+  // Plus rapide pendant un replay pour voir la journée défiler
+  setTimeout(boucle, source === "replay" && dernier?.replay_en_cours ? 1500 : 10000);
+}
+window.addEventListener("resize", () => dernier && dessinerGraphique(dernier.historique, dernier.capital_depart));
+boucle();
+</script>
+</body>
+</html>
