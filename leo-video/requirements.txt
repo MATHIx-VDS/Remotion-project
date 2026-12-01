@@ -1,0 +1,7 @@
+# Outils Python pour régénérer les voix et les bruitages (facultatif : les fichiers sont déjà dans public/)
+kokoro-onnx==0.6.1
+onnxruntime
+soundfile
+numpy
+huggingface_hub
+faster-whisper

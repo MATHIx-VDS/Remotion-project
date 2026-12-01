@@ -1,0 +1,30 @@
+{
+  "name": "leo-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Léo, le garçon dont la tête gonfle quand il ment — animation 3D 9:16 avec Remotion",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render Leo out/leo.mp4",
+    "apercu": "remotion still Leo out/apercu.png --frame=600",
+    "voix": "python scripts/voix.py",
+    "sons": "python scripts/sons.py",
+    "verifier": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource/luckiest-guy": "5.3.0",
+    "@fontsource/montserrat": "5.3.0",
+    "@react-three/fiber": "9.8.2",
+    "@remotion/cli": "4.0.548",
+    "@remotion/three": "4.0.548",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "remotion": "4.0.548",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "@types/three": "0.187.0",
+    "typescript": "7.0.2"
+  }
+}
