@@ -115,7 +115,7 @@ export const Scene2 = ({ scene }: P) => {
   let cam: Cam;
   if (p === 0) cam = { position: [3.0, 3.9, 9.5 - glisse(f, 0, blanc, 0, 1.5)], cible: [-0.6, 2.9, -4], fov: 42 };
   else if (p === 1) cam = { position: [0.3 + sx, 2.1 + sy, -1.9 + glisse(f, blanc, n07, 0, 0.4)], cible: [0, 2.0, 1.25], fov: 38 };
-  else if (p === 2) cam = { position: [3.4, 2.6, -2.0], cible: [0.5, 1.9, 1.0], fov: 40 };
+  else if (p === 2) cam = { position: [-2.3, 2.5, -2.4], cible: [0.5, 1.8, 0.9], fov: 42 };
   else cam = { position: [0.5, 1.1, -2.6], cible: [0, 2.7, 1.25], fov: 44 };
 
   // la prof passe du tableau au pupitre de Nina pour rendre la copie
