@@ -14,7 +14,7 @@ import { Plastique } from "./materiaux";
 export type Yeux = "normal" | "fuyants" | "choc" | "joie" | "etourdi" | "ferme";
 export type Bouche = "sourire" | "inquiet" | "o" | "grand_sourire" | "colere" | "neutre" | "crie";
 export type Sourcils = "neutre" | "inquiet" | "colere" | "hauts";
-export type Coiffure = "boucles" | "chignon" | "chauve" | "longs" | "court";
+export type Coiffure = "boucles" | "chignon" | "chauve" | "longs" | "court" | "carre";
 
 export type Tenue = {
   peau: string;
@@ -25,6 +25,7 @@ export type Tenue = {
   cheveux: string;
   coiffure: Coiffure;
   lunettes?: boolean;
+  lunettesSoleil?: boolean;
   cravate?: string;
 };
 
@@ -50,6 +51,8 @@ export type PropsPersonnage = {
   rotation?: [number, number, number];
   echelle?: number;
   assis?: boolean;
+  couleurCheveux?: string; // remplace la couleur de la tenue (cheveux qui changent de couleur)
+  lueurCheveux?: number; // 0 = normal, 1+ = les cheveux brillent
 };
 
 // ---------------------------------------------------------------------------
@@ -89,6 +92,48 @@ export const VOISIN: Tenue = {
   cheveux: "#3b2416",
   coiffure: "court",
 };
+export const NINA: Tenue = {
+  peau: "#f0bd93",
+  haut: "#1fb3a6",
+  bas: "#3a3f58",
+  chaussures: "#f4f4f4",
+  cheveux: "#4a2c1c",
+  coiffure: "carre",
+};
+export const THEO: Tenue = {
+  peau: "#d9a47a",
+  haut: "#e8433a",
+  bas: "#24262e",
+  chaussures: "#f4f4f4",
+  cheveux: "#f2c94c",
+  coiffure: "court",
+  lunettesSoleil: true,
+};
+export const FRERE: Tenue = {
+  peau: "#f0bd93",
+  haut: "#5aa9ff",
+  bas: "#4a6b2f",
+  chaussures: "#c0392b",
+  cheveux: "#3b2416",
+  coiffure: "court",
+};
+export const PROFESSEURE: Tenue = {
+  peau: "#f3c7a2",
+  haut: "#8e5bd6",
+  bas: "#4b4b5a",
+  chaussures: "#2a2020",
+  cheveux: "#b8b8c4",
+  coiffure: "chignon",
+  lunettes: true,
+};
+/** Élèves et villageois (variantes de couleurs) */
+export const FIGURANTS: Tenue[] = [
+  { peau: "#e9b894", haut: "#ffb347", bas: "#2f4f8f", chaussures: "#222", cheveux: "#1d1d1d", coiffure: "court" },
+  { peau: "#c98f65", haut: "#7ac74f", bas: "#3b3b4f", chaussures: "#eee", cheveux: "#2a1a14", coiffure: "longs" },
+  { peau: "#f7d1b0", haut: "#ff7eb3", bas: "#5b5b7a", chaussures: "#333", cheveux: "#d98c3a", coiffure: "carre" },
+  { peau: "#a8714a", haut: "#4fc3f7", bas: "#2b2b2b", chaussures: "#f2f2f2", cheveux: "#111", coiffure: "court" },
+  { peau: "#efc19a", haut: "#c0a0ff", bas: "#46506b", chaussures: "#333", cheveux: "#6b3e1f", coiffure: "chignon" },
+];
 export const FILLE: Tenue = {
   peau: "#f3c39c",
   haut: "#8e44d6",
@@ -290,8 +335,8 @@ const BOUCLES: [number, number, number, number][] = (() => {
   return l;
 })();
 
-const Cheveux = ({ tenue, r }: { tenue: Tenue; r: number }) => {
-  const mat = <Plastique color={tenue.cheveux} rugosite={0.55} />;
+const Cheveux = ({ tenue, r, couleur, lueur = 0 }: { tenue: Tenue; r: number; couleur?: string; lueur?: number }) => {
+  const mat = <Plastique color={couleur ?? tenue.cheveux} rugosite={0.55} lumiere={lueur} />;
   if (tenue.coiffure === "chauve") return null;
   if (tenue.coiffure === "boucles") {
     return (
@@ -317,6 +362,20 @@ const Cheveux = ({ tenue, r }: { tenue: Tenue; r: number }) => {
         <mesh position={surface(0, 0.62, -0.2, r, 0.12)} castShadow>
           <sphereGeometry args={[0.24, 20, 16]} />{mat}
         </mesh>
+      </group>
+    );
+  }
+  if (tenue.coiffure === "carre") {
+    // carré plongeant : calotte, frange droite, mèches jusqu'au menton, arrière
+    return (
+      <group>
+        <mesh position={surface(0, 0.52, -0.02, r, 0.05)} scale={[1.12, 0.2, 1.1]} castShadow><boxGeometry />{mat}</mesh>
+        <mesh position={surface(0, 0.43, 0.5, r, 0.06)} scale={[1.08, 0.24, 0.14]} castShadow><boxGeometry />{mat}</mesh>
+        <mesh position={[-0.56, 0.02, 0.02]} scale={[0.14, 0.95, 1.02]} castShadow><boxGeometry />{mat}</mesh>
+        <mesh position={[0.56, 0.02, 0.02]} scale={[0.14, 0.95, 1.02]} castShadow><boxGeometry />{mat}</mesh>
+        <mesh position={[-0.5, -0.38, 0.38]} scale={[0.22, 0.2, 0.3]} castShadow><boxGeometry />{mat}</mesh>
+        <mesh position={[0.5, -0.38, 0.38]} scale={[0.22, 0.2, 0.3]} castShadow><boxGeometry />{mat}</mesh>
+        <mesh position={[0, 0.0, -0.56]} scale={[1.14, 1.0, 0.14]} castShadow><boxGeometry />{mat}</mesh>
       </group>
     );
   }
@@ -364,6 +423,8 @@ export const Personnage = ({
   rotation = [0, 0, 0],
   echelle = 1,
   assis = false,
+  couleurCheveux,
+  lueurCheveux = 0,
 }: PropsPersonnage) => {
   const geoTete = useGeometrieTete();
   const r = rondeur ?? Math.min(0.9, 0.1 + Math.max(0, tete - 1) * 0.32);
@@ -422,7 +483,15 @@ export const Personnage = ({
             <Plastique color={tenue.peau} rugosite={0.32} lumiere={0.16} />
           </mesh>
           <Visage yeux={yeux} regard={regard} bouche={bouche} parle={parle} sourcils={sourcils} r={r} peau={tenue.peau} />
-          <Cheveux tenue={tenue} r={r} />
+          <Cheveux tenue={tenue} r={r} couleur={couleurCheveux} lueur={lueurCheveux} />
+          {tenue.lunettesSoleil && (
+            <group position={surface(0, 0.09, 0.5, r, 0.035)}>
+              {[-0.2, 0.2].map((x) => (
+                <mesh key={x} position={[x, 0, 0]}><boxGeometry args={[0.3, 0.17, 0.03]} /><meshStandardMaterial color="#0d0d12" roughness={0.15} metalness={0.3} /></mesh>
+              ))}
+              <mesh><boxGeometry args={[0.2, 0.04, 0.03]} /><meshStandardMaterial color="#0d0d12" /></mesh>
+            </group>
+          )}
           {tenue.lunettes && (
             <group position={surface(0, 0.07, 0.5, r, 0.03)}>
               {[-0.2, 0.2].map((x) => (

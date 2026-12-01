@@ -1,12 +1,15 @@
 import { Composition } from "remotion";
-import { DUREE, FPS, VideoLeo } from "./Video";
+import { DUREE as DUREE_LEO, FPS, VideoLeo } from "./leo/Video";
+import { DUREE as DUREE_NINA, VideoNina } from "./nina/Video";
 
-// Vidéo verticale 9:16 (1080 × 1920) pour TikTok
+// Vidéos verticales 9:16 (1080 × 1920) pour TikTok
 export const RemotionRoot = () => (
   <>
-    {/* Sans musique : ajoutez le son de votre choix dans TikTok */}
-    <Composition id="Leo" component={VideoLeo} durationInFrames={DUREE} fps={FPS} width={1080} height={1920} defaultProps={{ musique: false }} />
-    {/* Avec la petite musique synthétisée du projet */}
-    <Composition id="LeoAvecMusique" component={VideoLeo} durationInFrames={DUREE} fps={FPS} width={1080} height={1920} defaultProps={{ musique: true }} />
+    {/* Nina, la fille dont les cheveux changent de couleur selon ses émotions */}
+    <Composition id="Nina" component={VideoNina} durationInFrames={DUREE_NINA} fps={FPS} width={1080} height={1920} defaultProps={{ musique: false }} />
+    <Composition id="NinaAvecMusique" component={VideoNina} durationInFrames={DUREE_NINA} fps={FPS} width={1080} height={1920} defaultProps={{ musique: true }} />
+    {/* Léo, le garçon dont la tête gonfle quand il ment */}
+    <Composition id="Leo" component={VideoLeo} durationInFrames={DUREE_LEO} fps={FPS} width={1080} height={1920} defaultProps={{ musique: false }} />
+    <Composition id="LeoAvecMusique" component={VideoLeo} durationInFrames={DUREE_LEO} fps={FPS} width={1080} height={1920} defaultProps={{ musique: true }} />
   </>
 );

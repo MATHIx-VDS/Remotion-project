@@ -209,7 +209,56 @@ def musique(duree=50.0, bpm=118):
     return x * fondu
 
 
+# --- CHANGEMENT DE COULEUR : arpège magique qui monte ------------------------
+def magie(d=0.9):
+    x = np.zeros(int(d * SR))
+    for k, f in enumerate([880, 1109, 1319, 1760, 2217, 2637]):
+        dd = 0.45
+        c = np.sin(2 * np.pi * f * t(dd)) * np.exp(-t(dd) / 0.1) + 0.3 * np.sin(2 * np.pi * f * 3 * t(dd)) * np.exp(-t(dd) / 0.04)
+        i = int(k * 0.07 * SR)
+        x[i:i + len(c)] += c[: len(x) - i]
+    return x
+
+
+# --- BOUM BOUM : cœur qui bat ---------------------------------------------------
+def coeur(d=1.6):
+    x = np.zeros(int(d * SR))
+    for debut in [0.0, 0.22, 0.75, 0.97]:
+        dd = 0.25
+        c = np.sin(2 * np.pi * 62 * t(dd) * (1 - 0.6 * t(dd))) * np.exp(-t(dd) / 0.06)
+        i = int(debut * SR)
+        x[i:i + len(c)] += c
+    return x
+
+
+# --- VAPEUR : colère qui siffle -------------------------------------------------
+def vapeur(d=1.4):
+    tt = t(d)
+    b = bruit(len(tt))
+    b = b - passe_bas(b, 0.3)
+    sifflet = np.sin(2 * np.pi * np.linspace(2200, 2600, len(tt)) * tt) * 0.25
+    env = np.minimum(1, tt / 0.05) * np.minimum(1, (d - tt) / 0.4)
+    return (b + sifflet) * env
+
+
+# --- PANNE : coupure de courant (bourdonnement qui chute + clac) ----------------
+def panne(d=1.2):
+    tt = t(d)
+    f = 120 * np.exp(-tt * 1.8)
+    hum = np.tanh(2 * np.sin(2 * np.pi * np.cumsum(f) / SR)) * np.exp(-tt / 0.5) * 0.5
+    clac = bruit(len(tt)) * np.exp(-tt / 0.012)
+    return hum + clac
+
+
+# --- FRISSON : petit tremblement de peur ---------------------------------------
+def frisson(d=0.8):
+    tt = t(d)
+    s = np.sin(2 * np.pi * 420 * tt) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 18 * tt)))
+    return passe_bas(s, 0.2) * np.exp(-tt / 0.35)
+
+
 if __name__ == "__main__":
+    # histoire de Léo
     ecrire("pop", pop())
     ecrire("gonfle", gonfle())
     ecrire("boing", boing())
@@ -220,3 +269,9 @@ if __name__ == "__main__":
     ecrire("crash", crash())
     ecrire("etoiles", etoiles())
     ecrire("musique", musique())
+    # histoire de Nina
+    ecrire("magie", magie())
+    ecrire("coeur", coeur())
+    ecrire("vapeur", vapeur())
+    ecrire("panne", panne())
+    ecrire("frisson", frisson())

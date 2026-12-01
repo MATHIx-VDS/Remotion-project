@@ -8,11 +8,12 @@ Le modèle et les voix sont téléchargés automatiquement depuis Hugging Face
 (onnx-community/Kokoro-82M-v1.0-ONNX).
 
 Lancement (depuis le dossier leo-video) :
-    python scripts/voix.py
+    python scripts/voix.py leo     # histoire de Léo
+    python scripts/voix.py nina    # histoire de Nina
 
-Sorties :
-    public/voix/<id>.wav   une réplique par fichier
-    src/voix.json          durée de chaque réplique + minutage des mots (sous-titres)
+Sorties (exemple pour Nina) :
+    public/voix-nina/<id>.wav   une phrase par fichier
+    src/nina/voix.json          durée de chaque phrase + minutage des mots (sous-titres)
 
 Voix : Kokoro n'a qu'une voix française (féminine). Pour les hommes on utilise une voix
 masculine d'une autre langue qui lit les phonèmes français (bonne intelligibilité,
@@ -29,8 +30,6 @@ from huggingface_hub import hf_hub_download
 from kokoro_onnx import Kokoro
 
 RACINE = Path(__file__).resolve().parent.parent
-DOSSIER_VOIX = RACINE / "public" / "voix"
-SORTIE_JSON = RACINE / "src" / "voix.json"
 DEPOT = "onnx-community/Kokoro-82M-v1.0-ONNX"
 
 # ---------------------------------------------------------------------------
@@ -45,6 +44,8 @@ PERSOS = {
     "maman": {"melange": {"ff_siwis": 1.0}, "hauteur": -0.5, "vitesse": 1.0},
     "prof":  {"melange": {"pm_alex": 1.0}, "hauteur": -1.5, "vitesse": 0.92},
     "fille": {"melange": {"ff_siwis": 0.75, "if_sara": 0.25}, "hauteur": 2.5, "vitesse": 1.08},
+    # Nina, 12 ans : la voix française native de Kokoro, un peu plus aiguë
+    "nina":  {"melange": {"ff_siwis": 1.0}, "hauteur": 1.5, "vitesse": 1.02},
 }
 
 # ---------------------------------------------------------------------------
@@ -53,7 +54,7 @@ PERSOS = {
 # dans des bulles (voir src/Video.tsx), elles ne sont pas lues.
 # « dit » = texte prononcé, « affiche » = sous-titre (si différent).
 # ---------------------------------------------------------------------------
-REPLIQUES = [
+REPLIQUES_LEO = [
     ("n01", "leo", "Dans mon village, il y a une règle que personne ne peut contourner.", None, None),
     ("n02", "leo", "Chaque fois que tu mens…", None, None),
     ("n03", "leo", "ta tête gonfle.", None, None),
@@ -76,6 +77,36 @@ REPLIQUES = [
     ("n20", "leo", "Morale : dis toujours la vérité.", None, None),
     ("n21", "leo", "Sinon… partie deux ?", "Sinon… partie 2 ?", None),
 ]
+
+# Nina : ses cheveux changent de couleur selon ses émotions.
+REPLIQUES_NINA = [
+    ("n01", "nina", "Dans mon village, il y a une fille que tout le monde reconnaît de loin.", None, None),
+    ("n02", "nina", "C'est moi. Nina.", None, None),
+    ("n03", "nina", "Mon problème ? Mes cheveux changent de couleur selon ce que je ressens.", None, None),
+    ("n04", "nina", "Impossible de cacher quoi que ce soit.", None, None),
+    ("n05", "nina", "Lundi matin, la prof annonce un contrôle surprise.", None, None),
+    ("n06", "nina", "Blanc. La peur.", None, None),
+    ("n07", "nina", "Une semaine plus tard, elle rend les copies. Vingt sur vingt.", "Une semaine plus tard, elle rend les copies. 20 sur 20.", None),
+    ("n08", "nina", "Doré. La fierté.", None, None),
+    ("n09", "nina", "À la récré, Théo, le garçon le plus stylé de l'école, me dit bonjour.", None, None),
+    ("n10", "nina", "Rose.", None, None),
+    ("n11", "nina", "Toute la cour a compris.", None, None),
+    ("n12", "nina", "Le soir, mon petit frère lit mon journal intime… à voix haute.", None, None),
+    ("n13", "nina", "Rouge. Très, très rouge.", None, None),
+    ("n14", "nina", "Et cette nuit-là, panne de courant dans tout le village.", None, None),
+    ("n15", "nina", "Tout le monde avait peur du noir.", None, None),
+    ("n16", "nina", "Moi, j'étais juste… contente.", None, None),
+    ("n17", "nina", "Mes cheveux brillaient comme un lampadaire.", None, None),
+    ("n18", "nina", "Pour une fois, mon problème est devenu un super-pouvoir.", None, None),
+    ("n19", "nina", "Et puis Théo m'a demandé de le raccompagner chez lui.", None, None),
+    ("n20", "nina", "Rose… Encore.", None, None),
+    ("n21", "nina", "Partie deux ?", "Partie 2 ?", None),
+]
+
+HISTOIRES = {
+    "leo": {"repliques": REPLIQUES_LEO, "dossier": RACINE / "public" / "voix", "json": RACINE / "src" / "leo" / "voix.json"},
+    "nina": {"repliques": REPLIQUES_NINA, "dossier": RACINE / "public" / "voix-nina", "json": RACINE / "src" / "nina" / "voix.json"},
+}
 
 
 def charger_kokoro() -> Kokoro:
@@ -127,9 +158,14 @@ def minuter(whisper, chemin: Path, affiche: str) -> list[dict]:
 
 
 def main() -> None:
+    import sys
     from faster_whisper import WhisperModel
 
+    nom_histoire = sys.argv[1] if len(sys.argv) > 1 else "leo"
+    histoire = HISTOIRES[nom_histoire]
+    DOSSIER_VOIX, SORTIE_JSON, REPLIQUES = histoire["dossier"], histoire["json"], histoire["repliques"]
     DOSSIER_VOIX.mkdir(parents=True, exist_ok=True)
+    SORTIE_JSON.parent.mkdir(parents=True, exist_ok=True)
     kokoro, voix = charger_kokoro()
     whisper = WhisperModel("small", device="cpu", compute_type="int8")
     resultat = {}

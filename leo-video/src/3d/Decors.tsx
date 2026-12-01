@@ -3,7 +3,7 @@
  * église), montagnes enneigées, nuages, cuisine, école.
  * Tout est construit avec des formes simples, sans fichier 3D externe.
  */
-import { useMemo } from "react";
+import { createContext, useContext, useMemo } from "react";
 import * as THREE from "three";
 import { useCurrentFrame } from "remotion";
 import { Plastique } from "./materiaux";
@@ -21,11 +21,24 @@ const MURS = ["#fff4dc", "#ffe0b8", "#fdfdf6", "#ffd6d6", "#d9f0ff", "#e6f7d8", 
 const VOLETS = ["#3f8fd1", "#3aa35b", "#7a5bc2", "#e07b39", "#2f7f9e"];
 
 // ---------------------------------------------------------------------------
+// Ambiance : jour, soir ou nuit, et lumières du village allumées ou non.
+// À placer DANS la toile 3D : <Ambiance.Provider value={{ moment: "nuit", allume: true }}>
+// ---------------------------------------------------------------------------
+export type Moment = "jour" | "soir" | "nuit";
+export const Ambiance = createContext<{ moment: Moment; allume: boolean }>({ moment: "jour", allume: false });
+
+// ---------------------------------------------------------------------------
 // Lumières et ciel
 // ---------------------------------------------------------------------------
 export const Lumieres = ({ centre = [0, 0, 0], taille = 25, intensite = 1 }: {
   centre?: [number, number, number]; taille?: number; intensite?: number;
 }) => {
+  const { moment } = useContext(Ambiance);
+  const reglages = {
+    jour: { ciel: "#e9f3ff", sol: "#a5c97a", hemi: 1.2, amb: 0.4, ambC: "#fff1dc", soleil: 2.0, soleilC: "#ffe4b8", pos: [18, 14, 12] },
+    soir: { ciel: "#ffc9a8", sol: "#6a5a7a", hemi: 0.9, amb: 0.3, ambC: "#ffd2b0", soleil: 1.7, soleilC: "#ff9e5e", pos: [22, 6, 8] },
+    nuit: { ciel: "#6f84c8", sol: "#26304d", hemi: 0.62, amb: 0.26, ambC: "#9fb2ff", soleil: 0.9, soleilC: "#a9bcff", pos: [-14, 20, 14] },
+  }[moment];
   const cible = useMemo(() => {
     const o = new THREE.Object3D();
     o.position.set(...centre);
@@ -33,14 +46,14 @@ export const Lumieres = ({ centre = [0, 0, 0], taille = 25, intensite = 1 }: {
   }, [centre[0], centre[1], centre[2]]);
   return (
     <>
-      <hemisphereLight args={["#e9f3ff", "#a5c97a", 1.2 * intensite]} />
-      <ambientLight intensity={0.4 * intensite} color="#fff1dc" />
+      <hemisphereLight args={[reglages.ciel, reglages.sol, reglages.hemi * intensite]} />
+      <ambientLight intensity={reglages.amb * intensite} color={reglages.ambC} />
       <primitive object={cible} />
       <directionalLight
-        position={[centre[0] + 18, centre[1] + 14, centre[2] + 12]}
+        position={[centre[0] + reglages.pos[0], centre[1] + reglages.pos[1], centre[2] + reglages.pos[2]]}
         target={cible}
-        intensity={2.0 * intensite}
-        color="#ffe4b8"
+        intensity={reglages.soleil * intensite}
+        color={reglages.soleilC}
         castShadow
         shadow-mapSize={[2048, 2048]}
         shadow-bias={-0.0004}
@@ -77,6 +90,13 @@ export const Camera = ({ position, cible, fov = 40, roulis = 0 }: {
 // ---------------------------------------------------------------------------
 // Éléments de paysage
 // ---------------------------------------------------------------------------
+const MatiereNuage = () => {
+  const { moment } = useContext(Ambiance);
+  if (moment === "nuit") return <meshStandardMaterial color="#7d88b8" roughness={1} emissive="#3a4470" emissiveIntensity={0.5} flatShading />;
+  if (moment === "soir") return <meshStandardMaterial color="#ffe6ee" roughness={1} emissive="#ffc2b0" emissiveIntensity={0.7} flatShading />;
+  return <meshStandardMaterial color="#ffffff" roughness={1} emissive="#ffffff" emissiveIntensity={0.55} flatShading />;
+};
+
 export const Nuage = ({ position, echelle = 1, graine = 1 }: { position: [number, number, number]; echelle?: number; graine?: number }) => {
   const boules = useMemo(() => {
     const r = aleatoire(graine);
@@ -90,7 +110,7 @@ export const Nuage = ({ position, echelle = 1, graine = 1 }: { position: [number
       {boules.map((b, i) => (
         <mesh key={i} position={b.p}>
           <icosahedronGeometry args={[b.t, 1]} />
-          <meshStandardMaterial color="#ffffff" roughness={1} emissive="#ffffff" emissiveIntensity={0.55} flatShading />
+          <MatiereNuage />
         </mesh>
       ))}
     </group>
@@ -150,7 +170,10 @@ export const Arbre = ({ position, echelle = 1 }: { position: [number, number, nu
   </group>
 );
 
-export const Lampadaire = ({ position }: { position: [number, number, number] }) => (
+export const Lampadaire = ({ position }: { position: [number, number, number] }) => {
+  const { moment, allume } = useContext(Ambiance);
+  const brille = moment !== "jour" && allume;
+  return (
   <group position={position}>
     <mesh position={[0, 1.8, 0]} castShadow>
       <cylinderGeometry args={[0.07, 0.1, 3.6, 8]} />
@@ -158,14 +181,23 @@ export const Lampadaire = ({ position }: { position: [number, number, number] })
     </mesh>
     <mesh position={[0, 3.75, 0]} castShadow>
       <boxGeometry args={[0.38, 0.42, 0.38]} />
-      <meshStandardMaterial color="#fff3b0" emissive="#ffe680" emissiveIntensity={0.4} />
+      <meshStandardMaterial color={brille ? "#fff3b0" : moment === "nuit" ? "#3a4058" : "#fff3b0"} emissive="#ffe680" emissiveIntensity={brille ? 2.2 : moment === "nuit" ? 0 : 0.4} />
     </mesh>
     <mesh position={[0, 4.02, 0]}>
       <coneGeometry args={[0.32, 0.25, 4]} />
       <Plastique color="#2e4a3a" />
     </mesh>
   </group>
-);
+  );
+};
+
+/** Vitre de fenêtre : bleu ciel le jour, jaune chaud la nuit si les lumières sont allumées. */
+const Vitre = ({ i = 0 }: { i?: number }) => {
+  const { moment, allume } = useContext(Ambiance);
+  if (moment === "jour") return <meshStandardMaterial color="#9ad7ff" roughness={0.15} emissive="#9ad7ff" emissiveIntensity={0.15} />;
+  if (allume && i % 4 !== 3) return <meshStandardMaterial color="#ffd27a" emissive="#ffc04a" emissiveIntensity={moment === "nuit" ? 1.6 : 0.9} />;
+  return <meshStandardMaterial color={moment === "nuit" ? "#1c2440" : "#7a8fb8"} roughness={0.2} />;
+};
 
 /** Toit à deux pans (prisme triangulaire extrudé). */
 const useToit = (largeur: number, hauteur: number, profondeur: number) =>
@@ -219,7 +251,7 @@ export const Maison = ({ position, rotationY = 0, largeur = 3.2, etages = 1, pro
       {fenetres.map(([x, y], i) => (
         <group key={i} position={[x, y, profondeur / 2 + 0.03]}>
           <mesh><boxGeometry args={[0.8, 0.85, 0.06]} /><Plastique color="#ffffff" /></mesh>
-          <mesh position={[0, 0, 0.03]}><boxGeometry args={[0.62, 0.68, 0.04]} /><meshStandardMaterial color="#9ad7ff" roughness={0.15} emissive="#9ad7ff" emissiveIntensity={0.15} /></mesh>
+          <mesh position={[0, 0, 0.03]}><boxGeometry args={[0.62, 0.68, 0.04]} /><Vitre i={i} /></mesh>
           <mesh position={[0, 0, 0.06]}><boxGeometry args={[0.05, 0.68, 0.02]} /><Plastique color="#ffffff" /></mesh>
           <mesh position={[-0.57, 0, 0.02]}><boxGeometry args={[0.3, 0.85, 0.06]} /><Plastique color={volets} /></mesh>
           <mesh position={[0.57, 0, 0.02]}><boxGeometry args={[0.3, 0.85, 0.06]} /><Plastique color={volets} /></mesh>

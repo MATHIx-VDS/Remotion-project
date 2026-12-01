@@ -4,14 +4,41 @@
 import React from "react";
 import { AbsoluteFill, Easing, interpolate, spring, useVideoConfig } from "remotion";
 import { ThreeCanvas } from "@remotion/three";
+import * as THREE from "three";
 
-/** Toile 3D plein écran avec un ciel en dégradé derrière. */
+const CIELS = {
+  jour: "linear-gradient(180deg, #2a86ff 0%, #4fa3ff 38%, #a6d3ff 68%, #ffe2bd 100%)",
+  soir: "linear-gradient(180deg, #2c3f8f 0%, #7a5aa8 35%, #e07a8a 62%, #ffad6b 82%, #ffd59a 100%)",
+  nuit: "linear-gradient(180deg, #030716 0%, #0a1438 45%, #1b2457 78%, #34305f 100%)",
+};
+
+/** Étoiles et lune du ciel de nuit (dessinées en 2D derrière la 3D). */
+const CielNuit = () => {
+  const etoiles = Array.from({ length: 140 }, (_, i) => {
+    const x = (i * 7919) % 1080;
+    const y = (i * 104729) % 1150;
+    const t = 1 + (i % 3);
+    return `${x}px ${y}px 0 ${t === 3 ? 1 : 0}px rgba(255,255,255,${0.45 + (i % 5) * 0.11})`;
+  }).join(",");
+  return (
+    <AbsoluteFill>
+      <div style={{ position: "absolute", left: 0, top: 0, width: 2, height: 2, borderRadius: 2, boxShadow: etoiles }} />
+      <div style={{ position: "absolute", left: 760, top: 210, width: 150, height: 150, borderRadius: "50%",
+        background: "radial-gradient(circle at 40% 40%, #fffbe8 0%, #f4ecc8 60%, #d9cfa6 100%)",
+        boxShadow: "0 0 80px 30px rgba(255,248,215,0.25)" }} />
+    </AbsoluteFill>
+  );
+};
+
+/** Toile 3D plein écran avec un ciel en dégradé derrière (jour, soir ou nuit). */
 export const Toile3D = ({ children, ciel = true, brouillard }: {
-  children: React.ReactNode; ciel?: boolean; brouillard?: [string, number, number];
+  children: React.ReactNode; ciel?: boolean | "jour" | "soir" | "nuit"; brouillard?: [string, number, number];
 }) => {
   const { width, height } = useVideoConfig();
+  const moment = ciel === true ? "jour" : ciel === false ? null : ciel;
   return (
-    <AbsoluteFill style={{ background: ciel ? "linear-gradient(180deg, #2a86ff 0%, #4fa3ff 38%, #a6d3ff 68%, #ffe2bd 100%)" : "#000" }}>
+    <AbsoluteFill style={{ background: moment ? CIELS[moment] : "#000" }}>
+      {moment === "nuit" && <CielNuit />}
       <ThreeCanvas width={width} height={height} shadows flat dpr={1} camera={{ fov: 40, position: [0, 2, 10] }}
         gl={{ antialias: true, preserveDrawingBuffer: true }}>
         {brouillard && <fog attach="fog" args={brouillard} />}
@@ -42,6 +69,10 @@ export const secousse = (f: number, evenement: number, force = 0.15): [number, n
   const k = force * (1 - d / 14);
   return [Math.sin(d * 7.3) * k, Math.cos(d * 9.1) * k];
 };
+
+/** Mélange de deux couleurs (k de 0 à 1). */
+export const melange = (a: string, b: string, k: number) =>
+  "#" + new THREE.Color(a).lerp(new THREE.Color(b), Math.max(0, Math.min(1, k))).getHexString();
 
 /** Interpolation adoucie entre deux valeurs, de l'image a à l'image b. */
 export const glisse = (f: number, a: number, b: number, de: number, vers: number, easing = Easing.inOut(Easing.cubic)) =>

@@ -8,8 +8,8 @@ import { FILLE, LEO, MAMAN, PROF, Personnage, VOISIN } from "../3d/Personnage";
 import {
   Camera, Cuisine, Ecole, Etoiles, Lumieres, Montagnes, Nuages, Oiseau, Pouf, Sol, Village,
 } from "../3d/Decors";
-import { bouche, Scene } from "../timeline";
-import { ajoute, glisse, plan, ressort, secousse, TETE, tailleTete, Toile3D, vibration } from "./commun";
+import { bouche, Scene } from "./timeline";
+import { ajoute, glisse, plan, ressort, secousse, TETE, tailleTete, Toile3D, vibration } from "../commun/scene3d";
 
 type P = { scene: Scene };
 type V3 = [number, number, number];

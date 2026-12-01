@@ -1,0 +1,899 @@
+{
+ "n01": {
+  "perso": "nina",
+  "texte": "Dans mon village, il y a une fille que tout le monde reconnaît de loin.",
+  "duree": 3.285,
+  "mots": [
+   {
+    "mot": "Dans",
+    "debut": 0.0,
+    "fin": 0.16
+   },
+   {
+    "mot": "mon",
+    "debut": 0.16,
+    "fin": 0.32
+   },
+   {
+    "mot": "village,",
+    "debut": 0.32,
+    "fin": 0.68
+   },
+   {
+    "mot": "il",
+    "debut": 1.1,
+    "fin": 1.24
+   },
+   {
+    "mot": "y",
+    "debut": 1.24,
+    "fin": 1.34
+   },
+   {
+    "mot": "a",
+    "debut": 1.34,
+    "fin": 1.36
+   },
+   {
+    "mot": "une",
+    "debut": 1.36,
+    "fin": 1.48
+   },
+   {
+    "mot": "fille",
+    "debut": 1.48,
+    "fin": 1.72
+   },
+   {
+    "mot": "que",
+    "debut": 1.72,
+    "fin": 1.88
+   },
+   {
+    "mot": "tout",
+    "debut": 1.88,
+    "fin": 2.1
+   },
+   {
+    "mot": "le",
+    "debut": 2.1,
+    "fin": 2.18
+   },
+   {
+    "mot": "monde",
+    "debut": 2.18,
+    "fin": 2.32
+   },
+   {
+    "mot": "reconnaît",
+    "debut": 2.32,
+    "fin": 2.78
+   },
+   {
+    "mot": "de",
+    "debut": 2.78,
+    "fin": 2.86
+   },
+   {
+    "mot": "loin.",
+    "debut": 2.86,
+    "fin": 3.06
+   }
+  ]
+ },
+ "n02": {
+  "perso": "nina",
+  "texte": "C'est moi. Nina.",
+  "duree": 1.003,
+  "mots": [
+   {
+    "mot": "C'est",
+    "debut": 0.0,
+    "fin": 0.224
+   },
+   {
+    "mot": "moi.",
+    "debut": 0.224,
+    "fin": 0.416
+   },
+   {
+    "mot": "Nina.",
+    "debut": 0.416,
+    "fin": 0.64
+   }
+  ]
+ },
+ "n03": {
+  "perso": "nina",
+  "texte": "Mon problème ? Mes cheveux changent de couleur selon ce que je ressens.",
+  "duree": 3.584,
+  "mots": [
+   {
+    "mot": "Mon",
+    "debut": 0.0,
+    "fin": 0.2
+   },
+   {
+    "mot": "problème",
+    "debut": 0.2,
+    "fin": 0.6
+   },
+   {
+    "mot": "?",
+    "debut": 0.6,
+    "fin": 0.72
+   },
+   {
+    "mot": "Mes",
+    "debut": 0.72,
+    "fin": 0.92
+   },
+   {
+    "mot": "cheveux",
+    "debut": 0.92,
+    "fin": 1.28
+   },
+   {
+    "mot": "changent",
+    "debut": 1.28,
+    "fin": 1.68
+   },
+   {
+    "mot": "de",
+    "debut": 1.68,
+    "fin": 1.84
+   },
+   {
+    "mot": "couleur",
+    "debut": 1.84,
+    "fin": 2.2
+   },
+   {
+    "mot": "selon",
+    "debut": 2.2,
+    "fin": 2.48
+   },
+   {
+    "mot": "ce",
+    "debut": 2.48,
+    "fin": 2.64
+   },
+   {
+    "mot": "que",
+    "debut": 2.64,
+    "fin": 2.84
+   },
+   {
+    "mot": "je",
+    "debut": 2.84,
+    "fin": 3.0
+   },
+   {
+    "mot": "ressens.",
+    "debut": 3.0,
+    "fin": 3.4
+   }
+  ]
+ },
+ "n04": {
+  "perso": "nina",
+  "texte": "Impossible de cacher quoi que ce soit.",
+  "duree": 2.027,
+  "mots": [
+   {
+    "mot": "Impossible",
+    "debut": 0.0,
+    "fin": 0.4
+   },
+   {
+    "mot": "de",
+    "debut": 0.4,
+    "fin": 0.7
+   },
+   {
+    "mot": "cacher",
+    "debut": 0.7,
+    "fin": 1.08
+   },
+   {
+    "mot": "quoi",
+    "debut": 1.08,
+    "fin": 1.26
+   },
+   {
+    "mot": "que",
+    "debut": 1.26,
+    "fin": 1.44
+   },
+   {
+    "mot": "ce",
+    "debut": 1.44,
+    "fin": 1.58
+   },
+   {
+    "mot": "soit.",
+    "debut": 1.58,
+    "fin": 1.84
+   }
+  ]
+ },
+ "n05": {
+  "perso": "nina",
+  "texte": "Lundi matin, la prof annonce un contrôle surprise.",
+  "duree": 3.051,
+  "mots": [
+   {
+    "mot": "Lundi",
+    "debut": 0.0,
+    "fin": 0.34
+   },
+   {
+    "mot": "matin,",
+    "debut": 0.34,
+    "fin": 0.64
+   },
+   {
+    "mot": "la",
+    "debut": 0.98,
+    "fin": 1.08
+   },
+   {
+    "mot": "prof",
+    "debut": 1.08,
+    "fin": 1.28
+   },
+   {
+    "mot": "annonce",
+    "debut": 1.28,
+    "fin": 1.74
+   },
+   {
+    "mot": "un",
+    "debut": 1.74,
+    "fin": 1.84
+   },
+   {
+    "mot": "contrôle",
+    "debut": 1.84,
+    "fin": 2.16
+   },
+   {
+    "mot": "surprise.",
+    "debut": 2.16,
+    "fin": 2.6
+   }
+  ]
+ },
+ "n06": {
+  "perso": "nina",
+  "texte": "Blanc. La peur.",
+  "duree": 1.045,
+  "mots": [
+   {
+    "mot": "Blanc.",
+    "debut": 0.0,
+    "fin": 0.32
+   },
+   {
+    "mot": "La",
+    "debut": 0.32,
+    "fin": 0.46
+   },
+   {
+    "mot": "peur.",
+    "debut": 0.46,
+    "fin": 0.86
+   }
+  ]
+ },
+ "n07": {
+  "perso": "nina",
+  "texte": "Une semaine plus tard, elle rend les copies. 20 sur 20.",
+  "duree": 2.965,
+  "mots": [
+   {
+    "mot": "Une",
+    "debut": 0.0,
+    "fin": 0.18
+   },
+   {
+    "mot": "semaine",
+    "debut": 0.18,
+    "fin": 0.5
+   },
+   {
+    "mot": "plus",
+    "debut": 0.5,
+    "fin": 0.72
+   },
+   {
+    "mot": "tard,",
+    "debut": 0.72,
+    "fin": 1.04
+   },
+   {
+    "mot": "elle",
+    "debut": 1.18,
+    "fin": 1.28
+   },
+   {
+    "mot": "rend",
+    "debut": 1.28,
+    "fin": 1.44
+   },
+   {
+    "mot": "les",
+    "debut": 1.44,
+    "fin": 1.56
+   },
+   {
+    "mot": "copies.",
+    "debut": 1.56,
+    "fin": 1.84
+   },
+   {
+    "mot": "20",
+    "debut": 1.84,
+    "fin": 2.32
+   },
+   {
+    "mot": "sur",
+    "debut": 2.32,
+    "fin": 2.52
+   },
+   {
+    "mot": "20.",
+    "debut": 2.52,
+    "fin": 2.76
+   }
+  ]
+ },
+ "n08": {
+  "perso": "nina",
+  "texte": "Doré. La fierté.",
+  "duree": 1.216,
+  "mots": [
+   {
+    "mot": "Doré.",
+    "debut": 0.0,
+    "fin": 0.42
+   },
+   {
+    "mot": "La",
+    "debut": 0.42,
+    "fin": 0.5
+   },
+   {
+    "mot": "fierté.",
+    "debut": 0.5,
+    "fin": 1.02
+   }
+  ]
+ },
+ "n09": {
+  "perso": "nina",
+  "texte": "À la récré, Théo, le garçon le plus stylé de l'école, me dit bonjour.",
+  "duree": 3.947,
+  "mots": [
+   {
+    "mot": "À",
+    "debut": 0.0,
+    "fin": 0.131
+   },
+   {
+    "mot": "la",
+    "debut": 0.131,
+    "fin": 0.305
+   },
+   {
+    "mot": "récré,",
+    "debut": 0.305,
+    "fin": 0.654
+   },
+   {
+    "mot": "Théo,",
+    "debut": 0.654,
+    "fin": 0.959
+   },
+   {
+    "mot": "le",
+    "debut": 0.959,
+    "fin": 1.133
+   },
+   {
+    "mot": "garçon",
+    "debut": 1.133,
+    "fin": 1.481
+   },
+   {
+    "mot": "le",
+    "debut": 1.481,
+    "fin": 1.656
+   },
+   {
+    "mot": "plus",
+    "debut": 1.656,
+    "fin": 1.917
+   },
+   {
+    "mot": "stylé",
+    "debut": 1.917,
+    "fin": 2.222
+   },
+   {
+    "mot": "de",
+    "debut": 2.222,
+    "fin": 2.396
+   },
+   {
+    "mot": "l'école,",
+    "debut": 2.396,
+    "fin": 2.832
+   },
+   {
+    "mot": "me",
+    "debut": 2.832,
+    "fin": 3.006
+   },
+   {
+    "mot": "dit",
+    "debut": 3.006,
+    "fin": 3.224
+   },
+   {
+    "mot": "bonjour.",
+    "debut": 3.224,
+    "fin": 3.66
+   }
+  ]
+ },
+ "n10": {
+  "perso": "nina",
+  "texte": "Rose.",
+  "duree": 0.683,
+  "mots": [
+   {
+    "mot": "Rose.",
+    "debut": 0.0,
+    "fin": 0.34
+   }
+  ]
+ },
+ "n11": {
+  "perso": "nina",
+  "texte": "Toute la cour a compris.",
+  "duree": 1.237,
+  "mots": [
+   {
+    "mot": "Toute",
+    "debut": 0.0,
+    "fin": 0.2
+   },
+   {
+    "mot": "la",
+    "debut": 0.2,
+    "fin": 0.34
+   },
+   {
+    "mot": "cour",
+    "debut": 0.34,
+    "fin": 0.52
+   },
+   {
+    "mot": "a",
+    "debut": 0.52,
+    "fin": 0.64
+   },
+   {
+    "mot": "compris.",
+    "debut": 0.64,
+    "fin": 0.92
+   }
+  ]
+ },
+ "n12": {
+  "perso": "nina",
+  "texte": "Le soir, mon petit frère lit mon journal intime… à voix haute.",
+  "duree": 3.392,
+  "mots": [
+   {
+    "mot": "Le",
+    "debut": 0.0,
+    "fin": 0.171
+   },
+   {
+    "mot": "soir,",
+    "debut": 0.171,
+    "fin": 0.469
+   },
+   {
+    "mot": "mon",
+    "debut": 0.469,
+    "fin": 0.683
+   },
+   {
+    "mot": "petit",
+    "debut": 0.683,
+    "fin": 0.981
+   },
+   {
+    "mot": "frère",
+    "debut": 0.981,
+    "fin": 1.28
+   },
+   {
+    "mot": "lit",
+    "debut": 1.28,
+    "fin": 1.493
+   },
+   {
+    "mot": "mon",
+    "debut": 1.493,
+    "fin": 1.707
+   },
+   {
+    "mot": "journal",
+    "debut": 1.707,
+    "fin": 2.091
+   },
+   {
+    "mot": "intime…",
+    "debut": 2.091,
+    "fin": 2.475
+   },
+   {
+    "mot": "à",
+    "debut": 2.475,
+    "fin": 2.603
+   },
+   {
+    "mot": "voix",
+    "debut": 2.603,
+    "fin": 2.859
+   },
+   {
+    "mot": "haute.",
+    "debut": 2.859,
+    "fin": 3.2
+   }
+  ]
+ },
+ "n13": {
+  "perso": "nina",
+  "texte": "Rouge. Très, très rouge.",
+  "duree": 1.387,
+  "mots": [
+   {
+    "mot": "Rouge.",
+    "debut": 0.0,
+    "fin": 0.28
+   },
+   {
+    "mot": "Très,",
+    "debut": 0.28,
+    "fin": 0.52
+   },
+   {
+    "mot": "très",
+    "debut": 0.52,
+    "fin": 0.7
+   },
+   {
+    "mot": "rouge.",
+    "debut": 0.7,
+    "fin": 1.02
+   }
+  ]
+ },
+ "n14": {
+  "perso": "nina",
+  "texte": "Et cette nuit-là, panne de courant dans tout le village.",
+  "duree": 2.709,
+  "mots": [
+   {
+    "mot": "Et",
+    "debut": 0.0,
+    "fin": 0.134
+   },
+   {
+    "mot": "cette",
+    "debut": 0.134,
+    "fin": 0.368
+   },
+   {
+    "mot": "nuit-là,",
+    "debut": 0.368,
+    "fin": 0.702
+   },
+   {
+    "mot": "panne",
+    "debut": 0.702,
+    "fin": 0.936
+   },
+   {
+    "mot": "de",
+    "debut": 0.936,
+    "fin": 1.07
+   },
+   {
+    "mot": "courant",
+    "debut": 1.07,
+    "fin": 1.371
+   },
+   {
+    "mot": "dans",
+    "debut": 1.371,
+    "fin": 1.571
+   },
+   {
+    "mot": "tout",
+    "debut": 1.571,
+    "fin": 1.772
+   },
+   {
+    "mot": "le",
+    "debut": 1.772,
+    "fin": 1.906
+   },
+   {
+    "mot": "village.",
+    "debut": 1.906,
+    "fin": 2.24
+   }
+  ]
+ },
+ "n15": {
+  "perso": "nina",
+  "texte": "Tout le monde avait peur du noir.",
+  "duree": 1.515,
+  "mots": [
+   {
+    "mot": "Tout",
+    "debut": 0.0,
+    "fin": 0.14
+   },
+   {
+    "mot": "le",
+    "debut": 0.14,
+    "fin": 0.24
+   },
+   {
+    "mot": "monde",
+    "debut": 0.24,
+    "fin": 0.38
+   },
+   {
+    "mot": "avait",
+    "debut": 0.38,
+    "fin": 0.56
+   },
+   {
+    "mot": "peur",
+    "debut": 0.56,
+    "fin": 0.78
+   },
+   {
+    "mot": "du",
+    "debut": 0.78,
+    "fin": 0.94
+   },
+   {
+    "mot": "noir.",
+    "debut": 0.94,
+    "fin": 1.14
+   }
+  ]
+ },
+ "n16": {
+  "perso": "nina",
+  "texte": "Moi, j'étais juste… contente.",
+  "duree": 1.6,
+  "mots": [
+   {
+    "mot": "Moi,",
+    "debut": 0.0,
+    "fin": 0.244
+   },
+   {
+    "mot": "j'étais",
+    "debut": 0.244,
+    "fin": 0.609
+   },
+   {
+    "mot": "juste…",
+    "debut": 0.609,
+    "fin": 0.934
+   },
+   {
+    "mot": "contente.",
+    "debut": 0.934,
+    "fin": 1.38
+   }
+  ]
+ },
+ "n17": {
+  "perso": "nina",
+  "texte": "Mes cheveux brillaient comme un lampadaire.",
+  "duree": 1.92,
+  "mots": [
+   {
+    "mot": "Mes",
+    "debut": 0.0,
+    "fin": 0.14
+   },
+   {
+    "mot": "cheveux",
+    "debut": 0.14,
+    "fin": 0.52
+   },
+   {
+    "mot": "brillaient",
+    "debut": 0.52,
+    "fin": 0.9
+   },
+   {
+    "mot": "comme",
+    "debut": 0.9,
+    "fin": 1.04
+   },
+   {
+    "mot": "un",
+    "debut": 1.04,
+    "fin": 1.16
+   },
+   {
+    "mot": "lampadaire.",
+    "debut": 1.16,
+    "fin": 1.7
+   }
+  ]
+ },
+ "n18": {
+  "perso": "nina",
+  "texte": "Pour une fois, mon problème est devenu un super-pouvoir.",
+  "duree": 3.029,
+  "mots": [
+   {
+    "mot": "Pour",
+    "debut": 0.0,
+    "fin": 0.242
+   },
+   {
+    "mot": "une",
+    "debut": 0.242,
+    "fin": 0.443
+   },
+   {
+    "mot": "fois,",
+    "debut": 0.443,
+    "fin": 0.725
+   },
+   {
+    "mot": "mon",
+    "debut": 0.725,
+    "fin": 0.927
+   },
+   {
+    "mot": "problème",
+    "debut": 0.927,
+    "fin": 1.33
+   },
+   {
+    "mot": "est",
+    "debut": 1.33,
+    "fin": 1.532
+   },
+   {
+    "mot": "devenu",
+    "debut": 1.532,
+    "fin": 1.854
+   },
+   {
+    "mot": "un",
+    "debut": 1.854,
+    "fin": 2.015
+   },
+   {
+    "mot": "super-pouvoir.",
+    "debut": 2.015,
+    "fin": 2.66
+   }
+  ]
+ },
+ "n19": {
+  "perso": "nina",
+  "texte": "Et puis Théo m'a demandé de le raccompagner chez lui.",
+  "duree": 2.752,
+  "mots": [
+   {
+    "mot": "Et",
+    "debut": 0.0,
+    "fin": 0.159
+   },
+   {
+    "mot": "puis",
+    "debut": 0.159,
+    "fin": 0.397
+   },
+   {
+    "mot": "Théo",
+    "debut": 0.397,
+    "fin": 0.635
+   },
+   {
+    "mot": "m'a",
+    "debut": 0.635,
+    "fin": 0.833
+   },
+   {
+    "mot": "demandé",
+    "debut": 0.833,
+    "fin": 1.191
+   },
+   {
+    "mot": "de",
+    "debut": 1.191,
+    "fin": 1.349
+   },
+   {
+    "mot": "le",
+    "debut": 1.349,
+    "fin": 1.508
+   },
+   {
+    "mot": "raccompagner",
+    "debut": 1.508,
+    "fin": 2.064
+   },
+   {
+    "mot": "chez",
+    "debut": 2.064,
+    "fin": 2.302
+   },
+   {
+    "mot": "lui.",
+    "debut": 2.302,
+    "fin": 2.54
+   }
+  ]
+ },
+ "n20": {
+  "perso": "nina",
+  "texte": "Rose… Encore.",
+  "duree": 1.024,
+  "mots": [
+   {
+    "mot": "Rose…",
+    "debut": 0.0,
+    "fin": 0.315
+   },
+   {
+    "mot": "Encore.",
+    "debut": 0.315,
+    "fin": 0.72
+   }
+  ]
+ },
+ "n21": {
+  "perso": "nina",
+  "texte": "Partie 2 ?",
+  "duree": 0.875,
+  "mots": [
+   {
+    "mot": "Partie",
+    "debut": 0.0,
+    "fin": 0.366
+   },
+   {
+    "mot": "2",
+    "debut": 0.366,
+    "fin": 0.503
+   },
+   {
+    "mot": "?",
+    "debut": 0.503,
+    "fin": 0.64
+   }
+  ]
+ }
+}
