@@ -1,22 +1,102 @@
 [
- {"id": "c1",  "text": "Dans cette ville, quand tu mens... ta tête gonfle.", "pause": 0.3},
- {"id": "c2",  "text": "Moi, Léo, dix-huit ans.", "pause": 0.2},
- {"id": "c3",  "text": "Cette nuit, j'ai fait le mur.", "pause": 0.25},
- {"id": "c4",  "text": "Je rentre à trois heures du matin, sur la pointe des pieds.", "pause": 0.3},
- {"id": "c5",  "text": "Et là... la lumière s'allume.", "pause": 0.3},
- {"id": "c6",  "text": "Mon père, dans le fauteuil :", "pause": 0.1},
- {"id": "c7",  "text": "T'étais où ?", "pause": 0.25},
- {"id": "c8",  "text": "J'ai dit : aux toilettes.", "pause": 0.5},
- {"id": "c9",  "text": "Ma tête a doublé.", "pause": 0.2},
- {"id": "c10", "text": "Il me fixe.", "pause": 0.1},
- {"id": "c11", "text": "Et pourquoi t'as tes chaussures ?", "pause": 0.25},
- {"id": "c12", "text": "J'ai dit : je suis somnambule.", "pause": 0.5},
- {"id": "c13", "text": "Elle a encore gonflé.", "pause": 0.2},
- {"id": "c14", "text": "Ma mère descend l'escalier :", "pause": 0.1},
- {"id": "c15", "text": "C'est quoi ce bruit ?", "pause": 0.25},
- {"id": "c16", "text": "J'ai dit : rien, maman.", "pause": 0.5},
- {"id": "c17", "text": "Ma tête est sortie par la fenêtre.", "pause": 0.35},
- {"id": "c18", "text": "Et là, mon téléphone vibre.", "pause": 0.15},
- {"id": "c19", "text": "Mon pote :", "pause": 0.1},
- {"id": "c20", "text": "T'es bien rentré ? La soirée était folle !", "pause": 1.6}
+ {
+  "id": "c1",
+  "text": "Dans cette ville, quand tu mens... ta tête gonfle.",
+  "pause": 0.3
+ },
+ {
+  "id": "c2",
+  "text": "Moi, Léo, dix-huit ans.",
+  "pause": 0.2
+ },
+ {
+  "id": "c3",
+  "text": "Cette nuit, j'ai fait le mur.",
+  "pause": 0.25
+ },
+ {
+  "id": "c4",
+  "text": "Je rentre à trois heures du matin, sur la pointe des pieds.",
+  "pause": 0.3
+ },
+ {
+  "id": "c5",
+  "text": "Et là... la lumière s'allume.",
+  "pause": 0.3
+ },
+ {
+  "id": "c6",
+  "text": "Mon père, dans le fauteuil :",
+  "pause": 0.1
+ },
+ {
+  "id": "c7",
+  "text": "Léo, tu étais où ?",
+  "pause": 0.25
+ },
+ {
+  "id": "c8",
+  "text": "J'ai dit : aux toilettes.",
+  "pause": 0.5
+ },
+ {
+  "id": "c9",
+  "text": "Ma tête a doublé.",
+  "pause": 0.2
+ },
+ {
+  "id": "c10",
+  "text": "Il me fixe.",
+  "pause": 0.1
+ },
+ {
+  "id": "c11",
+  "text": "Et pourquoi t'as tes chaussures ?",
+  "pause": 0.25
+ },
+ {
+  "id": "c12",
+  "text": "J'ai dit : je suis somnambule.",
+  "pause": 0.5
+ },
+ {
+  "id": "c13",
+  "text": "Elle a encore gonflé.",
+  "pause": 0.2
+ },
+ {
+  "id": "c14",
+  "text": "Ma mère descend l'escalier :",
+  "pause": 0.1
+ },
+ {
+  "id": "c15",
+  "text": "C'est quoi ce bruit ?",
+  "pause": 0.25
+ },
+ {
+  "id": "c16",
+  "text": "J'ai dit : rien, maman.",
+  "pause": 0.5
+ },
+ {
+  "id": "c17",
+  "text": "Ma tête est sortie par la fenêtre.",
+  "pause": 0.35
+ },
+ {
+  "id": "c18",
+  "text": "Et là, mon téléphone vibre.",
+  "pause": 0.15
+ },
+ {
+  "id": "c19",
+  "text": "Mon pote :",
+  "pause": 0.1
+ },
+ {
+  "id": "c20",
+  "text": "T'es bien rentré ? La soirée était folle !",
+  "pause": 1.6
+ }
 ]

@@ -334,7 +334,7 @@ const SCENES: SceneDef[] = [
 	{start: 'c2', render: (p) => <SceneIntro {...p} />},
 	{start: 'c3', render: (p) => <SceneWall {...p} />},
 	{start: 'c4', render: (p) => <SceneTiptoe {...p} />},
-	{start: 'c6', render: (p) => <SceneDad {...p} tag="PAPA" expr="angry" bubble={{text: "T'ÉTAIS OÙ ?", id: 'c7'}} />},
+	{start: 'c6', render: (p) => <SceneDad {...p} tag="PAPA" expr="angry" bubble={{text: "TU ÉTAIS OÙ ?", id: 'c7'}} />},
 	{
 		start: 'c8',
 		render: (p) => <LeoShot {...p} from={1} to={1.9} at={ce('c8') - p.o + 4} bubble="AUX TOILETTES." bubbleAt={cs('c8') - p.o + 10} tag="MENSONGE N°1" num="x2" expr={['worried', 'shocked']} />,

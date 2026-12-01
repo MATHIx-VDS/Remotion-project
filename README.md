@@ -24,6 +24,9 @@ La voix est **clonée à partir de la vidéo d'origine** avec [Chatterbox multil
 
 Pour changer le texte : modifie `voice/script.json`, régénère les phrases, relance `python3 voice/assemble.py <dossier_prises>`.
 
+### Épisode 2 : « La nuit » (voix seule)
+Composition `LaNuit` (`src/Nuit.tsx`), texte dans `voice/script_nuit.json`, rendu : `npm run render:nuit`. Pas de musique ni de bruitages.
+
 ### Sons
 `voice/make_sfx.py` synthétise tous les bruitages (gonflement, pop, crash, sonnerie, whoosh) et la petite musique de fond :
 aucun fichier externe, aucun problème de droits.
