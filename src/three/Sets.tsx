@@ -11,8 +11,15 @@ export const Ground: React.FC<{size?: number; rep?: number}> = ({size = 80, rep 
 	</mesh>
 );
 
-export const Lamp: React.FC<{position: V3}> = ({position}) => (
+export const Lamp: React.FC<{position: V3; night?: boolean}> = ({position, night}) => (
 	<group position={position}>
+		{night && <pointLight position={[0, 2.8, 0]} color="#ffc777" intensity={9} distance={9} decay={1.6} />}
+		{night && (
+			<mesh position={[0, 3.05, 0]}>
+				<boxGeometry args={[0.38, 0.38, 0.38]} />
+				<meshBasicMaterial color="#ffe2a0" />
+			</mesh>
+		)}
 		<mesh position={[0, 1.6, 0]} castShadow material={mat('#7fae8a')}>
 			<cylinderGeometry args={[0.06, 0.08, 3.2, 12]} />
 		</mesh>
@@ -31,18 +38,18 @@ const HOUSES: {wall: string; roof: string}[] = [
 ];
 
 /** A street lined with houses on both sides, running along -Z. */
-export const Street: React.FC<{count?: number}> = ({count = 6}) => (
+export const Street: React.FC<{count?: number; night?: boolean}> = ({count = 6, night}) => (
 	<group>
 		<Ground />
 		{Array.from({length: count}).map((_, i) => (
 			<React.Fragment key={i}>
-				<House position={[-4.8, 0, 4 - i * 3.3]} rotationY={Math.PI / 2} wall={HOUSES[i % 6].wall} roof={HOUSES[i % 6].roof} />
-				<House position={[4.8, 0, 4 - i * 3.3]} rotationY={-Math.PI / 2} wall={HOUSES[(i + 3) % 6].wall} roof={HOUSES[(i + 3) % 6].roof} />
+				<House position={[-4.8, 0, 4 - i * 3.3]} rotationY={Math.PI / 2} wall={HOUSES[i % 6].wall} roof={HOUSES[i % 6].roof} night={night} />
+				<House position={[4.8, 0, 4 - i * 3.3]} rotationY={-Math.PI / 2} wall={HOUSES[(i + 3) % 6].wall} roof={HOUSES[(i + 3) % 6].roof} night={night} />
 			</React.Fragment>
 		))}
-		<Lamp position={[-2.9, 0, 2]} />
-		<Lamp position={[2.9, 0, -4]} />
-		<Lamp position={[-2.9, 0, -10]} />
+		<Lamp position={[-2.9, 0, 2]} night={night} />
+		<Lamp position={[2.9, 0, -4]} night={night} />
+		<Lamp position={[-2.9, 0, -10]} night={night} />
 		{/* market awning */}
 		<group position={[-3.2, 0, -3]} rotation={[0, Math.PI / 2, 0]}>
 			{[...Array(6)].map((_, k) => (

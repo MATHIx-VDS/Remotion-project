@@ -334,7 +334,7 @@ export const Character: React.FC<CharProps> = ({
 };
 
 // ---------- House ----------
-export const House: React.FC<{position: V3; w?: number; h?: number; wall: string; roof: string; rotationY?: number; door?: string}> = ({
+export const House: React.FC<{position: V3; w?: number; h?: number; wall: string; roof: string; rotationY?: number; door?: string; night?: boolean}> = ({
 	position,
 	w = 3,
 	h = 3.2,
@@ -342,6 +342,7 @@ export const House: React.FC<{position: V3; w?: number; h?: number; wall: string
 	roof,
 	rotationY = 0,
 	door = '#7a4a2a',
+	night,
 }) => (
 	<group position={position} rotation={[0, rotationY, 0]}>
 		<Box size={[w, h, 3]} position={[0, h / 2, 0]} color={wall} r={0.04} />
@@ -352,7 +353,14 @@ export const House: React.FC<{position: V3; w?: number; h?: number; wall: string
 		{[-w / 4, w / 4].map((x) => (
 			<group key={x}>
 				<Box size={[0.6, 0.7, 0.08]} position={[x, h * 0.72, 1.52]} color="#f4f1ea" r={0.02} />
-				<Box size={[0.48, 0.58, 0.06]} position={[x, h * 0.72, 1.55]} color="#9cc1de" r={0.02} rough={0.2} />
+				{night ? (
+					<mesh position={[x, h * 0.72, 1.59]}>
+						<planeGeometry args={[0.48, 0.58]} />
+						<meshBasicMaterial color={(Math.round(position[0] * 7 + position[2] * 3 + x * 5) & 3) === 0 ? '#2a3350' : '#ffd27a'} />
+					</mesh>
+				) : (
+					<Box size={[0.48, 0.58, 0.06]} position={[x, h * 0.72, 1.55]} color="#9cc1de" r={0.02} rough={0.2} />
+				)}
 			</group>
 		))}
 		<Box size={[0.7, 1.3, 0.08]} position={[0, 0.65, 1.52]} color={door} r={0.03} />

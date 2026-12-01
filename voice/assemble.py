@@ -1,12 +1,15 @@
 """Pick the best take per sentence, trim it, stitch the voice-over and write src/timeline.json.
-usage: python3 voice/assemble.py <takes_dir>"""
+usage: python3 voice/assemble.py <takes_dir> [script.json] [out.wav] [timeline.json]"""
 import json, re, sys, glob, os, unicodedata
 import numpy as np, soundfile as sf, librosa
 from faster_whisper import WhisperModel
 
 TAKES = sys.argv[1]
+SCRIPT = sys.argv[2] if len(sys.argv) > 2 else 'voice/script.json'
+OUT_WAV = sys.argv[3] if len(sys.argv) > 3 else 'public/voix.wav'
+OUT_TL = sys.argv[4] if len(sys.argv) > 4 else 'src/timeline.json'
 SR = 24000
-script = json.load(open('voice/script.json'))
+script = json.load(open(SCRIPT))
 model = WhisperModel('small', compute_type='int8')
 
 def norm(s):
@@ -67,6 +70,6 @@ for c in script:
     t += dur + c['pause']
 out = np.concatenate(voice)
 out = out / (np.abs(out).max() + 1e-9) * 0.95
-sf.write('public/voix.wav', out.astype(np.float32), SR)
-json.dump({'duration': round(t + 0.2, 3), 'chunks': chunks, 'words': words, 'hasAudio': True}, open('src/timeline.json', 'w'), ensure_ascii=False, indent=1)
+sf.write(OUT_WAV, out.astype(np.float32), SR)
+json.dump({'duration': round(t + 0.2, 3), 'chunks': chunks, 'words': words, 'hasAudio': True}, open(OUT_TL, 'w'), ensure_ascii=False, indent=1)
 print('\n'.join(report)); print('total', round(t, 2))

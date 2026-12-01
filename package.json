@@ -4,7 +4,8 @@
   "version": "1.0.0",
   "scripts": {
     "studio": "remotion studio",
-    "render": "remotion render TeteGonfle out/tete-gonfle.mp4"
+    "render": "remotion render TeteGonfle out/tete-gonfle.mp4",
+    "render:nuit": "remotion render LaNuit out/la-nuit.mp4"
   },
   "dependencies": {
     "@react-three/fiber": "8.17.10",

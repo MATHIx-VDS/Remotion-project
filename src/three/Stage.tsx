@@ -28,7 +28,10 @@ export const Stage: React.FC<{
 	sun?: V3;
 	children: React.ReactNode;
 	fog?: [number, number];
-}> = ({cam, look, fov = 38, roll = 0, bg = '#d9e6ef', sun = [6, 12, 8], children, fog}) => {
+	/** Night mode: blue moonlight instead of sun. `ambient` scales the fill light. */
+	night?: boolean;
+	ambient?: number;
+}> = ({cam, look, fov = 38, roll = 0, bg = '#d9e6ef', sun = [6, 12, 8], children, fog, night, ambient = 1}) => {
 	const {width, height} = useVideoConfig();
 	return (
 		<ThreeCanvas
@@ -42,10 +45,11 @@ export const Stage: React.FC<{
 			<color attach="background" args={[bg]} />
 			{fog && <fog attach="fog" args={[bg, fog[0], fog[1]]} />}
 			<Rig pos={cam} look={look} fov={fov} roll={roll} />
-			<hemisphereLight args={['#ffffff', '#b9a68c', 1.35]} />
+			<hemisphereLight args={night ? ['#7d95d6', '#151a2c', 0.55 * ambient] : ['#ffffff', '#b9a68c', 1.35 * ambient]} />
 			<directionalLight
 				position={sun}
-				intensity={2.1}
+				color={night ? '#a9bcff' : '#ffffff'}
+				intensity={night ? 0.9 * ambient : 2.1}
 				castShadow
 				shadow-mapSize-width={2048}
 				shadow-mapSize-height={2048}
