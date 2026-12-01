@@ -11,7 +11,7 @@ export const Toile3D = ({ children, ciel = true, brouillard }: {
 }) => {
   const { width, height } = useVideoConfig();
   return (
-    <AbsoluteFill style={{ background: ciel ? "linear-gradient(180deg, #1f7bff 0%, #3d97ff 35%, #8ccaff 75%, #cfe9ff 100%)" : "#000" }}>
+    <AbsoluteFill style={{ background: ciel ? "linear-gradient(180deg, #2a86ff 0%, #4fa3ff 38%, #a6d3ff 68%, #ffe2bd 100%)" : "#000" }}>
       <ThreeCanvas width={width} height={height} shadows flat dpr={1} camera={{ fov: 40, position: [0, 2, 10] }}
         gl={{ antialias: true, preserveDrawingBuffer: true }}>
         {brouillard && <fog attach="fog" args={brouillard} />}
@@ -54,4 +54,7 @@ export const lerp3 = (a: [number, number, number], b: [number, number, number], 
 export const ajoute = (a: [number, number, number], dx: number, dy: number, dz = 0): [number, number, number] => [a[0] + dx, a[1] + dy, a[2] + dz];
 
 // Tailles de la tête de Léo d'une scène à l'autre
-export const TETE = { s1: [1, 1.3], s2: [1.3, 2.4], s3: [2.4, 3.3], s4: [3.3, 5.0], s5: [5.0, 6.4], s6: [6.4, 1] } as const;
+export const TETE = { s2: [1, 2.0], s3: [2.0, 2.9], s4: [2.9, 4.6], s5: [4.6, 6.2], s6: [6.2, 1] } as const;
+
+/** Numéro du plan en cours : `coupes` = images où commence chaque plan (après le premier). */
+export const plan = (f: number, coupes: number[]) => coupes.filter((c) => f >= c).length;

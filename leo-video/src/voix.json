@@ -1,116 +1,295 @@
 {
- "s1a": {
+ "n01": {
   "perso": "leo",
-  "texte": "Moi, c'est Léo !",
-  "duree": 0.981,
+  "texte": "Dans mon village, il y a une règle que personne ne peut contourner.",
+  "duree": 3.221,
+  "mots": [
+   {
+    "mot": "Dans",
+    "debut": 0.0,
+    "fin": 0.12
+   },
+   {
+    "mot": "mon",
+    "debut": 0.12,
+    "fin": 0.28
+   },
+   {
+    "mot": "village,",
+    "debut": 0.28,
+    "fin": 0.64
+   },
+   {
+    "mot": "il",
+    "debut": 0.96,
+    "fin": 1.06
+   },
+   {
+    "mot": "y",
+    "debut": 1.06,
+    "fin": 1.14
+   },
+   {
+    "mot": "a",
+    "debut": 1.14,
+    "fin": 1.2
+   },
+   {
+    "mot": "une",
+    "debut": 1.2,
+    "fin": 1.32
+   },
+   {
+    "mot": "règle",
+    "debut": 1.32,
+    "fin": 1.64
+   },
+   {
+    "mot": "que",
+    "debut": 1.64,
+    "fin": 1.78
+   },
+   {
+    "mot": "personne",
+    "debut": 1.78,
+    "fin": 2.14
+   },
+   {
+    "mot": "ne",
+    "debut": 2.14,
+    "fin": 2.42
+   },
+   {
+    "mot": "peut",
+    "debut": 2.42,
+    "fin": 2.54
+   },
+   {
+    "mot": "contourner.",
+    "debut": 2.54,
+    "fin": 3.1
+   }
+  ]
+ },
+ "n02": {
+  "perso": "leo",
+  "texte": "Chaque fois que tu mens…",
+  "duree": 1.259,
+  "mots": [
+   {
+    "mot": "Chaque",
+    "debut": 0.0,
+    "fin": 0.28
+   },
+   {
+    "mot": "fois",
+    "debut": 0.28,
+    "fin": 0.48
+   },
+   {
+    "mot": "que",
+    "debut": 0.48,
+    "fin": 0.68
+   },
+   {
+    "mot": "tu",
+    "debut": 0.68,
+    "fin": 0.82
+   },
+   {
+    "mot": "mens…",
+    "debut": 0.82,
+    "fin": 1.04
+   }
+  ]
+ },
+ "n03": {
+  "perso": "leo",
+  "texte": "ta tête gonfle.",
+  "duree": 1.131,
+  "mots": [
+   {
+    "mot": "ta",
+    "debut": 0.0,
+    "fin": 0.16
+   },
+   {
+    "mot": "tête",
+    "debut": 0.16,
+    "fin": 0.4
+   },
+   {
+    "mot": "gonfle.",
+    "debut": 0.4,
+    "fin": 0.94
+   }
+  ]
+ },
+ "n04": {
+  "perso": "leo",
+  "texte": "Moi, c'est Léo. Et mon problème… c'est que je mens tout le temps.",
+  "duree": 2.667,
   "mots": [
    {
     "mot": "Moi,",
     "debut": 0.0,
-    "fin": 0.22
+    "fin": 0.19
    },
    {
     "mot": "c'est",
-    "debut": 0.3,
-    "fin": 0.42
+    "debut": 0.19,
+    "fin": 0.411
    },
    {
-    "mot": "Léo",
-    "debut": 0.42,
-    "fin": 0.5
+    "mot": "Léo.",
+    "debut": 0.411,
+    "fin": 0.601
    },
    {
-    "mot": "!",
-    "debut": 0.5,
-    "fin": 0.66
+    "mot": "Et",
+    "debut": 0.601,
+    "fin": 0.728
+   },
+   {
+    "mot": "mon",
+    "debut": 0.728,
+    "fin": 0.886
+   },
+   {
+    "mot": "problème…",
+    "debut": 0.886,
+    "fin": 1.234
+   },
+   {
+    "mot": "c'est",
+    "debut": 1.234,
+    "fin": 1.456
+   },
+   {
+    "mot": "que",
+    "debut": 1.456,
+    "fin": 1.614
+   },
+   {
+    "mot": "je",
+    "debut": 1.614,
+    "fin": 1.741
+   },
+   {
+    "mot": "mens",
+    "debut": 1.741,
+    "fin": 1.93
+   },
+   {
+    "mot": "tout",
+    "debut": 1.93,
+    "fin": 2.12
+   },
+   {
+    "mot": "le",
+    "debut": 2.12,
+    "fin": 2.247
+   },
+   {
+    "mot": "temps.",
+    "debut": 2.247,
+    "fin": 2.5
    }
   ]
  },
- "s1b": {
+ "n05": {
   "perso": "leo",
-  "texte": "Et j'ai un petit problème.",
-  "duree": 1.429,
+  "texte": "Ce matin, ma mère me demande si j'ai fait mes devoirs.",
+  "duree": 2.688,
   "mots": [
    {
-    "mot": "Et",
+    "mot": "Ce",
     "debut": 0.0,
-    "fin": 0.138
+    "fin": 0.158
+   },
+   {
+    "mot": "matin,",
+    "debut": 0.158,
+    "fin": 0.473
+   },
+   {
+    "mot": "ma",
+    "debut": 0.473,
+    "fin": 0.63
+   },
+   {
+    "mot": "mère",
+    "debut": 0.63,
+    "fin": 0.867
+   },
+   {
+    "mot": "me",
+    "debut": 0.867,
+    "fin": 1.024
+   },
+   {
+    "mot": "demande",
+    "debut": 1.024,
+    "fin": 1.379
+   },
+   {
+    "mot": "si",
+    "debut": 1.379,
+    "fin": 1.536
    },
    {
     "mot": "j'ai",
-    "debut": 0.138,
-    "fin": 0.344
-   },
-   {
-    "mot": "un",
-    "debut": 0.344,
-    "fin": 0.481
-   },
-   {
-    "mot": "petit",
-    "debut": 0.481,
-    "fin": 0.722
-   },
-   {
-    "mot": "problème.",
-    "debut": 0.722,
-    "fin": 1.1
-   }
-  ]
- },
- "s2a": {
-  "perso": "maman",
-  "texte": "T'as fait tes devoirs ?",
-  "duree": 1.216,
-  "mots": [
-   {
-    "mot": "T'as",
-    "debut": 0.0,
-    "fin": 0.08
+    "debut": 1.536,
+    "fin": 1.773
    },
    {
     "mot": "fait",
-    "debut": 0.08,
-    "fin": 0.18
+    "debut": 1.773,
+    "fin": 2.009
    },
    {
-    "mot": "tes",
-    "debut": 0.18,
-    "fin": 0.34
+    "mot": "mes",
+    "debut": 2.009,
+    "fin": 2.206
    },
    {
-    "mot": "devoirs",
-    "debut": 0.34,
-    "fin": 0.5
-   },
-   {
-    "mot": "?",
-    "debut": 0.5,
-    "fin": 1.12
+    "mot": "devoirs.",
+    "debut": 2.206,
+    "fin": 2.6
    }
   ]
  },
- "s2b": {
+ "n06": {
   "perso": "leo",
-  "texte": "Euh… oui.",
-  "duree": 0.704,
+  "texte": "Je réponds : oui.",
+  "duree": 1.045,
   "mots": [
    {
-    "mot": "Euh…",
+    "mot": "Je",
     "debut": 0.0,
-    "fin": 0.24
+    "fin": 0.149
+   },
+   {
+    "mot": "réponds",
+    "debut": 0.149,
+    "fin": 0.485
+   },
+   {
+    "mot": ":",
+    "debut": 0.485,
+    "fin": 0.596
    },
    {
     "mot": "oui.",
-    "debut": 0.24,
-    "fin": 0.48
+    "debut": 0.596,
+    "fin": 0.82
    }
   ]
  },
- "s2c": {
+ "n07": {
   "perso": "leo",
   "texte": "Premier mensonge de la journée.",
-  "duree": 1.557,
+  "duree": 1.643,
   "mots": [
    {
     "mot": "Premier",
@@ -120,373 +299,612 @@
    {
     "mot": "mensonge",
     "debut": 0.3,
-    "fin": 0.8
+    "fin": 0.84
    },
    {
     "mot": "de",
-    "debut": 0.8,
-    "fin": 0.94
+    "debut": 0.84,
+    "fin": 0.98
    },
    {
     "mot": "la",
-    "debut": 0.94,
-    "fin": 1.02
+    "debut": 0.98,
+    "fin": 1.08
    },
    {
     "mot": "journée.",
-    "debut": 1.02,
-    "fin": 1.2
-   }
-  ]
- },
- "s3a": {
-  "perso": "prof",
-  "texte": "Il est où… ton devoir ?",
-  "duree": 1.463,
-  "mots": [
-   {
-    "mot": "Il",
-    "debut": 0.0,
-    "fin": 0.16
-   },
-   {
-    "mot": "est",
-    "debut": 0.16,
-    "fin": 0.32
-   },
-   {
-    "mot": "où…",
-    "debut": 0.32,
-    "fin": 0.52
-   },
-   {
-    "mot": "ton",
-    "debut": 0.52,
-    "fin": 0.76
-   },
-   {
-    "mot": "devoir",
-    "debut": 0.76,
-    "fin": 1.06
-   },
-   {
-    "mot": "?",
-    "debut": 1.06,
-    "fin": 1.44
-   }
-  ]
- },
- "s3b": {
-  "perso": "leo",
-  "texte": "Mon chien l'a mangé.",
-  "duree": 1.131,
-  "mots": [
-   {
-    "mot": "Mon",
-    "debut": 0.0,
-    "fin": 0.192
-   },
-   {
-    "mot": "chien",
-    "debut": 0.192,
-    "fin": 0.461
-   },
-   {
-    "mot": "l'a",
-    "debut": 0.461,
-    "fin": 0.653
-   },
-   {
-    "mot": "mangé.",
-    "debut": 0.653,
-    "fin": 0.96
-   }
-  ]
- },
- "s3c": {
-  "perso": "leo",
-  "texte": "J'ai même pas de chien.",
-  "duree": 1.259,
-  "mots": [
-   {
-    "mot": "J'ai",
-    "debut": 0.0,
-    "fin": 0.223
-   },
-   {
-    "mot": "même",
-    "debut": 0.223,
-    "fin": 0.447
-   },
-   {
-    "mot": "pas",
-    "debut": 0.447,
-    "fin": 0.633
-   },
-   {
-    "mot": "de",
-    "debut": 0.633,
-    "fin": 0.782
-   },
-   {
-    "mot": "chien.",
-    "debut": 0.782,
-    "fin": 1.08
-   }
-  ]
- },
- "s4a": {
-  "perso": "fille",
-  "texte": "Tu fais du sport, toi ?",
-  "duree": 1.259,
-  "mots": [
-   {
-    "mot": "Tu",
-    "debut": 0.0,
-    "fin": 0.131
-   },
-   {
-    "mot": "fais",
-    "debut": 0.131,
-    "fin": 0.327
-   },
-   {
-    "mot": "du",
-    "debut": 0.327,
-    "fin": 0.457
-   },
-   {
-    "mot": "sport,",
-    "debut": 0.457,
-    "fin": 0.719
-   },
-   {
-    "mot": "toi",
-    "debut": 0.719,
-    "fin": 0.882
-   },
-   {
-    "mot": "?",
-    "debut": 0.882,
-    "fin": 0.98
-   }
-  ]
- },
- "s4b": {
-  "perso": "leo",
-  "texte": "Je soulève 200 kg !",
-  "duree": 1.579,
-  "mots": [
-   {
-    "mot": "Je",
-    "debut": 0.0,
-    "fin": 0.202
-   },
-   {
-    "mot": "soulève",
-    "debut": 0.202,
-    "fin": 0.655
-   },
-   {
-    "mot": "200",
-    "debut": 0.655,
-    "fin": 0.907
-   },
-   {
-    "mot": "kg",
-    "debut": 0.907,
-    "fin": 1.109
-   },
-   {
-    "mot": "!",
-    "debut": 1.109,
+    "debut": 1.08,
     "fin": 1.26
    }
   ]
  },
- "s4c": {
+ "n08": {
   "perso": "leo",
-  "texte": "Et là… j'ai décollé.",
-  "duree": 1.195,
+  "texte": "À l'école, le prof me demande où est mon devoir.",
+  "duree": 2.453,
   "mots": [
-   {
-    "mot": "Et",
-    "debut": 0.0,
-    "fin": 0.166
-   },
-   {
-    "mot": "là…",
-    "debut": 0.166,
-    "fin": 0.374
-   },
-   {
-    "mot": "j'ai",
-    "debut": 0.374,
-    "fin": 0.624
-   },
-   {
-    "mot": "décollé.",
-    "debut": 0.624,
-    "fin": 1.04
-   }
-  ]
- },
- "s5a": {
-  "perso": "maman",
-  "texte": "Léo ! À table !",
-  "duree": 1.391,
-  "mots": [
-   {
-    "mot": "Léo",
-    "debut": 0.0,
-    "fin": 0.195
-   },
-   {
-    "mot": "!",
-    "debut": 0.195,
-    "fin": 0.312
-   },
    {
     "mot": "À",
-    "debut": 0.312,
-    "fin": 0.43
+    "debut": 0.0,
+    "fin": 0.105
    },
    {
-    "mot": "table",
-    "debut": 0.43,
-    "fin": 0.703
+    "mot": "l'école,",
+    "debut": 0.105,
+    "fin": 0.454
    },
    {
-    "mot": "!",
-    "debut": 0.703,
-    "fin": 0.82
+    "mot": "le",
+    "debut": 0.454,
+    "fin": 0.594
+   },
+   {
+    "mot": "prof",
+    "debut": 0.594,
+    "fin": 0.803
+   },
+   {
+    "mot": "me",
+    "debut": 0.803,
+    "fin": 0.943
+   },
+   {
+    "mot": "demande",
+    "debut": 0.943,
+    "fin": 1.257
+   },
+   {
+    "mot": "où",
+    "debut": 1.257,
+    "fin": 1.397
+   },
+   {
+    "mot": "est",
+    "debut": 1.397,
+    "fin": 1.571
+   },
+   {
+    "mot": "mon",
+    "debut": 1.571,
+    "fin": 1.746
+   },
+   {
+    "mot": "devoir.",
+    "debut": 1.746,
+    "fin": 2.06
    }
   ]
  },
- "s5b": {
+ "n09": {
   "perso": "leo",
-  "texte": "J'arrive dans 2 minutes !",
-  "duree": 1.472,
+  "texte": "Je lui dis que mon chien l'a mangé.",
+  "duree": 1.707,
   "mots": [
    {
-    "mot": "J'arrive",
+    "mot": "Je",
     "debut": 0.0,
-    "fin": 0.12
+    "fin": 0.14
    },
    {
-    "mot": "dans",
-    "debut": 0.12,
-    "fin": 0.38
+    "mot": "lui",
+    "debut": 0.14,
+    "fin": 0.315
    },
    {
-    "mot": "2",
-    "debut": 0.38,
-    "fin": 0.62
+    "mot": "dis",
+    "debut": 0.315,
+    "fin": 0.49
    },
    {
-    "mot": "minutes",
-    "debut": 0.62,
-    "fin": 0.88
+    "mot": "que",
+    "debut": 0.49,
+    "fin": 0.665
    },
    {
-    "mot": "!",
-    "debut": 0.88,
-    "fin": 1.14
-   }
-  ]
- },
- "s5c": {
-  "perso": "leo",
-  "texte": "Grosse erreur.",
-  "duree": 0.981,
-  "mots": [
-   {
-    "mot": "Grosse",
-    "debut": 0.0,
-    "fin": 0.38
+    "mot": "mon",
+    "debut": 0.665,
+    "fin": 0.84
    },
    {
-    "mot": "erreur.",
-    "debut": 0.38,
-    "fin": 0.88
-   }
-  ]
- },
- "s6a": {
-  "perso": "leo",
-  "texte": "D'accord, d'accord ! J'ai menti !",
-  "duree": 1.685,
-  "mots": [
-   {
-    "mot": "D'accord,",
-    "debut": 0.0,
-    "fin": 0.424
+    "mot": "chien",
+    "debut": 0.84,
+    "fin": 1.085
    },
    {
-    "mot": "d'accord",
-    "debut": 0.424,
-    "fin": 0.808
+    "mot": "l'a",
+    "debut": 1.085,
+    "fin": 1.26
    },
    {
-    "mot": "!",
-    "debut": 0.808,
-    "fin": 0.924
-   },
-   {
-    "mot": "J'ai",
-    "debut": 0.924,
-    "fin": 1.155
-   },
-   {
-    "mot": "menti",
-    "debut": 1.155,
-    "fin": 1.424
-   },
-   {
-    "mot": "!",
-    "debut": 1.424,
+    "mot": "mangé.",
+    "debut": 1.26,
     "fin": 1.54
    }
   ]
  },
- "s6b": {
+ "n10": {
+  "perso": "leo",
+  "texte": "Le problème… c'est que j'ai même pas de chien.",
+  "duree": 2.151,
+  "mots": [
+   {
+    "mot": "Le",
+    "debut": 0.0,
+    "fin": 0.143
+   },
+   {
+    "mot": "problème…",
+    "debut": 0.143,
+    "fin": 0.536
+   },
+   {
+    "mot": "c'est",
+    "debut": 0.536,
+    "fin": 0.786
+   },
+   {
+    "mot": "que",
+    "debut": 0.786,
+    "fin": 0.964
+   },
+   {
+    "mot": "j'ai",
+    "debut": 0.964,
+    "fin": 1.179
+   },
+   {
+    "mot": "même",
+    "debut": 1.179,
+    "fin": 1.393
+   },
+   {
+    "mot": "pas",
+    "debut": 1.393,
+    "fin": 1.571
+   },
+   {
+    "mot": "de",
+    "debut": 1.571,
+    "fin": 1.714
+   },
+   {
+    "mot": "chien.",
+    "debut": 1.714,
+    "fin": 2.0
+   }
+  ]
+ },
+ "n11": {
+  "perso": "leo",
+  "texte": "Après l'école, je croise la fille la plus populaire du village.",
+  "duree": 3.008,
+  "mots": [
+   {
+    "mot": "Après",
+    "debut": 0.0,
+    "fin": 0.248
+   },
+   {
+    "mot": "l'école,",
+    "debut": 0.248,
+    "fin": 0.603
+   },
+   {
+    "mot": "je",
+    "debut": 0.603,
+    "fin": 0.745
+   },
+   {
+    "mot": "croise",
+    "debut": 0.745,
+    "fin": 1.029
+   },
+   {
+    "mot": "la",
+    "debut": 1.029,
+    "fin": 1.17
+   },
+   {
+    "mot": "fille",
+    "debut": 1.17,
+    "fin": 1.419
+   },
+   {
+    "mot": "la",
+    "debut": 1.419,
+    "fin": 1.561
+   },
+   {
+    "mot": "plus",
+    "debut": 1.561,
+    "fin": 1.773
+   },
+   {
+    "mot": "populaire",
+    "debut": 1.773,
+    "fin": 2.163
+   },
+   {
+    "mot": "du",
+    "debut": 2.163,
+    "fin": 2.305
+   },
+   {
+    "mot": "village.",
+    "debut": 2.305,
+    "fin": 2.66
+   }
+  ]
+ },
+ "n12": {
+  "perso": "leo",
+  "texte": "Elle me demande si je fais du sport.",
+  "duree": 1.899,
+  "mots": [
+   {
+    "mot": "Elle",
+    "debut": 0.0,
+    "fin": 0.16
+   },
+   {
+    "mot": "me",
+    "debut": 0.16,
+    "fin": 0.32
+   },
+   {
+    "mot": "demande",
+    "debut": 0.32,
+    "fin": 0.7
+   },
+   {
+    "mot": "si",
+    "debut": 0.7,
+    "fin": 0.94
+   },
+   {
+    "mot": "je",
+    "debut": 0.94,
+    "fin": 1.06
+   },
+   {
+    "mot": "fais",
+    "debut": 1.06,
+    "fin": 1.24
+   },
+   {
+    "mot": "du",
+    "debut": 1.24,
+    "fin": 1.34
+   },
+   {
+    "mot": "sport.",
+    "debut": 1.34,
+    "fin": 1.6
+   }
+  ]
+ },
+ "n13": {
+  "perso": "leo",
+  "texte": "Je lui dis que je soulève 200 kilos.",
+  "duree": 2.091,
+  "mots": [
+   {
+    "mot": "Je",
+    "debut": 0.0,
+    "fin": 0.14
+   },
+   {
+    "mot": "lui",
+    "debut": 0.14,
+    "fin": 0.24
+   },
+   {
+    "mot": "dis",
+    "debut": 0.24,
+    "fin": 0.42
+   },
+   {
+    "mot": "que",
+    "debut": 0.42,
+    "fin": 0.58
+   },
+   {
+    "mot": "je",
+    "debut": 0.58,
+    "fin": 0.7
+   },
+   {
+    "mot": "soulève",
+    "debut": 0.7,
+    "fin": 1.18
+   },
+   {
+    "mot": "200",
+    "debut": 1.18,
+    "fin": 1.42
+   },
+   {
+    "mot": "kilos.",
+    "debut": 1.42,
+    "fin": 1.82
+   }
+  ]
+ },
+ "n14": {
+  "perso": "leo",
+  "texte": "Et là… j'ai décollé.",
+  "duree": 1.237,
+  "mots": [
+   {
+    "mot": "Et",
+    "debut": 0.0,
+    "fin": 0.173
+   },
+   {
+    "mot": "là…",
+    "debut": 0.173,
+    "fin": 0.389
+   },
+   {
+    "mot": "j'ai",
+    "debut": 0.389,
+    "fin": 0.648
+   },
+   {
+    "mot": "décollé.",
+    "debut": 0.648,
+    "fin": 1.08
+   }
+  ]
+ },
+ "n15": {
+  "perso": "leo",
+  "texte": "300 mètres au-dessus du village.",
+  "duree": 2.048,
+  "mots": [
+   {
+    "mot": "300",
+    "debut": 0.0,
+    "fin": 0.213
+   },
+   {
+    "mot": "mètres",
+    "debut": 0.213,
+    "fin": 0.554
+   },
+   {
+    "mot": "au-dessus",
+    "debut": 0.554,
+    "fin": 1.023
+   },
+   {
+    "mot": "du",
+    "debut": 1.023,
+    "fin": 1.194
+   },
+   {
+    "mot": "village.",
+    "debut": 1.194,
+    "fin": 1.62
+   }
+  ]
+ },
+ "n16": {
+  "perso": "leo",
+  "texte": "Et ma mère me crie que c'est l'heure de manger.",
+  "duree": 2.091,
+  "mots": [
+   {
+    "mot": "Et",
+    "debut": 0.0,
+    "fin": 0.124
+   },
+   {
+    "mot": "ma",
+    "debut": 0.124,
+    "fin": 0.248
+   },
+   {
+    "mot": "mère",
+    "debut": 0.248,
+    "fin": 0.434
+   },
+   {
+    "mot": "me",
+    "debut": 0.434,
+    "fin": 0.559
+   },
+   {
+    "mot": "crie",
+    "debut": 0.559,
+    "fin": 0.745
+   },
+   {
+    "mot": "que",
+    "debut": 0.745,
+    "fin": 0.9
+   },
+   {
+    "mot": "c'est",
+    "debut": 0.9,
+    "fin": 1.117
+   },
+   {
+    "mot": "l'heure",
+    "debut": 1.117,
+    "fin": 1.397
+   },
+   {
+    "mot": "de",
+    "debut": 1.397,
+    "fin": 1.521
+   },
+   {
+    "mot": "manger.",
+    "debut": 1.521,
+    "fin": 1.8
+   }
+  ]
+ },
+ "n17": {
+  "perso": "leo",
+  "texte": "Je réponds que j'arrive dans 2 minutes.",
+  "duree": 2.112,
+  "mots": [
+   {
+    "mot": "Je",
+    "debut": 0.0,
+    "fin": 0.153
+   },
+   {
+    "mot": "réponds",
+    "debut": 0.153,
+    "fin": 0.498
+   },
+   {
+    "mot": "que",
+    "debut": 0.498,
+    "fin": 0.689
+   },
+   {
+    "mot": "j'arrive",
+    "debut": 0.689,
+    "fin": 1.072
+   },
+   {
+    "mot": "dans",
+    "debut": 1.072,
+    "fin": 1.302
+   },
+   {
+    "mot": "2",
+    "debut": 1.302,
+    "fin": 1.417
+   },
+   {
+    "mot": "minutes.",
+    "debut": 1.417,
+    "fin": 1.8
+   }
+  ]
+ },
+ "n18": {
+  "perso": "leo",
+  "texte": "Grosse erreur.",
+  "duree": 1.024,
+  "mots": [
+   {
+    "mot": "Grosse",
+    "debut": 0.0,
+    "fin": 0.42
+   },
+   {
+    "mot": "erreur.",
+    "debut": 0.42,
+    "fin": 0.92
+   }
+  ]
+ },
+ "n19": {
+  "perso": "leo",
+  "texte": "Alors j'ai fait la seule chose possible. J'ai dit la vérité.",
+  "duree": 2.88,
+  "mots": [
+   {
+    "mot": "Alors",
+    "debut": 0.0,
+    "fin": 0.266
+   },
+   {
+    "mot": "j'ai",
+    "debut": 0.266,
+    "fin": 0.495
+   },
+   {
+    "mot": "fait",
+    "debut": 0.495,
+    "fin": 0.723
+   },
+   {
+    "mot": "la",
+    "debut": 0.723,
+    "fin": 0.875
+   },
+   {
+    "mot": "seule",
+    "debut": 0.875,
+    "fin": 1.142
+   },
+   {
+    "mot": "chose",
+    "debut": 1.142,
+    "fin": 1.408
+   },
+   {
+    "mot": "possible.",
+    "debut": 1.408,
+    "fin": 1.827
+   },
+   {
+    "mot": "J'ai",
+    "debut": 1.827,
+    "fin": 2.055
+   },
+   {
+    "mot": "dit",
+    "debut": 2.055,
+    "fin": 2.245
+   },
+   {
+    "mot": "la",
+    "debut": 2.245,
+    "fin": 2.398
+   },
+   {
+    "mot": "vérité.",
+    "debut": 2.398,
+    "fin": 2.74
+   }
+  ]
+ },
+ "n20": {
   "perso": "leo",
   "texte": "Morale : dis toujours la vérité.",
-  "duree": 1.621,
+  "duree": 1.685,
   "mots": [
    {
     "mot": "Morale",
     "debut": 0.0,
-    "fin": 0.308
+    "fin": 0.316
    },
    {
     "mot": ":",
-    "debut": 0.308,
-    "fin": 0.423
+    "debut": 0.316,
+    "fin": 0.434
    },
    {
     "mot": "dis",
-    "debut": 0.423,
-    "fin": 0.615
+    "debut": 0.434,
+    "fin": 0.632
    },
    {
     "mot": "toujours",
-    "debut": 0.615,
-    "fin": 1.0
+    "debut": 0.632,
+    "fin": 1.027
    },
    {
     "mot": "la",
-    "debut": 1.0,
-    "fin": 1.154
+    "debut": 1.027,
+    "fin": 1.185
    },
    {
     "mot": "vérité.",
-    "debut": 1.154,
-    "fin": 1.5
+    "debut": 1.185,
+    "fin": 1.54
    }
   ]
  },
- "s6c": {
+ "n21": {
   "perso": "leo",
   "texte": "Sinon… partie 2 ?",
   "duree": 1.259,

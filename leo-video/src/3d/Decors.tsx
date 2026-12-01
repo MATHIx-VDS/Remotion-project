@@ -33,14 +33,14 @@ export const Lumieres = ({ centre = [0, 0, 0], taille = 25, intensite = 1 }: {
   }, [centre[0], centre[1], centre[2]]);
   return (
     <>
-      <hemisphereLight args={["#e6f4ff", "#8fd16a", 1.15 * intensite]} />
-      <ambientLight intensity={0.35 * intensite} />
+      <hemisphereLight args={["#e9f3ff", "#a5c97a", 1.2 * intensite]} />
+      <ambientLight intensity={0.4 * intensite} color="#fff1dc" />
       <primitive object={cible} />
       <directionalLight
-        position={[centre[0] + 12, centre[1] + 20, centre[2] + 14]}
+        position={[centre[0] + 18, centre[1] + 14, centre[2] + 12]}
         target={cible}
-        intensity={1.9 * intensite}
-        color="#fff6e6"
+        intensity={2.0 * intensite}
+        color="#ffe4b8"
         castShadow
         shadow-mapSize={[2048, 2048]}
         shadow-bias={-0.0004}

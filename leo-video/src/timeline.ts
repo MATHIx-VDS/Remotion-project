@@ -52,36 +52,36 @@ const construire = (nom: string, etapes: Etape[]): Scene => {
 };
 
 export const SCENES: Scene[] = [
-  // 1. Rue du village : Léo se présente, petite inflation
-  construire("presentation", [
-    { pause: 0.5 }, { ligne: "s1a" }, { pause: 0.35 }, { ligne: "s1b" }, { pause: 0.15 },
-    { repere: "pop" }, { pause: 1.1 },
+  // 1. Le village et sa règle ; le voisin ment, sa tête gonfle ; Léo se présente
+  construire("village", [
+    { pause: 0.3 }, { ligne: "n01" }, { pause: 0.15 }, { ligne: "n02" }, { pause: 0.05 }, { ligne: "n03" },
+    { repere: "pop" }, { pause: 0.55 }, { ligne: "n04" }, { pause: 0.45 },
   ]),
-  // 2. Cuisine : maman, premier mensonge, la tête double
+  // 2. Cuisine : maman, premier mensonge
   construire("cuisine", [
-    { pause: 0.3 }, { ligne: "s2a" }, { pause: 0.45 }, { ligne: "s2b" }, { pause: 0.1 },
-    { repere: "pop" }, { pause: 0.75 }, { ligne: "s2c" }, { pause: 0.55 },
+    { pause: 0.15 }, { ligne: "n05" }, { pause: 0.2 }, { ligne: "n06" }, { pause: 0.05 },
+    { repere: "pop" }, { pause: 0.5 }, { ligne: "n07" }, { pause: 0.45 },
   ]),
-  // 3. Devant l'école : le prof
+  // 3. École : le prof
   construire("ecole", [
-    { pause: 0.3 }, { ligne: "s3a" }, { pause: 0.4 }, { ligne: "s3b" }, { pause: 0.1 },
-    { repere: "pop" }, { pause: 0.75 }, { ligne: "s3c" }, { pause: 0.55 },
+    { pause: 0.15 }, { ligne: "n08" }, { pause: 0.2 }, { ligne: "n09" }, { pause: 0.05 },
+    { repere: "pop" }, { pause: 0.5 }, { ligne: "n10" }, { pause: 0.45 },
   ]),
-  // 4. Dans la rue : la fille, la tête énorme, décollage
-  construire("envol", [
-    { pause: 0.3 }, { ligne: "s4a" }, { pause: 0.35 }, { ligne: "s4b" }, { pause: 0.1 },
-    { repere: "pop" }, { pause: 0.9 }, { repere: "envol" }, { pause: 0.6 }, { ligne: "s4c" }, { pause: 1.4 },
+  // 4. La fille : 200 kilos, la tête l'emporte
+  construire("rue", [
+    { pause: 0.15 }, { ligne: "n11" }, { pause: 0.15 }, { ligne: "n12" }, { pause: 0.2 }, { ligne: "n13" }, { pause: 0.05 },
+    { repere: "pop" }, { pause: 0.7 }, { repere: "envol" }, { pause: 0.3 }, { ligne: "n14" }, { pause: 1.0 },
   ]),
-  // 5. Dans le ciel : « À table ! »
+  // 5. 300 mètres au-dessus du village
   construire("ciel", [
-    { pause: 0.8 }, { ligne: "s5a" }, { pause: 0.35 }, { ligne: "s5b" }, { pause: 0.1 },
-    { repere: "pop" }, { pause: 0.8 }, { ligne: "s5c" }, { pause: 0.6 },
+    { pause: 0.3 }, { ligne: "n15" }, { pause: 0.2 }, { ligne: "n16" }, { pause: 0.2 }, { ligne: "n17" }, { pause: 0.05 },
+    { repere: "pop" }, { pause: 0.55 }, { ligne: "n18" }, { pause: 0.6 },
   ]),
   // 6. La vérité : dégonflage, vrille, chute, étoiles
-  construire("chute", [
-    { pause: 0.3 }, { ligne: "s6a" }, { pause: 0.1 },
-    { repere: "degonfle" }, { pause: 2.3 }, { repere: "crash" }, { pause: 1.3 },
-    { ligne: "s6b" }, { pause: 0.35 }, { ligne: "s6c" }, { pause: 1.6 },
+  construire("verite", [
+    { pause: 0.2 }, { ligne: "n19" }, { pause: 0.15 },
+    { repere: "degonfle" }, { pause: 2.2 }, { repere: "crash" }, { pause: 1.1 },
+    { ligne: "n20" }, { pause: 0.3 }, { ligne: "n21" }, { pause: 1.4 },
   ]),
 ];
 
@@ -89,8 +89,9 @@ export const SCENES: Scene[] = [
 export const DEBUTS = SCENES.reduce<number[]>((acc, s, i) => [...acc, i === 0 ? 0 : acc[i - 1] + SCENES[i - 1].duree], []);
 export const DUREE_TOTALE = SCENES.reduce((a, s) => a + s.duree, 0);
 
-/** Répliques dites en voix off (Léo commente, sa bouche ne bouge pas). */
-export const VOIX_OFF = new Set(["s2c", "s3c", "s4c", "s5c", "s6b"]);
+// Tout est raconté par Léo en voix off : personne ne bouge les lèvres pendant la narration,
+// sauf Léo quand il se présente face caméra (n04) et à la toute fin (n21).
+export const VOIX_OFF = new Set(["n01", "n02", "n03", "n05", "n06", "n07", "n08", "n09", "n10", "n11", "n12", "n13", "n14", "n15", "n16", "n17", "n18", "n19", "n20"]);
 
 /** Ouverture de bouche (0..1) si le personnage parle à l'image f de la scène. */
 export const bouche = (scene: Scene, perso: string, f: number): number => {

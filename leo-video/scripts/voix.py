@@ -41,34 +41,40 @@ DEPOT = "onnx-community/Kokoro-82M-v1.0-ONNX"
 # ---------------------------------------------------------------------------
 PERSOS = {
     # Ado : voix masculine éclaircie par un peu de voix féminine, + 1,5 demi-ton
-    "leo":   {"melange": {"em_alex": 0.72, "ff_siwis": 0.28}, "hauteur": 1.5, "vitesse": 1.08},
+    "leo":   {"melange": {"em_alex": 0.72, "ff_siwis": 0.28}, "hauteur": 1.5, "vitesse": 1.04},
     "maman": {"melange": {"ff_siwis": 1.0}, "hauteur": -0.5, "vitesse": 1.0},
     "prof":  {"melange": {"pm_alex": 1.0}, "hauteur": -1.5, "vitesse": 0.92},
     "fille": {"melange": {"ff_siwis": 0.75, "if_sara": 0.25}, "hauteur": 2.5, "vitesse": 1.08},
 }
 
 # ---------------------------------------------------------------------------
-# Répliques. « dit » = texte prononcé, « affiche » = sous-titre (si différent).
-# effet "loin" : voix qui vient de 300 m plus bas (écho + filtre).
+# Narration : Léo raconte son histoire (un seul narrateur, comme les vidéos
+# « histoire » de TikTok). Les répliques des autres personnages s'affichent
+# dans des bulles (voir src/Video.tsx), elles ne sont pas lues.
+# « dit » = texte prononcé, « affiche » = sous-titre (si différent).
 # ---------------------------------------------------------------------------
 REPLIQUES = [
-    ("s1a", "leo", "Moi, c'est Léo !", None, None),
-    ("s1b", "leo", "Et j'ai un petit problème.", None, None),
-    ("s2a", "maman", "T'as fait tes devoirs ?", None, None),
-    ("s2b", "leo", "Euh… oui.", None, None),
-    ("s2c", "leo", "Premier mensonge de la journée.", None, None),
-    ("s3a", "prof", "Il est où… ton devoir ?", None, None),
-    ("s3b", "leo", "Mon chien l'a mangé.", None, None),
-    ("s3c", "leo", "J'ai même pas de chien.", None, None),
-    ("s4a", "fille", "Tu fais du sport, toi ?", None, None),
-    ("s4b", "leo", "Je soulève deux cents kilos !", "Je soulève 200 kg !", None),
-    ("s4c", "leo", "Et là… j'ai décollé.", None, None),
-    ("s5a", "maman", "Léo ! À table !", None, "loin"),
-    ("s5b", "leo", "J'arrive dans deux minutes !", "J'arrive dans 2 minutes !", None),
-    ("s5c", "leo", "Grosse erreur.", None, None),
-    ("s6a", "leo", "D'accord, d'accord ! J'ai menti !", None, None),
-    ("s6b", "leo", "Morale : dis toujours la vérité.", None, None),
-    ("s6c", "leo", "Sinon… partie deux ?", "Sinon… partie 2 ?", None),
+    ("n01", "leo", "Dans mon village, il y a une règle que personne ne peut contourner.", None, None),
+    ("n02", "leo", "Chaque fois que tu mens…", None, None),
+    ("n03", "leo", "ta tête gonfle.", None, None),
+    ("n04", "leo", "Moi, c'est Léo. Et mon problème… c'est que je mens tout le temps.", None, None),
+    ("n05", "leo", "Ce matin, ma mère me demande si j'ai fait mes devoirs.", None, None),
+    ("n06", "leo", "Je réponds : oui.", None, None),
+    ("n07", "leo", "Premier mensonge de la journée.", None, None),
+    ("n08", "leo", "À l'école, le prof me demande où est mon devoir.", None, None),
+    ("n09", "leo", "Je lui dis que mon chien l'a mangé.", None, None),
+    ("n10", "leo", "Le problème… c'est que j'ai même pas de chien.", None, None),
+    ("n11", "leo", "Après l'école, je croise la fille la plus populaire du village.", None, None),
+    ("n12", "leo", "Elle me demande si je fais du sport.", None, None),
+    ("n13", "leo", "Je lui dis que je soulève deux cents kilos.", "Je lui dis que je soulève 200 kilos.", None),
+    ("n14", "leo", "Et là… j'ai décollé.", None, None),
+    ("n15", "leo", "Trois cents mètres au-dessus du village.", "300 mètres au-dessus du village.", None),
+    ("n16", "leo", "Et ma mère me crie que c'est l'heure de manger.", None, None),
+    ("n17", "leo", "Je réponds que j'arrive dans deux minutes.", "Je réponds que j'arrive dans 2 minutes.", None),
+    ("n18", "leo", "Grosse erreur.", None, None),
+    ("n19", "leo", "Alors j'ai fait la seule chose possible. J'ai dit la vérité.", None, None),
+    ("n20", "leo", "Morale : dis toujours la vérité.", None, None),
+    ("n21", "leo", "Sinon… partie deux ?", "Sinon… partie 2 ?", None),
 ]
 
 

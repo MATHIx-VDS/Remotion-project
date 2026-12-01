@@ -14,7 +14,7 @@ import { Plastique } from "./materiaux";
 export type Yeux = "normal" | "fuyants" | "choc" | "joie" | "etourdi" | "ferme";
 export type Bouche = "sourire" | "inquiet" | "o" | "grand_sourire" | "colere" | "neutre" | "crie";
 export type Sourcils = "neutre" | "inquiet" | "colere" | "hauts";
-export type Coiffure = "boucles" | "chignon" | "chauve" | "longs";
+export type Coiffure = "boucles" | "chignon" | "chauve" | "longs" | "court";
 
 export type Tenue = {
   peau: string;
@@ -80,6 +80,14 @@ export const PROF: Tenue = {
   coiffure: "chauve",
   lunettes: true,
   cravate: "#c0392b",
+};
+export const VOISIN: Tenue = {
+  peau: "#e7b48c",
+  haut: "#3fae6a",
+  bas: "#c9b48a",
+  chaussures: "#4a3326",
+  cheveux: "#3b2416",
+  coiffure: "court",
 };
 export const FILLE: Tenue = {
   peau: "#f3c39c",
@@ -289,8 +297,8 @@ const Cheveux = ({ tenue, r }: { tenue: Tenue; r: number }) => {
     return (
       <group>
         {BOUCLES.map(([x, y, z, t], i) => (
-          <mesh key={i} position={surface(x, y, z, r, 0)} castShadow>
-            <icosahedronGeometry args={[t * (1 + r * 0.15), 1]} />
+          <mesh key={i} position={surface(x, y, z, r, 0)} rotation={[(i * 0.7) % 0.6 - 0.3, (i * 1.3) % 0.8 - 0.4, (i * 0.9) % 0.5 - 0.25]} castShadow>
+            <boxGeometry args={[t * 1.45 * (1 + r * 0.15), t * 1.25 * (1 + r * 0.15), t * 1.45 * (1 + r * 0.15)]} />
             {mat}
           </mesh>
         ))}
@@ -309,6 +317,17 @@ const Cheveux = ({ tenue, r }: { tenue: Tenue; r: number }) => {
         <mesh position={surface(0, 0.62, -0.2, r, 0.12)} castShadow>
           <sphereGeometry args={[0.24, 20, 16]} />{mat}
         </mesh>
+      </group>
+    );
+  }
+  if (tenue.coiffure === "court") {
+    return (
+      <group>
+        <mesh position={surface(0, 0.52, -0.02, r, 0.04)} scale={[1.06, 0.18, 1.06]} castShadow><boxGeometry />{mat}</mesh>
+        <mesh position={surface(0.18, 0.47, 0.47, r, 0.05)} scale={[0.6, 0.18, 0.14]} rotation={[0, 0, -0.15]} castShadow><boxGeometry />{mat}</mesh>
+        <mesh position={surface(0, 0.15, -0.5, r, 0.03)} scale={[1.06, 0.75, 0.1]} castShadow><boxGeometry />{mat}</mesh>
+        <mesh position={surface(-0.5, 0.25, 0, r, 0.03)} scale={[0.1, 0.5, 1.0]} castShadow><boxGeometry />{mat}</mesh>
+        <mesh position={surface(0.5, 0.25, 0, r, 0.03)} scale={[0.1, 0.5, 1.0]} castShadow><boxGeometry />{mat}</mesh>
       </group>
     );
   }

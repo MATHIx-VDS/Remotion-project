@@ -1,35 +1,35 @@
 # 🎈 Léo — le garçon dont la tête gonfle quand il ment
 
-Vidéo verticale **9:16 (1080 × 1920)** d'environ **41 secondes**, entièrement fabriquée en code avec [Remotion](https://www.remotion.dev) et Three.js. Aucun générateur vidéo IA (Veo, Kling, Sora) : les personnages en blocs, les décors et les animations sont construits en 3D, donc **le même Léo d'un bout à l'autre**.
+Vidéo verticale **9:16 (1080 × 1920)** d'environ **55 secondes**, au format « histoire racontée » de TikTok : un seul narrateur (Léo), des plans courts, des gros plans, des bulles de dialogue et des sous-titres jaunes mot à mot. Tout est fabriqué en code avec [Remotion](https://www.remotion.dev) et Three.js : le même Léo d'un bout à l'autre, sans générateur vidéo IA.
 
-## L'histoire (6 scènes)
+## L'histoire
 
-| # | Scène | Ce qui se passe | Texte du haut |
+| # | Scène | Narration (résumé) | Bulles / textes |
 |---|---|---|---|
-| 1 | Rue du village | « Moi, c'est Léo ! Et j'ai un petit problème. » — sa tête gonfle un peu, *pop* | — |
-| 2 | Cuisine | Maman : « T'as fait tes devoirs ? » Léo, regard fuyant : « Euh… oui. » — *POP*, la tête double | MENSONGE N°1 |
-| 3 | Devant l'école | Le prof chauve à lunettes : « Il est où… ton devoir ? » « Mon chien l'a mangé. » — *POP* | MENSONGE N°2 |
-| 4 | Dans la rue | La fille : « Tu fais du sport, toi ? » « Je soulève 200 kg ! » — *POP*, la tête l'emporte dans le ciel | MENSONGE N°3 |
-| 5 | Dans le ciel | Maman, d'en bas : « Léo ! À table ! » « J'arrive dans 2 minutes ! » — *POP* | 300 MÈTRES |
-| 6 | La vérité | « D'accord, d'accord ! J'ai menti ! » — la tête se dégonfle, vrille, chute, étoiles. « Morale : dis toujours la vérité. Sinon… partie 2 ? » | LA VÉRITÉ |
+| 1 | Le village | « Dans mon village, il y a une règle… chaque fois que tu mens, ta tête gonfle. » Un voisin ment : *POP*. « Moi, c'est Léo… je mens tout le temps. » | « J'ai jamais triché aux cartes ! » |
+| 2 | Cuisine | Maman demande les devoirs. « Je réponds : oui. » *POP* | « T'as fait tes devoirs ? » · MENSONGE N°1 |
+| 3 | École | « Mon chien l'a mangé. » *POP* « Le problème… j'ai même pas de chien. » | « Il est où, ton devoir ? » · MENSONGE N°2 |
+| 4 | Rue | La fille la plus populaire du village. « Je soulève 200 kilos. » *POP* « Et là… j'ai décollé. » | « Tu fais du sport ? » · MENSONGE N°3 |
+| 5 | Ciel | « 300 mètres au-dessus du village. » Maman crie d'en bas. « J'arrive dans 2 minutes. » *POP* « Grosse erreur. » | « LÉO ! À TABLE ! » · 300 MÈTRES |
+| 6 | La vérité | « J'ai dit la vérité. » La tête se dégonfle, vrille, chute, étoiles. « Morale : dis toujours la vérité. Sinon… partie 2 ? » | « D'accord… J'AI MENTI ! » · LA VÉRITÉ |
 
-Les voix off de Léo (« Premier mensonge de la journée », « J'ai même pas de chien »…) sont dites sans bouger les lèvres ; les dialogues font bouger la bouche des personnages.
+## Les deux versions
 
-## Ce qui est inclus
-
-- **Voix** : synthèse vocale [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) (licence Apache 2.0, usage commercial autorisé). Kokoro n'a qu'une voix française féminine, donc :
-  - Léo = voix masculine (espagnole) lisant le français, mélangée à un peu de voix féminine et légèrement aiguë → voix d'ado ;
-  - Maman = voix française ; Prof = voix masculine (portugaise) plus grave ; Fille = voix française plus aiguë.
-  - Chaque réplique a été vérifiée par transcription automatique (Whisper). Il reste un léger accent sur les voix masculines.
-- **Sous-titres** jaunes en gras, **un mot à la fois**, calés sur la voix au mot près.
-- **Textes du haut** en majuscules, **bulle de BD « POP ! »** + flash à chaque mensonge.
-- **Bruitages** (pop, couinement de ballon, boing, décollage, vent, oiseaux, dégonflage « pfrrrt », crash, étoiles) et **musique** pizzicato : tous **synthétisés** par `scripts/sons.py`, donc sans problème de droits.
+- **`Leo`, sans musique** (version principale) : narration + bruitages. Ajoutez la musique **dans TikTok** : *Ajouter un son*, ou, sur une vidéo dont vous aimez le son, touchez le disque en bas à droite puis *Utiliser ce son*. TikTok a les droits sur les sons de sa bibliothèque.
+- **`LeoAvecMusique`** : même vidéo avec la petite musique pizzicato synthétisée par le projet (libre de droits).
 
 ## Publier sur TikTok
 
-1. Récupérez `out/leo.mp4` (envoyé dans la conversation).
-2. Dans TikTok, activez l'étiquette **« Contenu généré par IA »** : les voix sont des voix de synthèse.
-3. Pas besoin de sous-titres automatiques : ils sont déjà incrustés. Si vous ajoutez quand même du texte dans CapCut ou TikTok, laissez libre la zone du milieu-bas de l'écran (vers 60 % de la hauteur) où sont les sous-titres.
+1. Récupérez le MP4 (envoyé dans la conversation).
+2. Ajoutez le son depuis la bibliothèque TikTok (version sans musique), volume du son original à 100 % et musique vers 15-25 % pour que la voix reste audible.
+3. Activez l'étiquette **« Contenu généré par IA »** : la voix est une voix de synthèse.
+4. Les sous-titres sont déjà incrustés : n'ajoutez pas les sous-titres automatiques.
+
+## La voix
+
+Synthèse vocale [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) (licence Apache 2.0, usage commercial autorisé) : une voix masculine lisant le français, mélangée à un peu de voix féminine et légèrement aiguë pour sonner « ado ». Chaque phrase est vérifiée par transcription automatique (Whisper). Il reste un léger accent.
+
+**Pour une voix plus naturelle**, le mieux est d'enregistrer la narration vous-même (texte complet dans `scripts/voix.py`, une phrase par fichier `public/voix/n01.wav` … `n21.wav`), puis de relancer le minutage : la vidéo se recale toute seule sur vos durées.
 
 ## Modifier la vidéo depuis un iPad (GitHub Codespaces)
 
@@ -40,50 +40,48 @@ Les voix off de Léo (« Premier mensonge de la journée », « J'ai même pas d
    npm install
    npm run studio
    ```
-   Codespaces propose d'ouvrir le port **3000** dans le navigateur : c'est **Remotion Studio**, avec une timeline pour voir chaque image.
-3. Pour fabriquer le MP4 : `npm run render` → fichier `out/leo.mp4` (clic droit → *Download*). Comptez 10 à 20 minutes : la 3D est calculée sans carte graphique.
+   Ouvrez le port **3000** dans le navigateur : c'est **Remotion Studio**, avec une timeline image par image.
+3. Pour fabriquer le MP4 : `npm run render` (sans musique) ou `npx remotion render LeoAvecMusique out/leo-musique.mp4`. Comptez 10 à 20 minutes : la 3D est calculée sans carte graphique.
 
 ### Où changer quoi
 
 | Je veux changer… | Fichier |
 |---|---|
-| le minutage, les pauses, l'ordre des répliques | `src/timeline.ts` |
-| les textes du haut, la bulle POP, les sous-titres, le volume des sons | `src/Video.tsx` |
-| les mouvements, expressions, caméras de chaque scène | `src/scenes/Scenes.tsx` |
+| le texte de la narration, la voix | `scripts/voix.py` puis `npm run voix` |
+| le minutage, les pauses | `src/timeline.ts` |
+| les bulles, textes du haut, « POP ! », sous-titres, volumes | `src/Video.tsx` |
+| les plans, caméras, expressions | `src/scenes/Scenes.tsx` |
 | la taille de la tête à chaque scène | `TETE` dans `src/scenes/commun.tsx` |
-| les couleurs et tenues des personnages | `LEO`, `MAMAN`, `PROF`, `FILLE` dans `src/3d/Personnage.tsx` |
-| le village, la cuisine, l'école, les nuages | `src/3d/Decors.tsx` |
-| le texte des répliques ou les voix | `scripts/voix.py` puis `npm run voix` |
+| les personnages (couleurs, coiffures) | `src/3d/Personnage.tsx` |
+| le village, la cuisine, l'école, la lumière | `src/3d/Decors.tsx` |
 
 ### Régénérer les voix (facultatif)
 
-Les fichiers audio sont déjà dans `public/voix/`. Pour changer une réplique :
 ```bash
 pip install -r requirements.txt     # Python 3.10 à 3.12
 npm run voix                         # régénère public/voix/*.wav et src/voix.json
 ```
-Le minutage de la vidéo (`src/timeline.ts`) se recale tout seul sur la nouvelle durée des voix.
 
 ## Comment c'est construit
 
 ```
 leo-video/
 ├── src/
-│   ├── Root.tsx            composition « Leo » 1080×1920, 30 i/s
-│   ├── Video.tsx           montage : scènes, sous-titres, textes, bulles POP, audio
-│   ├── timeline.ts         minutage calculé depuis la durée réelle des voix
+│   ├── Root.tsx            compositions « Leo » et « LeoAvecMusique » (1080×1920, 30 i/s)
+│   ├── Video.tsx           montage : scènes, sous-titres, bulles, POP, traits de vitesse, audio
+│   ├── timeline.ts         minutage calculé depuis la durée réelle de la narration
 │   ├── voix.json           durées + minutage mot à mot (généré par scripts/voix.py)
 │   ├── scenes/
-│   │   ├── commun.tsx      toile 3D, ressorts, secousses de caméra
-│   │   └── Scenes.tsx      les 6 scènes
+│   │   ├── commun.tsx      toile 3D, ressorts, secousses, découpage en plans
+│   │   └── Scenes.tsx      les 6 scènes, chacune découpée en plans courts
 │   └── 3d/
-│       ├── Personnage.tsx  personnage en blocs ; tête-cube qui devient ballon en gonflant
+│       ├── Personnage.tsx  personnages en blocs ; tête-cube qui devient ballon en gonflant
 │       ├── Decors.tsx      village, montagnes, nuages, cuisine, école, effets
 │       └── materiaux.tsx   matériau « plastique de jouet »
 ├── scripts/
-│   ├── voix.py             répliques (Kokoro) + minutage des sous-titres (Whisper)
+│   ├── voix.py             narration (Kokoro) + minutage des sous-titres (Whisper)
 │   └── sons.py             bruitages et musique synthétisés
 └── public/                 voix et sons utilisés par la vidéo
 ```
 
-L'astuce de la tête-ballon : la géométrie de la tête contient une seconde forme (une sphère). Plus la tête gonfle, plus le cube se transforme en sphère, et le visage et les boucles suivent la surface.
+L'astuce de la tête-ballon : la géométrie de la tête contient une seconde forme (une sphère). Plus la tête gonfle, plus le cube se transforme en sphère, et le visage et les cheveux suivent la surface.
