@@ -1,0 +1,547 @@
+{
+ "duration": 38.481,
+ "chunks": [
+  {
+   "id": "c1",
+   "text": "Dans cette ville, quand tu mens... ta tête gonfle.",
+   "start": 0.3,
+   "end": 3.633
+  },
+  {
+   "id": "c2",
+   "text": "Moi, Léo, dix-huit ans.",
+   "start": 3.983,
+   "end": 5.465
+  },
+  {
+   "id": "c3",
+   "text": "Et je mens... beaucoup.",
+   "start": 5.615,
+   "end": 7.096
+  },
+  {
+   "id": "c4",
+   "text": "Ce matin, à l'école,",
+   "start": 7.396,
+   "end": 8.878
+  },
+  {
+   "id": "c5",
+   "text": "la prof me demande :",
+   "start": 8.978,
+   "end": 10.459
+  },
+  {
+   "id": "c6",
+   "text": "T'as fait tes devoirs ?",
+   "start": 10.559,
+   "end": 12.041
+  },
+  {
+   "id": "c7",
+   "text": "J'ai dit oui.",
+   "start": 12.291,
+   "end": 13.402
+  },
+  {
+   "id": "c8",
+   "text": "Ma tête a doublé.",
+   "start": 14.002,
+   "end": 15.483
+  },
+  {
+   "id": "c9",
+   "text": "Toute la classe me fixe.",
+   "start": 15.683,
+   "end": 17.535
+  },
+  {
+   "id": "c10",
+   "text": "J'ai dit : c'est une allergie.",
+   "start": 17.735,
+   "end": 19.587
+  },
+  {
+   "id": "c11",
+   "text": "Elle a encore gonflé.",
+   "start": 20.187,
+   "end": 21.669
+  },
+  {
+   "id": "c12",
+   "text": "Le directeur débarque :",
+   "start": 21.919,
+   "end": 23.03
+  },
+  {
+   "id": "c13",
+   "text": "Tout va bien, Léo ?",
+   "start": 23.13,
+   "end": 24.611
+  },
+  {
+   "id": "c14",
+   "text": "J'ai dit : super bien.",
+   "start": 24.861,
+   "end": 26.343
+  },
+  {
+   "id": "c15",
+   "text": "Ma tête a traversé le plafond.",
+   "start": 27.043,
+   "end": 29.265
+  },
+  {
+   "id": "c16",
+   "text": "Maintenant, je flotte au-dessus de la ville.",
+   "start": 29.715,
+   "end": 32.307
+  },
+  {
+   "id": "c17",
+   "text": "Et ma mère m'appelle :",
+   "start": 32.607,
+   "end": 34.089
+  },
+  {
+   "id": "c18",
+   "text": "T'es où ?",
+   "start": 34.189,
+   "end": 34.93
+  },
+  {
+   "id": "c19",
+   "text": "J'ai dit : à la bibliothèque.",
+   "start": 35.23,
+   "end": 37.081
+  }
+ ],
+ "words": [
+  {
+   "text": "Dans",
+   "start": 0.3,
+   "end": 0.67
+  },
+  {
+   "text": "cette",
+   "start": 0.67,
+   "end": 1.041
+  },
+  {
+   "text": "ville,",
+   "start": 1.041,
+   "end": 1.411
+  },
+  {
+   "text": "quand",
+   "start": 1.411,
+   "end": 1.781
+  },
+  {
+   "text": "tu",
+   "start": 1.781,
+   "end": 2.152
+  },
+  {
+   "text": "mens",
+   "start": 2.152,
+   "end": 2.522
+  },
+  {
+   "text": "ta",
+   "start": 2.522,
+   "end": 2.893
+  },
+  {
+   "text": "tête",
+   "start": 2.893,
+   "end": 3.263
+  },
+  {
+   "text": "gonfle.",
+   "start": 3.263,
+   "end": 3.633
+  },
+  {
+   "text": "Moi,",
+   "start": 3.983,
+   "end": 4.354
+  },
+  {
+   "text": "Léo,",
+   "start": 4.354,
+   "end": 4.724
+  },
+  {
+   "text": "dix-huit",
+   "start": 4.724,
+   "end": 5.094
+  },
+  {
+   "text": "ans.",
+   "start": 5.094,
+   "end": 5.465
+  },
+  {
+   "text": "Et",
+   "start": 5.615,
+   "end": 5.985
+  },
+  {
+   "text": "je",
+   "start": 5.985,
+   "end": 6.356
+  },
+  {
+   "text": "mens",
+   "start": 6.356,
+   "end": 6.726
+  },
+  {
+   "text": "beaucoup.",
+   "start": 6.726,
+   "end": 7.096
+  },
+  {
+   "text": "Ce",
+   "start": 7.396,
+   "end": 7.767
+  },
+  {
+   "text": "matin,",
+   "start": 7.767,
+   "end": 8.137
+  },
+  {
+   "text": "à",
+   "start": 8.137,
+   "end": 8.507
+  },
+  {
+   "text": "l'école,",
+   "start": 8.507,
+   "end": 8.878
+  },
+  {
+   "text": "la",
+   "start": 8.978,
+   "end": 9.348
+  },
+  {
+   "text": "prof",
+   "start": 9.348,
+   "end": 9.719
+  },
+  {
+   "text": "me",
+   "start": 9.719,
+   "end": 10.089
+  },
+  {
+   "text": "demande",
+   "start": 10.089,
+   "end": 10.459
+  },
+  {
+   "text": "T'as",
+   "start": 10.559,
+   "end": 10.93
+  },
+  {
+   "text": "fait",
+   "start": 10.93,
+   "end": 11.3
+  },
+  {
+   "text": "tes",
+   "start": 11.3,
+   "end": 11.67
+  },
+  {
+   "text": "devoirs",
+   "start": 11.67,
+   "end": 12.041
+  },
+  {
+   "text": "J'ai",
+   "start": 12.291,
+   "end": 12.661
+  },
+  {
+   "text": "dit",
+   "start": 12.661,
+   "end": 13.031
+  },
+  {
+   "text": "oui.",
+   "start": 13.031,
+   "end": 13.402
+  },
+  {
+   "text": "Ma",
+   "start": 14.002,
+   "end": 14.372
+  },
+  {
+   "text": "tête",
+   "start": 14.372,
+   "end": 14.743
+  },
+  {
+   "text": "a",
+   "start": 14.743,
+   "end": 15.113
+  },
+  {
+   "text": "doublé.",
+   "start": 15.113,
+   "end": 15.483
+  },
+  {
+   "text": "Toute",
+   "start": 15.683,
+   "end": 16.054
+  },
+  {
+   "text": "la",
+   "start": 16.054,
+   "end": 16.424
+  },
+  {
+   "text": "classe",
+   "start": 16.424,
+   "end": 16.794
+  },
+  {
+   "text": "me",
+   "start": 16.794,
+   "end": 17.165
+  },
+  {
+   "text": "fixe.",
+   "start": 17.165,
+   "end": 17.535
+  },
+  {
+   "text": "J'ai",
+   "start": 17.735,
+   "end": 18.106
+  },
+  {
+   "text": "dit",
+   "start": 18.106,
+   "end": 18.476
+  },
+  {
+   "text": "c'est",
+   "start": 18.476,
+   "end": 18.846
+  },
+  {
+   "text": "une",
+   "start": 18.846,
+   "end": 19.217
+  },
+  {
+   "text": "allergie.",
+   "start": 19.217,
+   "end": 19.587
+  },
+  {
+   "text": "Elle",
+   "start": 20.187,
+   "end": 20.557
+  },
+  {
+   "text": "a",
+   "start": 20.557,
+   "end": 20.928
+  },
+  {
+   "text": "encore",
+   "start": 20.928,
+   "end": 21.298
+  },
+  {
+   "text": "gonflé.",
+   "start": 21.298,
+   "end": 21.669
+  },
+  {
+   "text": "Le",
+   "start": 21.919,
+   "end": 22.289
+  },
+  {
+   "text": "directeur",
+   "start": 22.289,
+   "end": 22.659
+  },
+  {
+   "text": "débarque",
+   "start": 22.659,
+   "end": 23.03
+  },
+  {
+   "text": "Tout",
+   "start": 23.13,
+   "end": 23.5
+  },
+  {
+   "text": "va",
+   "start": 23.5,
+   "end": 23.87
+  },
+  {
+   "text": "bien,",
+   "start": 23.87,
+   "end": 24.241
+  },
+  {
+   "text": "Léo",
+   "start": 24.241,
+   "end": 24.611
+  },
+  {
+   "text": "J'ai",
+   "start": 24.861,
+   "end": 25.231
+  },
+  {
+   "text": "dit",
+   "start": 25.231,
+   "end": 25.602
+  },
+  {
+   "text": "super",
+   "start": 25.602,
+   "end": 25.972
+  },
+  {
+   "text": "bien.",
+   "start": 25.972,
+   "end": 26.343
+  },
+  {
+   "text": "Ma",
+   "start": 27.043,
+   "end": 27.413
+  },
+  {
+   "text": "tête",
+   "start": 27.413,
+   "end": 27.783
+  },
+  {
+   "text": "a",
+   "start": 27.783,
+   "end": 28.154
+  },
+  {
+   "text": "traversé",
+   "start": 28.154,
+   "end": 28.524
+  },
+  {
+   "text": "le",
+   "start": 28.524,
+   "end": 28.894
+  },
+  {
+   "text": "plafond.",
+   "start": 28.894,
+   "end": 29.265
+  },
+  {
+   "text": "Maintenant,",
+   "start": 29.715,
+   "end": 30.085
+  },
+  {
+   "text": "je",
+   "start": 30.085,
+   "end": 30.456
+  },
+  {
+   "text": "flotte",
+   "start": 30.456,
+   "end": 30.826
+  },
+  {
+   "text": "au-dessus",
+   "start": 30.826,
+   "end": 31.196
+  },
+  {
+   "text": "de",
+   "start": 31.196,
+   "end": 31.567
+  },
+  {
+   "text": "la",
+   "start": 31.567,
+   "end": 31.937
+  },
+  {
+   "text": "ville.",
+   "start": 31.937,
+   "end": 32.307
+  },
+  {
+   "text": "Et",
+   "start": 32.607,
+   "end": 32.978
+  },
+  {
+   "text": "ma",
+   "start": 32.978,
+   "end": 33.348
+  },
+  {
+   "text": "mère",
+   "start": 33.348,
+   "end": 33.719
+  },
+  {
+   "text": "m'appelle",
+   "start": 33.719,
+   "end": 34.089
+  },
+  {
+   "text": "T'es",
+   "start": 34.189,
+   "end": 34.559
+  },
+  {
+   "text": "où",
+   "start": 34.559,
+   "end": 34.93
+  },
+  {
+   "text": "J'ai",
+   "start": 35.23,
+   "end": 35.6
+  },
+  {
+   "text": "dit",
+   "start": 35.6,
+   "end": 35.97
+  },
+  {
+   "text": "à",
+   "start": 35.97,
+   "end": 36.341
+  },
+  {
+   "text": "la",
+   "start": 36.341,
+   "end": 36.711
+  },
+  {
+   "text": "bibliothèque.",
+   "start": 36.711,
+   "end": 37.081
+  }
+ ],
+ "hasAudio": false
+}
