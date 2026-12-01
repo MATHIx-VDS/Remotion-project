@@ -1,21 +1,97 @@
 [
-  {"id": "c1",  "text": "Dans cette ville, quand tu mens... ta tête gonfle.", "pause": 0.35},
-  {"id": "c2",  "text": "Moi, Léo, dix-huit ans.", "pause": 0.15},
-  {"id": "c3",  "text": "Et je mens... beaucoup.", "pause": 0.3},
-  {"id": "c4",  "text": "Ce matin, à l'école,", "pause": 0.1},
-  {"id": "c5",  "text": "la prof me demande :", "pause": 0.1},
-  {"id": "c6",  "text": "T'as fait tes devoirs ?", "pause": 0.25},
-  {"id": "c7",  "text": "J'ai dit oui.", "pause": 0.6},
-  {"id": "c8",  "text": "Ma tête a doublé.", "pause": 0.2},
-  {"id": "c9",  "text": "Toute la classe me fixe.", "pause": 0.2},
-  {"id": "c10", "text": "J'ai dit : c'est une allergie.", "pause": 0.6},
-  {"id": "c11", "text": "Elle a encore gonflé.", "pause": 0.25},
-  {"id": "c12", "text": "Le directeur débarque :", "pause": 0.1},
-  {"id": "c13", "text": "Tout va bien, Léo ?", "pause": 0.25},
-  {"id": "c14", "text": "J'ai dit : super bien.", "pause": 0.7},
-  {"id": "c15", "text": "Ma tête a traversé le plafond.", "pause": 0.45},
-  {"id": "c16", "text": "Maintenant, je flotte au-dessus de la ville.", "pause": 0.3},
-  {"id": "c17", "text": "Et ma mère m'appelle :", "pause": 0.1},
-  {"id": "c18", "text": "T'es où ?", "pause": 0.3},
-  {"id": "c19", "text": "J'ai dit : à la bibliothèque.", "pause": 1.4}
+ {
+  "id": "c1",
+  "text": "Dans cette ville, quand tu mens... ta tête gonfle.",
+  "pause": 0.35
+ },
+ {
+  "id": "c2",
+  "text": "Moi, Léo, dix-huit ans.",
+  "pause": 0.15
+ },
+ {
+  "id": "c3",
+  "text": "Et je mens... beaucoup.",
+  "pause": 0.3
+ },
+ {
+  "id": "c4",
+  "text": "Ce matin, à l'école,",
+  "pause": 0.1
+ },
+ {
+  "id": "c5",
+  "text": "la prof me demande :",
+  "pause": 0.1
+ },
+ {
+  "id": "c6",
+  "text": "T'as fait tes devoirs ?",
+  "pause": 0.25
+ },
+ {
+  "id": "c7",
+  "text": "J'ai dit oui.",
+  "pause": 0.6
+ },
+ {
+  "id": "c8",
+  "text": "Ma tête a doublé.",
+  "pause": 0.2
+ },
+ {
+  "id": "c9",
+  "text": "Toute la classe me fixe.",
+  "pause": 0.2
+ },
+ {
+  "id": "c10",
+  "text": "J'ai dit : c'est une allergie.",
+  "pause": 0.6
+ },
+ {
+  "id": "c11",
+  "text": "Elle a encore gonflé.",
+  "pause": 0.25
+ },
+ {
+  "id": "c12",
+  "text": "Le directeur débarque :",
+  "pause": 0.1
+ },
+ {
+  "id": "c13",
+  "text": "Tout va bien, Léo ?",
+  "pause": 0.25
+ },
+ {
+  "id": "c14",
+  "text": "J'ai dit : super bien.",
+  "pause": 0.7
+ },
+ {
+  "id": "c15",
+  "text": "Ma tête a traversé le plafond.",
+  "pause": 0.45
+ },
+ {
+  "id": "c16",
+  "text": "Maintenant, je flotte au-dessus de la ville.",
+  "pause": 0.3
+ },
+ {
+  "id": "c17",
+  "text": "Et ma mère m'appelle :",
+  "pause": 0.1
+ },
+ {
+  "id": "c18",
+  "text": "Léo, t'es où ?",
+  "pause": 0.3
+ },
+ {
+  "id": "c19",
+  "text": "J'ai dit : à la bibliothèque.",
+  "pause": 1.4
+ }
 ]
