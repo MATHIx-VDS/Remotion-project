@@ -251,7 +251,7 @@ export const VideoLeo = ({ musique = false }: { musique?: boolean }) => (
 
     {musique && (
       <Audio src={staticFile("sons/musique.wav")} loop
-        volume={(f) => interpolate(f, [0, 10, DUREE_TOTALE - 30, DUREE_TOTALE], [0, 0.12, 0.12, 0], { extrapolateRight: "clamp" })} />
+        volume={(f) => interpolate(f, [0, 10, DUREE_TOTALE - 30, DUREE_TOTALE], [0, 0.28, 0.28, 0], { extrapolateRight: "clamp" })} />
     )}
   </AbsoluteFill>
 );
