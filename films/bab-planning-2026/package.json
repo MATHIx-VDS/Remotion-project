@@ -6,7 +6,7 @@
   "scripts": {
     "studio": "remotion studio",
     "check": "tsc --noEmit",
-    "render": "remotion render Planning out/planning-2026-2027.mp4 --crf=18 && remotion render Telethon out/telethon-2026.mp4 --crf=18"
+    "render": "remotion render Planning out/planning-2026-2027.mp4 --crf=18 && remotion render Telethon out/telethon-2026.mp4 --crf=18 && remotion render Boutique out/boutique-noel-2026.mp4 --crf=18"
   },
   "dependencies": {
     "@remotion/cli": "4.0.529",

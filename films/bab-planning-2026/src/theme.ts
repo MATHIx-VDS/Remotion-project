@@ -56,6 +56,14 @@ export const TT = {
   total: 1070, //  17,8 s
 };
 
+export const TB = {
+  hook: 0, //      0,0 s   CADEAUX DE NOËL ?
+  catalog: 160, // 2,7 s   guide cadeaux : 3 rayons + « commande en ligne » (défilement vertical)
+  pages: [0, 170, 350, 520] as const, // arrivée de chaque page, relative à `catalog`
+  end: 850, //     14,2 s  BOUTIQUE DU CLUB · boxe-academie.fr
+  total: 1080, //  18,0 s
+};
+
 // ---------- Formats et zones de sécurité Reels ----------
 export const W = 1080;
 export const H = 1920;

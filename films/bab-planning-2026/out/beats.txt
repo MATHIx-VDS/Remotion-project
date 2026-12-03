@@ -47,3 +47,17 @@ Tempo conseillé : ~90 BPM, musique douce et chaleureuse (piano, guitare acousti
 0:15.00 (f900)   final   « MERCI POUR VOTRE SOLIDARITÉ »
 0:15.83 (f950)   tick    BOXE ACADÉMIE BRIVE
 0:17.83 (f1070)  fin
+
+=== boutique-noel-2026.mp4 · 18,00 s ===
+Tempo conseillé : ~100 BPM, musique festive mais sobre (clochettes légères sur un beat hip-hop/lo-fi).
+
+0:00.00 (f0)     IMPACT  « CADEAUX DE NOËL ? »
+0:00.60 (f36)    doux    « Pense à la boutique du club. »
+0:02.67 (f160)   whoosh  PETITS PRIX. · corde à sauter 8 € · bonnet 10 € · claquettes 16 €
+0:05.50 (f330)   whoosh  défilement → 100 % CLUB. · sweats 35 € · tee-shirt oversize 20 €
+0:08.50 (f510)   whoosh  défilement → POUR LA SALLE. · gants 30 € · sac de sport 25 €
+0:11.33 (f680)   whoosh  défilement → COMMANDE EN LIGNE. (3 étapes)
+0:14.17 (f850)   impact  end card BOUTIQUE DU CLUB.
+0:14.73 (f884)   tick    soulignement orange
+0:14.83 (f890)   tick    bouton « COMMANDER » sur HelloAsso
+0:18.00 (f1080)  fin

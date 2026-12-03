@@ -1,8 +1,10 @@
 /* Couvertures 1080x1920 (l'essentiel tient dans le recadrage 3:4 de la grille Instagram : y 240 → 1680). */
 import React from 'react';
-import { AbsoluteFill } from 'remotion';
+import { AbsoluteFill, Img, staticFile } from 'remotion';
 import './fonts';
 import { COPY, TELETHON } from '../data/planning';
+import { SHELVES, SHOP, euro } from '../data/boutique';
+import { Snow } from './components/Snow';
 import { Grain, Vignette } from './components/Atmosphere';
 import { Board } from './components/Board';
 import { LineIcon } from './components/Icons';
@@ -11,6 +13,7 @@ import { WarmBackground } from './components/Warm';
 import { C, FONT, rgba } from './theme';
 
 const DONE = -600; // animations déjà terminées à l'image 0
+const COVER_PICKS = ['Sweat à capuche noir', 'Bonnet', 'Gants entraînement']; // produits de la couverture « cadeaux »
 
 export const CoverPlanning: React.FC = () => (
   <AbsoluteFill style={{ background: C.bg }}>
@@ -50,6 +53,36 @@ export const CoverTelethon: React.FC = () => {
       </div>
       <Vignette strength={0.5} />
       <Grain opacity={0.045} />
+    </AbsoluteFill>
+  );
+};
+
+export const CoverBoutique: React.FC = () => {
+  const picks = SHELVES.flatMap((s) => s.products).filter((p) => COVER_PICKS.includes(p.name));
+  return (
+    <AbsoluteFill style={{ background: C.bg }}>
+      <AbsoluteFill style={{ background: `radial-gradient(90% 50% at 50% 85%, ${rgba(C.orange, 0.18)}, transparent 70%)` }} />
+      <Snow opacity={0.9} />
+      <div style={{ position: 'absolute', left: 0, width: 1080, top: 380, textAlign: 'center', fontFamily: FONT.title, fontWeight: 600, fontSize: 40, letterSpacing: '0.08em', color: C.white }}>
+        {SHOP.club[0]} <span style={{ color: C.orange }}>{SHOP.club[1]}</span> {SHOP.club[2]}
+      </div>
+      <MaskText align="center" segs={[{ text: SHOP.hook[0] }]} y={480} size={210} start={DONE} />
+      <MaskText align="center" segs={[{ text: SHOP.hook[1], color: C.orange }]} y={700} size={180} start={DONE} />
+      <div style={{ position: 'absolute', left: 0, width: 1080, top: 960, display: 'flex', justifyContent: 'center', gap: 30 }}>
+        {picks.map((p) => (
+          <div key={p.name} style={{ width: 280, textAlign: 'center' }}>
+            <div style={{ width: 280, height: 280, borderRadius: 26, background: '#FFFFFF', overflow: 'hidden', position: 'relative', boxShadow: '0 26px 60px rgba(0,0,0,0.55)' }}>
+              <Img src={staticFile(p.img)} style={{ position: 'absolute', left: 14, top: 14, width: 252, height: 252, objectFit: 'contain' }} />
+            </div>
+            <div style={{ marginTop: 16, fontFamily: FONT.title, fontWeight: 700, fontSize: 64, color: C.orange, lineHeight: 1 }}>{euro(p.price)}</div>
+          </div>
+        ))}
+      </div>
+      <div style={{ position: 'absolute', left: 0, width: 1080, top: 1400, textAlign: 'center', fontFamily: FONT.ui, fontWeight: 700, fontSize: 34, letterSpacing: '0.14em', color: C.white }}>
+        {SHOP.coverLabel}
+      </div>
+      <Vignette strength={0.5} />
+      <Grain />
     </AbsoluteFill>
   );
 };

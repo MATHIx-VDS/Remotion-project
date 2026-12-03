@@ -1,18 +1,19 @@
-# Boxe Académie Brive · Planning 2026-2027 + Téléthon 2026
+# Boxe Académie Brive · Planning 2026-2027 + Téléthon 2026 + Boutique de Noël
 
-Deux Reels 9:16 (1080x1920, 60 i/s, H.264 CRF 18), sans son, avec couvertures et légendes.
+Trois Reels 9:16 (1080x1920, 60 i/s, H.264 CRF 18), sans son, avec couvertures et légendes.
 
 | Livrable | Contenu |
 |---|---|
 | `out/planning-2026-2027.mp4` | 31,5 s : intro « PLANNING 2026–2027 / MIS À JOUR. », compteur 10H → 21H30, zoom jour par jour, dézoom « UN COURS POUR TOI. », end card, planning complet figé 2 s |
 | `out/telethon-2026.mp4` | 17,8 s : vente de gâteaux du samedi 5 décembre, 10H – 12H, ton chaud, typographie et icônes au trait |
-| `out/cover-planning.jpg`, `out/cover-telethon.jpg` | couvertures 1080x1920 (l'essentiel tient dans le recadrage 3:4 de la grille) |
+| `out/boutique-noel-2026.mp4` | 18 s : « CADEAUX DE NOËL ? », guide cadeaux par budget (8 produits, vrais prix du site), commande en ligne, end card boutique |
+| `out/cover-planning.jpg`, `out/cover-telethon.jpg`, `out/cover-boutique.jpg` | couvertures 1080x1920 (l'essentiel tient dans le recadrage 3:4 de la grille) |
 | `out/legendes.txt` | une légende par vidéo (CTA, 2 emojis max, hashtags) |
 | `out/beats.txt` | temps forts pour caler musique et bruitages |
 
 ## Modifier le planning
 
-Tout vient de **`data/planning.ts`** (cours, horaires, badges, accroches, textes de l'end card et du Téléthon).
+Tout vient de **`data/planning.ts`** (et **`data/boutique.ts`** pour la boutique) (cours, horaires, badges, accroches, textes de l'end card et du Téléthon).
 Aucun composant ne contient d'horaire ni de nom de cours en dur : la planche, les zooms et le cadrage se recalculent.
 Le design system (couleurs, typos, easings, timings, zones de sécurité) est dans `src/theme.ts`.
 
@@ -21,9 +22,11 @@ Le design system (couleurs, typos, easings, timings, zones de sécurité) est da
 ```bash
 npm install
 npx remotion studio                       # aperçu
-npm run render                            # les deux vidéos
+npm run render                            # planning + Téléthon
+npx remotion render Boutique out/boutique-noel-2026.mp4 --crf=18
 npx remotion still CoverPlanning out/cover-planning.jpg --image-format=jpeg --jpeg-quality=92
 npx remotion still CoverTelethon out/cover-telethon.jpg --image-format=jpeg --jpeg-quality=92
+npx remotion still CoverBoutique out/cover-boutique.jpg --image-format=jpeg --jpeg-quality=92
 node scripts/stills.mjs Planning 100,470,1405   # images de contrôle
 ```
 
@@ -36,3 +39,10 @@ node scripts/stills.mjs Planning 100,470,1405   # images de contrôle
 - **Durées** : chaque jour reste 2,25 s à l'écran pour que l'accroche soit lisible au moins 1,2 s.
 - Le MMA ados du samedi (annulé) n'apparaît nulle part.
 - Pour les cours sans public précisé dans les données, la carte n'affiche pas de public (rien d'inventé).
+
+## Boutique de Noël
+
+- Produits, prix et photos repris de boxe-academie.fr/eshop.html (prix TTC indicatifs publiés au 28 septembre 2026,
+  mention reprise en bas de l'end card). Photos d'origine en 300x300 : affichées en tuiles de 288 px pour rester nettes.
+- Numéro affiché : celui que le site donne pour les questions boutique (Philippe, 06 83 54 73 53).
+- Aucune date limite de commande n'est annoncée (le site n'en donne pas).
