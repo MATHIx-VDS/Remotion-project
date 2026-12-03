@@ -1,7 +1,7 @@
 /* La planche : apparition en cascade, zoom ×2 jour par jour (cours encadré, accroche, sous-titre),
    puis dézoom sur la semaine complète et « UN COURS POUR TOI. ». Caméra continue + parallax + motion blur. */
 import React from 'react';
-import { AbsoluteFill, Sequence, interpolate, useCurrentFrame } from 'remotion';
+import { AbsoluteFill, Freeze, Sequence, interpolate, useCurrentFrame } from 'remotion';
 import { CameraMotionBlur } from '@remotion/motion-blur';
 import { COPY, HIGHLIGHTS, findCourseIndex } from '../../data/planning';
 import { Board, dayBox } from '../components/Board';
@@ -12,6 +12,10 @@ const HOOK = { y: 250, size: 120, line: 128 };
 const MOVE = 40; // durée d'un mouvement de caméra (frames, EXPO_OUT)
 const SUB_Y = 1432; // sous-titre, en bas de la zone utile
 const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
+// CameraMotionBlur échantillonne l'instant [f + 0,5 ; f + 0,95] (centre f + 0,725 pour 10 échantillons à 180°).
+// Hors mouvement, l'image nette est rendue au même instant moyen : pas d'à-coup au passage flou → net.
+const BLUR = { samples: 10, shutter: 180 };
+const BLUR_LEAD = 1 - (BLUR.shutter / 360) * ((BLUR.samples + 1) / (2 * BLUR.samples));
 
 /** échelle s, point visé du monde (fx, fy) amené au point écran (sx, sy), voile haut (bas de l'accroche) et intensité k des voiles */
 type Cam = { s: number; fx: number; fy: number; sx: number; sy: number; veil: number; k: number };
@@ -96,7 +100,9 @@ export const Week: React.FC = () => {
   const [l1, l2] = COPY.overview;
   return (
     <AbsoluteFill style={{ background: C.bg }}>
-      {cam.moving ? <CameraMotionBlur samples={10} shutterAngle={180}><Filmed /></CameraMotionBlur> : <Filmed />}
+      {cam.moving
+        ? <CameraMotionBlur samples={BLUR.samples} shutterAngle={BLUR.shutter}><Filmed /></CameraMotionBlur>
+        : <Freeze frame={local + BLUR_LEAD}><Filmed /></Freeze>}
       {/* voiles : l'accroche et le sous-titre se posent sur un fond propre pendant le zoom */}
       <AbsoluteFill style={{ opacity: cam.k, background: `linear-gradient(180deg, ${rgba(C.bg, 0.97)} 0px, ${rgba(C.bg, 0.97)} ${cam.veil}px, ${rgba(C.bg, 0)} ${cam.veil + 70}px)` }} />
       <AbsoluteFill style={{ opacity: cam.k, background: `linear-gradient(180deg, ${rgba(C.bg, 0)} ${SUB_Y - 50}px, ${rgba(C.bg, 0.97)} ${SUB_Y + 16}px)` }} />
