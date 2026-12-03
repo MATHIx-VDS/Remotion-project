@@ -1,0 +1,15 @@
+import React from 'react';
+import { Composition } from 'remotion';
+import { CoverPlanning, CoverTelethon } from './Covers';
+import { Planning } from './Planning';
+import { Telethon } from './Telethon';
+import { FPS, H, P, TT, W } from './theme';
+
+export const Root: React.FC = () => (
+  <>
+    <Composition id="Planning" component={Planning} width={W} height={H} fps={FPS} durationInFrames={P.total} />
+    <Composition id="Telethon" component={Telethon} width={W} height={H} fps={FPS} durationInFrames={TT.total} />
+    <Composition id="CoverPlanning" component={CoverPlanning} width={W} height={H} fps={FPS} durationInFrames={1} />
+    <Composition id="CoverTelethon" component={CoverTelethon} width={W} height={H} fps={FPS} durationInFrames={1} />
+  </>
+);

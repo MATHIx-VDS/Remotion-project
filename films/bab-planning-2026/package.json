@@ -1,0 +1,23 @@
+{
+  "name": "bab-planning-2026",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Planning 2026-2027 (Reel 60 i/s) et annonce Téléthon 2026, Boxe Académie Brive.",
+  "scripts": {
+    "studio": "remotion studio",
+    "check": "tsc --noEmit",
+    "render": "remotion render Planning out/planning-2026-2027.mp4 --crf=18 && remotion render Telethon out/telethon-2026.mp4 --crf=18"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.529",
+    "@remotion/google-fonts": "4.0.529",
+    "@remotion/motion-blur": "4.0.529",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "4.0.529"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "typescript": "^5.6.0"
+  }
+}

@@ -1,0 +1,55 @@
+/* Couvertures 1080x1920 (l'essentiel tient dans le recadrage 3:4 de la grille Instagram : y 240 → 1680). */
+import React from 'react';
+import { AbsoluteFill } from 'remotion';
+import './fonts';
+import { COPY, TELETHON } from '../data/planning';
+import { Grain, Vignette } from './components/Atmosphere';
+import { Board } from './components/Board';
+import { LineIcon } from './components/Icons';
+import { MaskText } from './components/Text';
+import { WarmBackground } from './components/Warm';
+import { C, FONT, rgba } from './theme';
+
+const DONE = -600; // animations déjà terminées à l'image 0
+
+export const CoverPlanning: React.FC = () => (
+  <AbsoluteFill style={{ background: C.bg }}>
+    <AbsoluteFill style={{ opacity: 0.32, transform: 'scale(1.06)', transformOrigin: '50% 60%' }}><Board highlight={null} /></AbsoluteFill>
+    <AbsoluteFill style={{ background: `linear-gradient(180deg, ${rgba(C.bg, 0.9)} 0%, ${rgba(C.bg, 0.9)} 30%, ${rgba(C.bg, 0.9)} 62%, ${rgba(C.bg, 0.3)} 100%)` }} />
+    <AbsoluteFill style={{ background: `radial-gradient(70% 40% at 50% 50%, ${rgba(C.orange, 0.12)}, transparent 70%)` }} />
+    <div style={{ position: 'absolute', left: 0, width: 1080, top: 470, textAlign: 'center', fontFamily: FONT.title, fontWeight: 600, fontSize: 42, letterSpacing: '0.08em', color: C.white }}>
+      {COPY.club.name[0]} <span style={{ color: C.orange }}>{COPY.club.name[1]}</span> {COPY.club.name[2]}
+    </div>
+    <MaskText align="center" segs={[{ text: COPY.intro.title[0] }]} y={590} size={200} start={DONE} />
+    <MaskText align="center" segs={[{ text: COPY.intro.title[1], color: C.orange }]} y={800} size={190} start={DONE} />
+    <div style={{ position: 'absolute', left: 0, width: 1080, top: 1060, display: 'flex', justifyContent: 'center' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 16, padding: '16px 30px 14px', border: `2px solid ${C.orange}`, borderRadius: 999, fontFamily: FONT.ui, fontWeight: 700, fontSize: 32, letterSpacing: '0.14em', color: C.white, background: rgba(C.bg, 0.6) }}>
+        <span style={{ width: 14, height: 14, borderRadius: 7, background: C.orange, boxShadow: `0 0 18px ${C.orange}` }} />
+        {COPY.intro.updated.replace(/\.$/, '')} · {COPY.intro.changes}
+      </div>
+    </div>
+  </AbsoluteFill>
+);
+
+export const CoverTelethon: React.FC = () => {
+  const words = TELETHON.what.split(' ');
+  const last = words.pop()!;
+  return (
+    <AbsoluteFill style={{ background: C.warm }}>
+      <WarmBackground />
+      <LineIcon name="heart" y={360} size={120} start={DONE} />
+      <MaskText align="center" segs={[{ text: words.join(' ') }]} y={560} size={200} start={DONE} />
+      <MaskText align="center" segs={[{ text: last, color: C.orange }]} y={780} size={200} start={DONE} />
+      <div style={{ position: 'absolute', left: 0, width: 1080, top: 1030, textAlign: 'center', fontFamily: FONT.title, fontWeight: 600, fontSize: 76, letterSpacing: '0.03em', color: C.white }}>
+        {TELETHON.cause}
+      </div>
+      <div style={{ position: 'absolute', left: 0, width: 1080, top: 1170, display: 'flex', justifyContent: 'center' }}>
+        <div style={{ padding: '16px 32px 14px', borderRadius: 999, background: C.orange, color: '#1A0D07', fontFamily: FONT.title, fontWeight: 700, fontSize: 46, letterSpacing: '0.05em', boxShadow: `0 18px 50px ${rgba(C.orange, 0.38)}` }}>
+          {TELETHON.date} · {TELETHON.hours}
+        </div>
+      </div>
+      <Vignette strength={0.5} />
+      <Grain opacity={0.045} />
+    </AbsoluteFill>
+  );
+};

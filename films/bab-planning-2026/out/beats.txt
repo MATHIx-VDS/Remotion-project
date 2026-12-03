@@ -1,0 +1,49 @@
+TEMPS FORTS — vidéos rendues sans son (pas de dossier ./audio). Calez la musique et les bruitages sur ces repères.
+Format : minutes:secondes.centièmes (image à 60 i/s)
+
+=== planning-2026-2027.mp4 · 31,50 s ===
+Tempo conseillé : ~107 BPM (un jour = 2,25 s = 4 temps), musique énergique type trap/drill instrumental.
+
+0:00.00 (f0)     IMPACT  « PLANNING 2026–2027 » monte lettre par lettre
+0:00.50 (f30)    accent  « MIS À JOUR. » en orange
+0:00.83 (f50)    tick    pastille « 4 CHANGEMENTS »
+0:02.67 (f160)   riser   compteur 10H → 21H30 sur la ligne orange (jusqu'à 0:03.73)
+0:03.57 (f214)   accent  « QUAND TU VEUX. »
+0:05.67 (f340)   whoosh  la planche apparaît en cascade (30 cours)
+0:06.33 (f380)   whoosh  zoom ×2 sur lundi
+0:06.83 (f410)   DROP    « MÊME À MIDI. » · Lundi · Cross Boxing · 12:15
+0:08.72 (f523)   whoosh  caméra → mardi
+0:09.08 (f545)   impact  « NOUVEAU : BODY KARATÉ. » · Mardi · 18:00
+0:10.97 (f658)   whoosh  caméra → mercredi
+0:11.33 (f680)   impact  « DÈS 4 ANS. » · Mercredi · Baby Boxe · 16:30
+0:13.22 (f793)   whoosh  caméra → jeudi
+0:13.58 (f815)   impact  « LES ADOS FRAPPENT FORT. » · Jeudi · Striking 9–14 ans · 17:30
+0:15.47 (f928)   whoosh  caméra → vendredi
+0:15.83 (f950)   impact  « ENTRE FILLES. » · Vendredi · Lady Boxe · 20:00
+0:17.72 (f1063)  whoosh  caméra → samedi
+0:18.08 (f1085)  impact  « LE SAMEDI AUSSI. » · Samedi · Open Mat · 15:30
+0:19.97 (f1198)  whoosh  caméra → dimanche
+0:20.33 (f1220)  impact  « 7 JOURS SUR 7. » · Dimanche · BodyBoxe · 10:00
+0:22.32 (f1339)  whoosh  dézoom sur la semaine complète
+0:23.88 (f1433)  DROP    « UN COURS POUR TOI. »
+0:26.25 (f1575)  impact  end card BOXE / ACADÉMIE / BRIVE
+0:26.82 (f1609)  tick    soulignement orange sous ACADÉMIE
+0:27.08 (f1625)  tick    bouton « APPELER » + 06 77 87 46 25
+0:29.23 (f1754)  fondu   planning complet (figé jusqu'à la fin, à mettre en pause / capture d'écran)
+0:31.50 (f1890)  fin
+
+=== telethon-2026.mp4 · 17,83 s ===
+Tempo conseillé : ~90 BPM, musique douce et chaleureuse (piano, guitare acoustique).
+
+0:00.00 (f0)     début   « LA BOXE ACADÉMIE SE MOBILISE »
+0:02.17 (f130)   accent  « POUR LE TÉLÉTHON. » + cœur qui se dessine et bat doucement
+0:04.33 (f260)   accent  « VENTE DE GÂTEAUX »
+0:04.93 (f296)   tick    pastille « DON LIBRE »
+0:06.83 (f410)   accent  « SAMEDI 5 DÉCEMBRE »
+0:07.37 (f442)   tick    pastille « 10H – 12H »
+0:09.50 (f570)   accent  « À LA SALLE · AVENUE RIBOT, BRIVE »
+0:11.83 (f710)   accent  « Tu cuisines ? »
+0:12.33 (f740)   doux    « Dépose tes gâteaux sucrés ou salés dès 9h30. » (mot à mot)
+0:15.00 (f900)   final   « MERCI POUR VOTRE SOLIDARITÉ »
+0:15.83 (f950)   tick    BOXE ACADÉMIE BRIVE
+0:17.83 (f1070)  fin
