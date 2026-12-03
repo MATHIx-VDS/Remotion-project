@@ -1,0 +1,33 @@
+BOXE ACADÉMIE BRIVE · « 2 champions du monde » · repères pour caler une musique dans CapCut
+Vidéo : 26,00 s · 30 i/s · toutes les coupes tombent sur une grille de 120 BPM (1 temps = 0,50 s).
+→ Prends une musique à 120 BPM (ou 60 / 90 BPM en demi-temps), cale son premier temps fort sur 00:00.00,
+  et fais un fondu de sortie de la musique de 24,50 s à 26,00 s (1,5 s).
+
+TIMECODE    IMAGE   ÉVÉNEMENT
+00:00.00    0       Début · HOOK (impact conseillé)
+00:00.20    6       « 2 CHAMPIONS » claque
+00:00.40    12      « DU MONDE »
+00:01.00    30      « À BRIVE. » (impact)
+00:02.50    75      COUPE · whip pan → sparring (whoosh)
+00:02.80    84      « UN ENTRAÎNEMENT »
+00:03.00    90      « HORS NORMES »
+00:05.00    150     COUPE · bandeau orange → fiche 01/02 Kevin Albertus (impact)
+00:05.33    160     « KEVIN »
+00:05.53    166     « ALBERTUS »
+00:05.93    178     « CHAMPION DU MONDE DE COMBAT 2017 »
+00:08.00    240     COUPE · fiche 02/02 Chloé Nandi (impact)
+00:08.33    250     « CHLOÉ »
+00:08.53    256     « NANDI »
+00:11.00    330     COUPE · « ÉLEVER LE NIVEAU. » (impact)
+00:12.50    375     COUPE · 2e photo sous le titre
+00:13.87    416     Début du whip pan sortant
+00:14.00    420     COUPE · whip pan → « S'OUVRIR. » (whoosh)
+00:14.70    441     « PARTAGER. »
+00:17.00    510     COUPE · bandeau orange → photo de groupe, panoramique (impact)
+00:17.60    528     Citation du président, mot par mot (jusqu'à 00:19.30)
+00:19.53    586     « — CHRISTIAN SERRE, PRÉSIDENT »
+00:21.00    630     COUPE · END CARD (impact)
+00:21.13    634     « BOXE / ACADÉMIE / BRIVE »
+00:22.20    666     « REJOINS L'ACADÉMIE »
+00:24.50    735     Début du fondu de sortie de la musique (1,5 s)
+00:26.00    780     Fin
