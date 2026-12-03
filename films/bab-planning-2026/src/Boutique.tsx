@@ -8,8 +8,9 @@ import './fonts';
 import { Product, SHELVES, SHOP, Shelf, euro } from '../data/boutique';
 import { Grain, Vignette } from './components/Atmosphere';
 import { Snow } from './components/Snow';
+import { Bokeh, Bow, FairyLights, PriceTag, Snowdrift, Snowflakes, Sparkle } from './components/Xmas';
 import { Label, MaskText, Rule } from './components/Text';
-import { C, EXPO_OUT, FONT, SPRING, TB, rgba } from './theme';
+import { C, EXPO_OUT, FONT, SPRING, TB, XMAS, rgba } from './theme';
 
 const PAGE = 1920;
 const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
@@ -27,7 +28,7 @@ const CATALOG_LEN = TB.end - TB.catalog;
 const arrival = (i: number) => TB.pages[i]; // les lignes entrent pendant le défilement, portées par la caméra
 
 // ---------- Une ligne produit : photo sur tuile blanche, nom, prix ----------
-const ProductRow: React.FC<{ p: Product; y: number; start: number; lag: number }> = ({ p, y, start, lag }) => {
+const ProductRow: React.FC<{ p: Product; y: number; start: number; lag: number; k: number }> = ({ p, y, start, lag, k }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const a = spring({ frame: f - start, fps, config: SPRING });
@@ -40,9 +41,12 @@ const ProductRow: React.FC<{ p: Product; y: number; start: number; lag: number }
       }}>
         <Img src={staticFile(p.img)} style={{ position: 'absolute', left: 16, top: 16, width: tile - 32, height: tile - 32, objectFit: 'contain' }} />
       </div>
+      {/* nœud de paquet cadeau posé sur le coin de la tuile (rouge / or en alternance) */}
+      <Bow size={118} color={k % 2 ? XMAS.gold : XMAS.red} dark={k % 2 ? '#A8740E' : XMAS.redDark}
+        style={{ position: 'absolute', left: tile - 84, top: -44, transform: `rotate(14deg) scale(${a})`, transformOrigin: '50% 60%' }} />
       <div style={{ position: 'absolute', left: tile + 36, top: 0, width: 920 - tile - 36, height: tile, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
         <div style={{ fontFamily: FONT.title, fontWeight: 600, fontSize: 46, lineHeight: 1.08, letterSpacing: '0.01em', textTransform: 'uppercase', color: C.white }}>{p.name}</div>
-        <div style={{ marginTop: 12, fontFamily: FONT.title, fontWeight: 700, fontSize: 96, lineHeight: 1, color: C.orange, transform: `translateY(${(1 - a) * 20}px)` }}>{euro(p.price)}</div>
+        <div style={{ marginTop: 18, marginLeft: 6, transform: `translateY(${(1 - a) * 20}px)` }}><PriceTag text={euro(p.price)} size={74} swing={k} /></div>
       </div>
     </div>
   );
@@ -65,7 +69,7 @@ const ShelfPage: React.FC<{ i: number; shelf: Shelf; vel: number }> = ({ i, shel
       <MaskText segs={[{ text: shelf.title }]} y={312} size={120} start={a + 4} stagger={1.2} />
       {shelf.products.map((p, r) => (
         // parallaxe : pendant le défilement, chaque ligne traîne un peu plus que la précédente
-        <ProductRow key={p.name} p={p} y={top + r * 320} start={a + 8 + r * 6} lag={vel * 0.22 * (r + 1)} />
+        <ProductRow key={p.name} p={p} y={top + r * 320} start={a + 8 + r * 6} lag={vel * 0.22 * (r + 1)} k={i * 3 + r} />
       ))}
     </div>
   );
@@ -124,6 +128,14 @@ const Catalog: React.FC = () => {
   );
 };
 
+const HOOK_SPARKLES = [
+  { x: 905, y: 640, size: 64, delay: 22, period: 64 },
+  { x: 118, y: 575, size: 36, delay: 34, period: 80 },
+  { x: 990, y: 905, size: 40, delay: 44, period: 72 },
+  { x: 560, y: 560, size: 28, delay: 58, period: 90 },
+  { x: 760, y: 1075, size: 34, delay: 50, period: 76 },
+];
+
 const Hook: React.FC = () => {
   const out = TB.catalog - TB.hook - 16;
   return (
@@ -133,7 +145,27 @@ const Hook: React.FC = () => {
       <MaskText segs={[{ text: SHOP.hook[0] }]} y={600} size={230} start={2} exit={out} stagger={1.5} />
       <MaskText segs={[{ text: SHOP.hook[1], color: C.orange }]} y={850} size={190} start={8} exit={out} stagger={1.5} />
       <Label text={SHOP.hookSub} y={1110} size={46} start={36} exit={out} color={C.white} upper={false} tracking="0" weight={600} />
+      {HOOK_SPARKLES.map((k, i) => <Sparkle key={i} {...k} />)}
     </AbsoluteFill>
+  );
+};
+
+/** « Joyeux Noël » manuscrit doré, qui s'écrit de gauche à droite, entouré d'étincelles. */
+const JoyeuxNoel: React.FC<{ y: number; start: number }> = ({ y, start }) => {
+  const f = useCurrentFrame();
+  const w = EXPO_OUT(interpolate(f, [start, start + 40], [0, 1], clamp));
+  return (
+    <>
+      <div style={{
+        position: 'absolute', left: 60, top: y, fontFamily: FONT.script, fontSize: 150, lineHeight: 1.2, color: XMAS.gold, whiteSpace: 'nowrap',
+        clipPath: `inset(-20% ${100 - w * 100}% -20% -5%)`, textShadow: `0 0 30px ${rgba(XMAS.gold, 0.45)}`,
+      }}>
+        {SHOP.wish}
+      </div>
+      <Sparkle x={700} y={y + 40} size={46} delay={start + 30} period={66} />
+      <Sparkle x={140} y={y + 170} size={30} delay={start + 44} period={84} />
+      <Sparkle x={612} y={y + 175} size={24} delay={start + 52} period={72} />
+    </>
   );
 };
 
@@ -161,7 +193,8 @@ const EndCard: React.FC = () => {
       </div>
       <Label text={e.pickup} y={1120} size={32} start={52} color={C.white} upper={false} tracking="0" weight={600} />
       <Label text={`${e.question} · ${e.phone}`} y={1172} size={30} start={58} color={C.muted} upper={false} tracking="0" weight={500} />
-      <Label text={e.note} y={1450} size={22} start={64} color={C.faint} upper={false} tracking="0.01em" weight={500} />
+      <JoyeuxNoel y={1250} start={70} />
+      <Label text={e.note} y={1495} size={22} start={64} color={C.faint} upper={false} tracking="0.01em" weight={500} />
     </AbsoluteFill>
   );
 };
@@ -172,12 +205,17 @@ export const Boutique: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: C.bg }}>
       {/* lueur chaude de Noël, qui respire lentement */}
-      <AbsoluteFill style={{ background: `radial-gradient(90% 50% at 50% ${88 - 6 * Math.sin(f / 240)}%, ${rgba(C.orange, 0.16)}, transparent 70%), radial-gradient(70% 35% at 15% 10%, ${rgba(C.orange, 0.07)}, transparent 70%)` }} />
-      <Snow scroll={scroll} opacity={0.9} />
+      {/* fond de Noël : lueur rouge-orangé en bas, halo doré en haut, lumières floues */}
+      <AbsoluteFill style={{ background: `radial-gradient(95% 50% at 50% ${90 - 6 * Math.sin(f / 240)}%, ${rgba(XMAS.red, 0.2)}, ${rgba(C.orange, 0.08)} 45%, transparent 72%), radial-gradient(80% 30% at 50% 0%, ${rgba(XMAS.gold, 0.1)}, transparent 70%)` }} />
+      <Bokeh scroll={scroll} />
+      <Snow scroll={scroll} opacity={1} />
       <Sequence from={TB.hook} durationInFrames={TB.catalog - TB.hook}><Hook /></Sequence>
       <Sequence from={TB.catalog} durationInFrames={CATALOG_LEN}><Catalog /></Sequence>
       <Sequence from={TB.end} durationInFrames={TB.total - TB.end}><EndCard /></Sequence>
-      <Vignette strength={0.55} />
+      <Snowflakes scroll={scroll} />
+      <Snowdrift />
+      <FairyLights />
+      <Vignette strength={0.42} />
       <Grain />
     </AbsoluteFill>
   );

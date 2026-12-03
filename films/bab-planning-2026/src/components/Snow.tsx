@@ -8,7 +8,7 @@ const rand = (i: number) => {
   return x - Math.floor(x);
 };
 
-const FLAKES = Array.from({ length: 70 }, (_, i) => {
+const FLAKES = Array.from({ length: 110 }, (_, i) => {
   const near = i % 3 === 0;
   return {
     x: rand(i) * 1080,

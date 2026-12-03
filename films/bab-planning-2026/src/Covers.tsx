@@ -5,12 +5,13 @@ import './fonts';
 import { COPY, TELETHON } from '../data/planning';
 import { SHELVES, SHOP, euro } from '../data/boutique';
 import { Snow } from './components/Snow';
+import { Bokeh, Bow, FairyLights, Snowdrift, Snowflakes, Sparkle } from './components/Xmas';
 import { Grain, Vignette } from './components/Atmosphere';
 import { Board } from './components/Board';
 import { LineIcon } from './components/Icons';
 import { MaskText } from './components/Text';
 import { WarmBackground } from './components/Warm';
-import { C, FONT, rgba } from './theme';
+import { C, FONT, XMAS, rgba } from './theme';
 
 const DONE = -600; // animations déjà terminées à l'image 0
 const COVER_PICKS = ['Sweat à capuche noir', 'Bonnet', 'Gants entraînement']; // produits de la couverture « cadeaux »
@@ -61,19 +62,21 @@ export const CoverBoutique: React.FC = () => {
   const picks = SHELVES.flatMap((s) => s.products).filter((p) => COVER_PICKS.includes(p.name));
   return (
     <AbsoluteFill style={{ background: C.bg }}>
-      <AbsoluteFill style={{ background: `radial-gradient(90% 50% at 50% 85%, ${rgba(C.orange, 0.18)}, transparent 70%)` }} />
-      <Snow opacity={0.9} />
+      <AbsoluteFill style={{ background: `radial-gradient(95% 50% at 50% 88%, ${rgba(XMAS.red, 0.22)}, ${rgba(C.orange, 0.08)} 45%, transparent 72%), radial-gradient(80% 30% at 50% 0%, ${rgba(XMAS.gold, 0.1)}, transparent 70%)` }} />
+      <Bokeh />
+      <Snow />
       <div style={{ position: 'absolute', left: 0, width: 1080, top: 380, textAlign: 'center', fontFamily: FONT.title, fontWeight: 600, fontSize: 40, letterSpacing: '0.08em', color: C.white }}>
         {SHOP.club[0]} <span style={{ color: C.orange }}>{SHOP.club[1]}</span> {SHOP.club[2]}
       </div>
       <MaskText align="center" segs={[{ text: SHOP.hook[0] }]} y={480} size={210} start={DONE} />
       <MaskText align="center" segs={[{ text: SHOP.hook[1], color: C.orange }]} y={700} size={180} start={DONE} />
       <div style={{ position: 'absolute', left: 0, width: 1080, top: 960, display: 'flex', justifyContent: 'center', gap: 30 }}>
-        {picks.map((p) => (
-          <div key={p.name} style={{ width: 280, textAlign: 'center' }}>
+        {picks.map((p, k) => (
+          <div key={p.name} style={{ width: 280, textAlign: 'center', position: 'relative' }}>
             <div style={{ width: 280, height: 280, borderRadius: 26, background: '#FFFFFF', overflow: 'hidden', position: 'relative', boxShadow: '0 26px 60px rgba(0,0,0,0.55)' }}>
               <Img src={staticFile(p.img)} style={{ position: 'absolute', left: 14, top: 14, width: 252, height: 252, objectFit: 'contain' }} />
             </div>
+            <Bow size={88} color={k % 2 ? XMAS.gold : XMAS.red} dark={k % 2 ? '#A8740E' : XMAS.redDark} style={{ position: 'absolute', left: 206, top: -32, transform: 'rotate(14deg)' }} />
             <div style={{ marginTop: 16, fontFamily: FONT.title, fontWeight: 700, fontSize: 64, color: C.orange, lineHeight: 1 }}>{euro(p.price)}</div>
           </div>
         ))}
@@ -81,7 +84,13 @@ export const CoverBoutique: React.FC = () => {
       <div style={{ position: 'absolute', left: 0, width: 1080, top: 1400, textAlign: 'center', fontFamily: FONT.ui, fontWeight: 700, fontSize: 34, letterSpacing: '0.14em', color: C.white }}>
         {SHOP.coverLabel}
       </div>
-      <Vignette strength={0.5} />
+      <Sparkle x={930} y={560} size={60} delay={-20} period={1000} />
+      <Sparkle x={130} y={760} size={36} delay={-25} period={1000} />
+      <Sparkle x={990} y={830} size={30} delay={-30} period={1000} />
+      <Snowflakes />
+      <Snowdrift />
+      <FairyLights />
+      <Vignette strength={0.42} />
       <Grain />
     </AbsoluteFill>
   );

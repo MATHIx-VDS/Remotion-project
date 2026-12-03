@@ -46,3 +46,6 @@ node scripts/stills.mjs Planning 100,470,1405   # images de contrôle
   mention reprise en bas de l'end card). Photos d'origine en 300x300 : affichées en tuiles de 288 px pour rester nettes.
 - Numéro affiché : celui que le site donne pour les questions boutique (Philippe, 06 83 54 73 53).
 - Aucune date limite de commande n'est annoncée (le site n'en donne pas).
+- Ambiance de Noël dessinée (`src/components/Xmas.tsx`, aucun clipart) : guirlandes lumineuses qui scintillent,
+  halos de lumière, neige et flocons, neige au sol, étincelles dorées, nœuds cadeau sur les produits,
+  prix sur étiquettes cadeau, « Joyeux Noël » manuscrit (police Great Vibes, fichier Google Fonts dans `public/fonts`).

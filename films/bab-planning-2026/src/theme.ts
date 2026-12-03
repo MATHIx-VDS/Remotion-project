@@ -13,6 +13,8 @@ export const C = {
   orange: '#FF5B1A',
   warm: '#2A140C', // fond chaud (Téléthon)
 } as const;
+/** Accents de Noël (vidéo boutique) : or, rouge, vert sapin, neige. */
+export const XMAS = { gold: '#F5C451', red: '#D21F3C', redDark: '#8E0F24', green: '#2FA36B', snow: '#FFF6EE' } as const;
 export const rgba = (hex: string, a: number) => {
   const n = parseInt(hex.slice(1), 16);
   return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${a})`;
@@ -22,6 +24,7 @@ export const rgba = (hex: string, a: number) => {
 export const FONT = {
   title: '"Oswald", "Arial Narrow", sans-serif', // condensée, titres et accroches
   ui: '"Inter", system-ui, sans-serif', // interface, labels, sous-titres
+  script: '"Great Vibes", cursive', // « Joyeux Noël »
 };
 
 // ---------- Mouvement ----------

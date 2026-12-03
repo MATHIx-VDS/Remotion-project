@@ -56,6 +56,7 @@ export const SHOP = {
   },
   club: ['BOXE', 'ACADÉMIE', 'BRIVE'],
   coverLabel: 'LA BOUTIQUE DU CLUB',
+  wish: 'Joyeux Noël',
 };
 
 /** « 35 € » avec espace fine insécable, comme en typographie française. */
