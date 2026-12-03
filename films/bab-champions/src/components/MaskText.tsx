@@ -42,7 +42,8 @@ export const MaskText: React.FC<{
             const n = i++;
             const enter = spring({ frame: f - start - n * STAGGER, fps, config: SPRING });
             const out = exit === undefined ? 0 : EXPO_OUT(Math.min(1, Math.max(0, (f - exit - n * 0.5) / 8)));
-            const ty = (1 - enter) * 118 - out * 125;
+            // 165 % : la lettre ET son accent restent sous la ligne de coupe ; 170 % à la sortie pour les cédilles
+            const ty = (1 - enter) * 165 - out * 170;
             return (
               <span key={ci} style={{ display: 'inline-block', transform: `translateY(${ty}%)`, whiteSpace: 'pre' }}>
                 {ch}

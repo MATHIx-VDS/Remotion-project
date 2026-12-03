@@ -16,7 +16,7 @@ export const S8End: React.FC<{ fmt: Fmt }> = ({ fmt }) => {
       <MaskText segs={[{ text: 'Boxe' }]} x={F.side} y={L.y[0]} size={L.size} start={4} />
       <MaskText segs={[{ text: 'Académie' }]} x={F.side} y={L.y[1]} size={L.size} start={9} />
       <MaskText segs={[{ text: 'Brive' }]} x={F.side} y={L.y[2]} size={L.size} start={14} />
-      <Label text="MMA • Boxe anglaise • Boxe française • Boxe thaï" x={F.side} y={L.disc} size={24} start={26} color={alpha(C.white, 0.7)} />
+      <Label text="MMA • Boxe anglaise • Boxe française • Boxe thaï" x={F.side} y={L.disc} size={26} start={26} color={alpha(C.white, 0.7)} />
       <MaskText segs={[{ text: "Rejoins l'Académie", color: C.orange }]} x={F.side} y={L.cta} size={L.ctaSize} start={36} />
       <Rule x={F.side} y={L.rule} w={200} start={44} />
       <Label text="Cours d'essai offert" x={F.side} y={L.sub} size={30} start={46} color={C.white} />
