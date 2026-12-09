@@ -29,17 +29,6 @@
       "instagram": "",
       "site": "",
       "message": ""
-    },
-    {
-      "id": "mapfour",
-      "nom": "MAP FOUR",
-      "afficherNom": false,
-      "activite": "Vélos électriques",
-      "logo": "mapfour.png",
-      "panneau": null,
-      "instagram": "",
-      "site": "mapfour.com",
-      "message": ""
     }
   ]
 }
