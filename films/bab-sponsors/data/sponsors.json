@@ -1,0 +1,33 @@
+{
+  "club": {
+    "nom": "Boxe Académie Brive",
+    "instagram": "@boxe_academie_brive",
+    "site": "boxe-academie.fr"
+  },
+  "visuel": {
+    "surtitre": "Saison 2026 — 2027",
+    "titre": [
+      "Partenaire",
+      "officiel"
+    ],
+    "merci": "Merci pour votre soutien"
+  },
+  "publication": {
+    "debut": "2026-12-15",
+    "tousLesJours": 14,
+    "heure": "18:30",
+    "nombre": 24
+  },
+  "partenaires": [
+    {
+      "id": "exemple",
+      "nom": "Nom du partenaire",
+      "activite": "Activité · Ville",
+      "logo": null,
+      "panneau": null,
+      "instagram": "",
+      "site": "",
+      "message": ""
+    }
+  ]
+}

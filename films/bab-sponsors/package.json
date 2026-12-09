@@ -1,0 +1,24 @@
+{
+  "name": "bab-sponsors",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Boxe Académie Brive · visuels « Partenaire officiel » (Reel 9:16, post 4:5, story) pour chaque sponsor",
+  "scripts": {
+    "studio": "remotion studio",
+    "prep": "python3 scripts/prep.py",
+    "audio": "python3 scripts/sound.py",
+    "render": "node scripts/render-all.mjs",
+    "planning": "python3 scripts/planning.py"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.529",
+    "@remotion/motion-blur": "4.0.529",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "4.0.529"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "typescript": "^5.6.0"
+  }
+}
