@@ -7,7 +7,9 @@
     "studio": "remotion studio",
     "prep": "python3 scripts/prep.py",
     "audio": "python3 scripts/sound.py",
+    "audio20": "python3 scripts/sound.py data/timeline-20.json public/audio/voeux-2027-20s.wav",
     "render": "remotion render Voeux out/voeux-2027-gala.mp4 --crf=18 --codec=h264 --audio-codec=aac --audio-bitrate=320k",
+    "render20": "remotion render Voeux20 out/voeux-2027-gala-20s.mp4 --crf=18 --codec=h264 --audio-codec=aac --audio-bitrate=320k",
     "cover": "remotion still Cover out/cover-voeux-2027.jpg --image-format=jpeg --jpeg-quality=92"
   },
   "dependencies": {

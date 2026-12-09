@@ -26,3 +26,39 @@ Format : minutes:secondes.centièmes (image à 60 i/s)
 0:14.00 (f840)   CLOCHE  fin de round : ding-ding + basse
 0:14.63 (f878)   fondu   fondu au noir (la boucle Instagram repart du noir)
 0:15.00 (f900)   fin
+
+
+=== voeux-2027-gala-20s.mp4 · 20,00 s ===
+
+0:00.00 (f0)      CLOCHE   ding-ding-ding du ring · la lampe grésille et s'allume · panneau « ROUND 2026 »
+0:01.40 (f84)     riser    montée vers le retournement
+0:02.00 (f120)    IMPACT   le panneau se retourne : « ROUND 2027 » · confettis orange · le beat démarre (120 BPM)
+0:04.00 (f240)    IMPACT   « BONNE » · bandes blanches, craie · cowbell
+0:06.00 (f360)    IMPACT   « ANNÉE » · coup dans le sac, explosion de craie, secousse
+0:08.00 (f480)    IMPACT   « 2027 🥊 » · pattes d'ours
+0:08.25 (f495)    frappe   patte d'ours (zoom bref)
+0:08.75 (f525)    frappe   patte d'ours (zoom bref)
+0:09.00 (f540)    frappe   patte d'ours (zoom bref)
+0:09.50 (f570)    frappe   patte d'ours (zoom bref)
+0:09.50 (f570)    riser    coupure du beat avant le flash
+0:10.00 (f600)    BOUM     flash blanc · ring vide · cloche + basse · silence du beat
+0:10.27 (f616)    whoosh   « Et cette année… »
+0:10.55 (f633)    cœur     deux battements avant l'annonce
+0:11.00 (f660)    DROP     « LE GALA ARRIVE » en orange
+0:12.00 (f720)    IMPACT   couloir, silhouette à contre-jour · le beat revient
+0:12.10 (f726)    pas      pas lourd dans le couloir
+0:12.60 (f756)    pas      pas lourd dans le couloir
+0:13.10 (f786)    pas      pas lourd dans le couloir
+0:13.50 (f810)    riser    montée vers le contre
+0:13.60 (f816)    pas      pas lourd dans le couloir
+0:14.00 (f840)    IMPACT   ring : le contre touche, gerbe de sueur · ralenti, demi-tempo
+0:14.40 (f864)    souffle  le ralenti remonte vers la reprise
+0:16.00 (f960)    reprise  le beat repart à plein
+0:17.00 (f1020)   IMPACT   ruelle : coup de pied circulaire, l'eau gicle
+0:17.80 (f1068)   whoosh   retour en garde (éclair sur la coupe)
+0:18.00 (f1080)   IMPACT   « ON SE RETROUVE EN 2027 🔥 »
+0:18.60 (f1116)   tick     « Boxe Académie Brive »
+0:18.90 (f1134)   tick     « Infos à venir »
+0:19.00 (f1140)   CLOCHE   fin de round : ding-ding + basse, le beat s'arrête
+0:19.63 (f1178)   fondu    fondu au noir
+0:20.00 (f1200)   fin

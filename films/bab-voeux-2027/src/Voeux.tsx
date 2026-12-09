@@ -73,7 +73,7 @@ const SignFlip: React.FC = () => {
   );
 };
 
-const Shots12: React.FC = () => {
+export const Shots12: React.FC = () => {
   const f = useCurrentFrame();
   const sh = shake(f, [CUE.flip], 16, 8);
   const z = push(f, SHOT[3], 1.05, 1.15) + punch(f, [CUE.flip], 0.05, 8);
@@ -95,7 +95,7 @@ const Shots12: React.FC = () => {
 };
 
 // ---------------------------------------------------------------- PLAN 3 : bandes blanches, craie — « BONNE »
-const Shot3: React.FC = () => {
+export const Shot3: React.FC = () => {
   const f = useCurrentFrame();
   const l = f - SHOT[3];
   const sh = shake(f, [CUE.bonne], 12, 6);
@@ -116,7 +116,7 @@ const Shot3: React.FC = () => {
 };
 
 // ---------------------------------------------------------------- PLAN 4 : coup dans le sac, explosion de craie — « ANNÉE »
-const Shot4: React.FC = () => {
+export const Shot4: React.FC = () => {
   const f = useCurrentFrame();
   const l = f - SHOT[4];
   const sh = shake(f, [CUE.annee], 28, 9);
@@ -139,7 +139,7 @@ const Shot4: React.FC = () => {
 };
 
 // ---------------------------------------------------------------- PLAN 5 : pattes d'ours avec le coach — « 2027 🥊 »
-const Shot5: React.FC = () => {
+export const Shot5: React.FC = () => {
   const f = useCurrentFrame();
   const l = f - SHOT[5];
   const sh = shake(f, CUE.padHits, 9, 5);
@@ -164,7 +164,7 @@ const Shot5: React.FC = () => {
 };
 
 // ---------------------------------------------------------------- PLAN 6 : flash, ring vide — « Et cette année… » / « LE GALA ARRIVE »
-const Shot6: React.FC = () => {
+export const Shot6: React.FC = () => {
   const f = useCurrentFrame();
   const l = f - SHOT[6];
   const sh = shake(f, [CUE.gala], 18, 8);
@@ -193,19 +193,21 @@ const Shot6: React.FC = () => {
 };
 
 // ---------------------------------------------------------------- PLAN 7 : couloir, silhouette à contre-jour — final
-const Shot7: React.FC = () => {
+/** Le couloir : poussée vers la lumière, balancement de marche, lueur orange qui palpite. */
+export const Corridor: React.FC<{ from: number; len: number; zTo?: number; hits?: number[]; flareAt?: number; steps?: number[] }> = ({
+  from, len, zTo = 1.2, hits = [], flareAt, steps,
+}) => {
   const f = useCurrentFrame();
-  const l = f - SHOT[7];
-  const sh = shake(f, [CUE.final, CUE.endBell], 12, 7);
-  const z = push(l, 180, 1.04, 1.2) + punch(f, [CUE.final], 0.03, 7);
+  const l = f - from;
+  const sh = shake(f, hits, 12, 7);
+  const step = steps ? shake(f, steps, 3, 4) : { x: 0, y: 0, r: 0 };
+  const z = push(l, len, 1.04, zTo) + punch(f, hits.slice(0, 1), 0.03, 7);
   const bob = 5 * Math.sin((2 * Math.PI * l) / 30); // la marche : deux pas par seconde
   const roll = 0.3 * Math.sin((2 * Math.PI * l) / 60);
-  const pulse = 0.28 + 0.08 * Math.sin(l * 0.21) + 0.05 * Math.sin(l * 0.83) + (f >= CUE.endBell ? 0.25 * Math.exp(-(f - CUE.endBell) / 12) : 0);
-  const shade = interpolate(f, [CUE.club - 12, CUE.club + 10], [0, 1], clamp);
-  const fade = interpolate(f, [TL.total - 22, TL.total - 1], [0, 1], clamp);
+  const pulse = 0.28 + 0.08 * Math.sin(l * 0.21) + 0.05 * Math.sin(l * 0.83) + (flareAt !== undefined && f >= flareAt ? 0.25 * Math.exp(-(f - flareAt) / 12) : 0);
   return (
     <>
-      <Frame cam={{ z, fx: 845, fy: 1150, dx: sh.x, dy: bob + sh.y, rot: roll + sh.r }}>
+      <Frame cam={{ z, fx: 845, fy: 1150, dx: sh.x + step.x, dy: bob + sh.y + step.y, rot: roll + sh.r }}>
         <Plate src="img/p7.jpg" />
         {/* la lumière déborde autour de la silhouette, sans éclaircir le boxeur lui-même */}
         <Glow x={560} y={1120} r={300} opacity={pulse} />
@@ -213,18 +215,29 @@ const Shot7: React.FC = () => {
         <Motes box={[500, 700, 700, 1000]} count={50} seed="door7" size={6} drift={0.5} opacity={0.6} color="rgba(255,190,120,1)" />
       </Frame>
       <Smoke opacity={0.16} speed={1.2} tint="sepia(1) saturate(2) hue-rotate(-12deg)" />
+    </>
+  );
+};
+
+/** Carton final : « ON SE RETROUVE EN 2027 🔥 », club, « Infos à venir », fondu au noir. */
+export const FinalCard: React.FC<{ final: number; club: number; infos: number; total: number }> = ({ final, club, infos, total }) => {
+  const f = useCurrentFrame();
+  const shade = interpolate(f, [club - 12, club + 10], [0, 1], clamp);
+  const fade = interpolate(f, [total - 22, total - 1], [0, 1], clamp);
+  return (
+    <>
       <AbsoluteFill style={{ background: 'linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,0.78) 82%, rgba(0,0,0,0.85) 100%)', opacity: shade }} />
-      <Slam at={CUE.final} top={236} drift={0.025}>
+      <Slam at={final} top={236} drift={0.025}>
         <div style={head(140)}>{COPY.final[0]}</div>
         <div style={{ ...head(190, C.orange), marginTop: 26 }}>
           {COPY.final[1]}
           <Emoji>{COPY.finalEmoji}</Emoji>
         </div>
       </Slam>
-      <Soft at={CUE.club} top={1340} style={{ fontFamily: FONT.body, fontWeight: 800, fontSize: 54, color: C.white, textTransform: 'uppercase', textShadow: '0 3px 18px rgba(0,0,0,0.8)' }}>
+      <Soft at={club} top={1340} style={{ fontFamily: FONT.body, fontWeight: 800, fontSize: 54, color: C.white, textTransform: 'uppercase', textShadow: '0 3px 18px rgba(0,0,0,0.8)' }}>
         {COPY.club}
       </Soft>
-      <Soft at={CUE.infos} top={1422} style={{ fontFamily: FONT.body, fontWeight: 700, fontSize: 38, color: C.orange, textTransform: 'uppercase' }}>
+      <Soft at={infos} top={1422} style={{ fontFamily: FONT.body, fontWeight: 700, fontSize: 38, color: C.orange, textTransform: 'uppercase' }}>
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 22, letterSpacing: '0.3em' }}>
           <span style={{ width: 60, height: 3, backgroundColor: C.orange }} />
           {COPY.infos}
@@ -235,6 +248,13 @@ const Shot7: React.FC = () => {
     </>
   );
 };
+
+const Shot7: React.FC = () => (
+  <>
+    <Corridor from={SHOT[7]} len={180} hits={[CUE.final, CUE.endBell]} flareAt={CUE.endBell} />
+    <FinalCard final={CUE.final} club={CUE.club} infos={CUE.infos} total={TL.total} />
+  </>
+);
 
 export const Voeux: React.FC = () => {
   const f = useCurrentFrame();

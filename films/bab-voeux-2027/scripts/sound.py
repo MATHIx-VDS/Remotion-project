@@ -1,11 +1,14 @@
-"""Bande-son du Reel vœux 2027 (15 s), entièrement synthétisée ici : aucun échantillon, aucun droit à payer.
+"""Bande-son des Reels vœux 2027, entièrement synthétisée ici : aucun échantillon, aucun droit à payer.
 
-Cloche de ring, beat phonk/trap à 120 BPM (808, clap, charleston, cowbell), impacts sourds sur chaque mot,
-coup de poing, frappes sur pattes d'ours, whoosh, montée, boum du flash. Calée sur data/timeline.json.
+Cloche de ring, beat phonk/trap à 120 BPM (808, clap, charleston, cowbell), impacts sourds sur chaque mot et
+chaque coup, frappes sur pattes d'ours, pas dans le couloir, ralenti, gerbe d'eau, whoosh, montées, boum du flash.
 
-    python3 scripts/sound.py            -> public/audio/voeux-2027.wav (48 kHz, stéréo, 16 bits)
+    python3 scripts/sound.py                                                  -> version 15 s
+    python3 scripts/sound.py data/timeline-20.json public/audio/voeux-2027-20s.wav   -> version 20 s
+(48 kHz, stéréo, 16 bits ; les plans 1 à 6 sont identiques dans les deux versions)
 """
 import json
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -13,7 +16,8 @@ from scipy.io import wavfile
 from scipy.signal import butter, fftconvolve, sosfilt
 
 ROOT = Path(__file__).resolve().parent.parent
-TL = json.loads((ROOT / "data/timeline.json").read_text())
+TL = json.loads((ROOT / (sys.argv[1] if len(sys.argv) > 1 else "data/timeline.json")).read_text())
+OUT = ROOT / (sys.argv[2] if len(sys.argv) > 2 else "public/audio/voeux-2027.wav")
 SR = 48000
 FPS = TL["fps"]
 DUR = TL["total"] / FPS
@@ -194,6 +198,44 @@ def drone(d):
     return x * np.clip(fade, 0, 1) * 0.5
 
 
+def footstep():
+    """Pas lourd dans le couloir : sourd + frottement de semelle."""
+    d = 0.35
+    t = t_axis(d)
+    thump = np.sin(2 * np.pi * np.cumsum(55 + 40 * np.exp(-t / 0.02)) / SR) * np.exp(-t / 0.07)
+    scuff = bp(noise(d), 300, 2400) * np.exp(-t / 0.045) * 0.6
+    return np.tanh(1.4 * (thump + scuff))
+
+
+def splash(size=1.0):
+    """Gerbe d'eau : claque sur la flaque, pluie de gouttes."""
+    d = 1.0
+    t = t_axis(d)
+    slap = lp(noise(d), 1800) * np.exp(-t / 0.07) * 1.3
+    spray = bp(noise(d), 1800, 9000) * np.minimum(1, t / 0.006) * np.exp(-t / 0.22) * 0.55
+    drops = np.zeros_like(t)
+    for _ in range(int(34 * size)):
+        at = int(rng.uniform(0.02, 0.75) * SR)
+        tt = t_axis(0.05)
+        f0 = rng.uniform(1300, 3800)
+        blip = np.sin(2 * np.pi * np.cumsum(f0 * (1 - 0.5 * tt / 0.05)) / SR) * np.exp(-tt / 0.012)
+        drops[at : at + len(tt)] += blip[: len(drops) - at] * rng.uniform(0.1, 0.35)
+    return np.tanh(1.5 * (slap + spray + drops)) * size
+
+
+def sweat_spray():
+    d = 0.5
+    t = t_axis(d)
+    return bp(noise(d), 3000, 11000) * np.minimum(1, t / 0.004) * np.exp(-t / 0.11) * 0.7
+
+
+def swell(d=1.6):
+    """Ralenti : souffle qui monte en s'ouvrant (façon cymbale à l'envers)."""
+    t = t_axis(d)
+    x = sweep_filter(noise(d), 300, 4000) * (t / d) ** 2.5
+    return x * 1.4
+
+
 def shimmer(d=1.4):
     """Confettis : petites étincelles aiguës."""
     out = np.zeros(int(d * SR))
@@ -227,8 +269,11 @@ BASS = [(0, 73.4, 0.9), (7, 73.4, 0.45), (10, 87.3, 0.7)]
 BASS_END = [(0, 73.4, 0.9), (7, 65.4, 0.45), (10, 58.3, 0.7)]
 
 
-def bar(t0, cow=True, variant=0, cut_last_beat=False):
-    """Une mesure de beat (16 doubles-croches) à partir de t0."""
+def bar(t0, cow=True, variant=0, cut_last_beat=False, stop=16):
+    """Une mesure de beat (16 doubles-croches) à partir de t0 ; `stop` coupe tout à partir de ce pas."""
+    if stop < 16:
+        _bar_until(t0, cow, variant, stop)
+        return
     for step, f, d in (BASS_END if variant == 1 else BASS):
         place(k808(f, d), t0 + step * STEP, gain=0.62)
     for step in (0, 10):
@@ -249,6 +294,35 @@ def bar(t0, cow=True, variant=0, cut_last_beat=False):
             if cut_last_beat and step >= 12:
                 break
             place(cowbell(f), t0 + step * STEP, gain=0.32, pan=-0.2, send=0.2)
+
+
+def _bar_until(t0, cow, variant, stop):
+    for step, f, d in (BASS_END if variant == 1 else BASS):
+        if step < stop:
+            place(k808(f, d), t0 + step * STEP, gain=0.62)
+    for step in (0, 10):
+        if step < stop:
+            place(kick(), t0 + step * STEP, gain=0.5)
+    for step in (4, 12):
+        if step < stop:
+            place(clap(), t0 + step * STEP, gain=0.5, send=0.3)
+    for step in range(0, stop, 2):
+        place(hat(vel=1.0 if step % 4 == 0 else 0.7), t0 + step * STEP, gain=0.55, pan=0.25)
+    if 6 < stop:
+        place(hat(open_=True, vel=0.6), t0 + 6 * STEP, gain=0.5, pan=0.25)
+    if cow:
+        for step, f in (BELL_B if variant == 1 else BELL_A):
+            if step < stop:
+                place(cowbell(f), t0 + step * STEP, gain=0.32, pan=-0.2, send=0.2)
+
+
+def halftime(t0):
+    """Mesure au ralenti : 808 tenue, clap unique noyé de réverbération, charleston clairsemée."""
+    place(k808(73.4, 1.9), t0, gain=0.6)
+    place(kick(), t0, gain=0.5)
+    place(clap(), t0 + 8 * STEP, gain=0.55, send=0.8)
+    for step in (4, 12):
+        place(hat(vel=0.6), t0 + step * STEP, gain=0.4, pan=0.25, send=0.4)
 
 
 b0 = cue["flip"]
@@ -278,9 +352,31 @@ place(bell(930), cue["gala"], gain=0.28, send=0.6)
 place(k808(73.4, 1.0), cue["gala"], gain=0.5)
 place(riser(0.5), cue["beatBack"] - 0.5, gain=0.35, send=0.2)
 
-# PLAN 7 : le beat revient, impact du texte final, cloche de fin de round
-bar(cue["beatBack"], cow=True, variant=1)
-place(impact(1.1), cue["final"], gain=0.85, send=0.25)
+if "kick" not in cue:
+    # 15 s · PLAN 7 : le beat revient, impact du texte final, cloche de fin de round
+    bar(cue["beatBack"], cow=True, variant=1)
+    place(impact(1.1), cue["final"], gain=0.85, send=0.25)
+else:
+    # 20 s · PLAN 7 : le beat revient, pas lourds dans le couloir
+    bar(cue["beatBack"], cow=True, variant=1)
+    for k, at in enumerate(cue["steps"]):
+        place(footstep(), at, gain=0.45, pan=(-0.15 if k % 2 else 0.15), send=0.5)
+    place(riser(0.5), cue["counter"] - 0.5, gain=0.38, send=0.2)
+    # PLAN 8 : le contre (impact, gerbe de sueur), puis ralenti en demi-tempo
+    place(punch(), cue["counter"], gain=0.75, send=0.2)
+    place(impact(1.5), cue["counter"], gain=0.95, send=0.35)
+    place(sweat_spray(), cue["counter"] + 0.01, gain=0.5, pan=0.2, send=0.4)
+    halftime(cue["counter"])
+    place(drone(cue["slowEnd"] - cue["counter"]), cue["counter"], gain=0.5)
+    place(swell(1.6), cue["slowEnd"] - 1.6, gain=0.35, send=0.3)
+    # PLAN 9 : beat plein, coup de pied dans l'eau, retour en garde, texte final
+    bar(cue["slowEnd"], cow=True)
+    place(whoosh(0.22), cue["kick"] - 0.18, gain=0.45, pan=-0.2)
+    place(impact(1.1), cue["kick"], gain=0.8, send=0.25)
+    place(splash(), cue["kick"], gain=0.6, pan=0.1, send=0.35)
+    place(whoosh(0.3, up=False), cue["guard"] - 0.12, gain=0.25, pan=0.2)
+    bar(cue["final"], cow=True, variant=1, stop=8)  # le beat s'arrête sur la cloche
+    place(impact(1.1), cue["final"], gain=0.85, send=0.25)
 place(whoosh(0.25), cue["club"] - 0.08, gain=0.2, pan=-0.2)
 place(pad_hit(), cue["infos"], gain=0.2, send=0.3)
 for k, at in enumerate((0.0, 0.3)):
@@ -302,7 +398,6 @@ fade = np.ones(N)
 nf = int(0.35 * SR)
 fade[-nf:] = np.linspace(1, 0, nf) ** 2
 mix *= fade * 0.89  # crête à -1 dBFS
-out = ROOT / "public/audio/voeux-2027.wav"
-out.parent.mkdir(parents=True, exist_ok=True)
-wavfile.write(out, SR, (mix.T * 32767).astype(np.int16))
-print(out, f"{DUR:.2f} s")
+OUT.parent.mkdir(parents=True, exist_ok=True)
+wavfile.write(OUT, SR, (mix.T * 32767).astype(np.int16))
+print(OUT, f"{DUR:.2f} s")

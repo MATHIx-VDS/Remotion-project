@@ -234,3 +234,106 @@ export const Glow: React.FC<{ x: number; y: number; r: number; opacity: number; 
     }}
   />
 );
+
+/** Rampe de vitesse (ralenti) : temps « vécu » après `t` images, la vitesse passant par les paliers donnés.
+    keys = [[image, vitesse], …], interpolation linéaire entre les paliers. */
+export const ramp = (keys: [number, number][]) => (t: number) => {
+  const speed = (x: number) => {
+    if (x <= keys[0][0]) return keys[0][1];
+    for (let i = 1; i < keys.length; i++) {
+      if (x <= keys[i][0]) {
+        const [a, va] = keys[i - 1];
+        const [b, vb] = keys[i];
+        return va + ((vb - va) * (x - a)) / (b - a);
+      }
+    }
+    return keys[keys.length - 1][1];
+  };
+  let te = 0;
+  for (let k = 0; k < Math.floor(t); k++) te += speed(k + 0.5);
+  return te + (t - Math.floor(t)) * speed(t);
+};
+
+/** Gerbe de gouttes (sueur, eau) depuis un point (coordonnées image), balistique, avec ralenti éventuel. */
+export const Spray: React.FC<{
+  at: number; x: number; y: number; dir: number; spread: number; count?: number; speed?: [number, number]; gravity?: number;
+  size?: [number, number]; life?: number; warp?: (t: number) => number; seed?: string; color?: string; jitter?: number; blur?: number;
+}> = ({
+  at, x, y, dir, spread, count = 80, speed = [12, 40], gravity = 0.5, size = [3, 9], life = 70, warp = (t) => t, seed = 'sp',
+  color = '255,250,240', jitter = 40, blur,
+}) => {
+  const f = useCurrentFrame();
+  const t = f - at;
+  if (t < 0) return null;
+  const te = warp(t);
+  const rate = warp(t + 0.5) - warp(t - 0.5 < 0 ? 0 : t - 0.5); // vitesse apparente du temps (pour le flou de bougé)
+  if (te > life) return null;
+  const items = [];
+  for (let i = 0; i < count; i++) {
+    const r = (k: string) => random(`${seed}-${i}-${k}`);
+    const a = ((dir + (r('a') - 0.5) * spread) * Math.PI) / 180;
+    const v = speed[0] + Math.pow(r('v'), 1.3) * (speed[1] - speed[0]);
+    const vx = Math.cos(a) * v;
+    const vy = Math.sin(a) * v;
+    const g = gravity * (0.6 + 0.8 * r('g'));
+    const px = x + (r('ox') - 0.5) * jitter + vx * te;
+    const py = y + (r('oy') - 0.5) * jitter + vy * te + 0.5 * g * te * te;
+    const ivy = vy + g * te;
+    const s = size[0] + r('s') * (size[1] - size[0]);
+    const streak = Math.min(90, Math.hypot(vx, ivy) * rate * 0.9);
+    const ang = (Math.atan2(ivy, vx) * 180) / Math.PI;
+    const op = Math.max(0, 1 - te / (life * (0.6 + 0.4 * r('l'))));
+    if (op <= 0) continue;
+    items.push(
+      <div
+        key={i}
+        style={{
+          position: 'absolute',
+          left: px - (s + streak) / 2,
+          top: py - s / 2,
+          width: s + streak,
+          height: s,
+          borderRadius: s,
+          background: `linear-gradient(90deg, rgba(${color},0) 0%, rgba(${color},0.9) 70%, rgba(${color},1) 100%)`,
+          transform: `rotate(${ang}deg)`,
+          opacity: op * (0.55 + 0.45 * r('o')),
+          boxShadow: s > 6 ? `0 0 ${s}px rgba(${color},0.45)` : undefined,
+          filter: blur ? `blur(${blur}px)` : undefined,
+        }}
+      />,
+    );
+  }
+  return <>{items}</>;
+};
+
+/** Pluie fine (coordonnées vidéo) : traits clairs inclinés, plusieurs profondeurs. */
+export const Rain: React.FC<{ count?: number; opacity?: number; seed?: string }> = ({ count = 140, opacity = 0.5, seed = 'rain' }) => {
+  const f = useCurrentFrame();
+  const items = [];
+  for (let i = 0; i < count; i++) {
+    const r = (k: string) => random(`${seed}-${i}-${k}`);
+    const near = r('n') < 0.2;
+    const v = near ? 70 + r('v') * 20 : 38 + r('v') * 18;
+    const len = near ? 120 + r('l') * 60 : 50 + r('l') * 40;
+    const span = H + 400;
+    const y = ((r('y') * span + f * v) % span) - 200;
+    const x = r('x') * (W + 200) - 100 - (y * 0.12);
+    items.push(
+      <div
+        key={i}
+        style={{
+          position: 'absolute',
+          left: x,
+          top: y,
+          width: near ? 3 : 2,
+          height: len,
+          background: 'linear-gradient(180deg, rgba(230,225,215,0), rgba(230,225,215,0.9))',
+          transform: 'rotate(7deg)',
+          opacity: (near ? 0.35 : 0.22) * (0.6 + 0.4 * r('o')),
+          filter: near ? 'blur(1.5px)' : undefined,
+        }}
+      />,
+    );
+  }
+  return <AbsoluteFill style={{ pointerEvents: 'none', opacity }}>{items}</AbsoluteFill>;
+};

@@ -1,10 +1,10 @@
-"""Prépare les images du film à partir des plans bruts générés sur Canva (assets/canva/p1..p7.jpg, 1620×2880).
+"""Prépare les images du film à partir des plans bruts générés sur Canva (assets/canva/p*.jpg, 1620×2880).
 
 1. Retouche : le plan 4 a une affiche « CHAMPIONSHIP 2025 » ; on efface « 2025 » (une date passée dans un film de vœux 2027).
 2. Plateaux propres des plans 1 et 2 : le panneau « ROUND » est effacé (data/flip.json), pour pouvoir le faire pivoter.
 3. Étalonnage commun : sombre et désaturé, seuls les oranges francs gardent leur couleur ; noirs denses, ombres un peu froides.
 
-    python3 scripts/prep.py   -> public/img/p1..p7.jpg, p1c.jpg, p2c.jpg
+    python3 scripts/prep.py   -> public/img/p1..p9b.jpg, p1c.jpg, p2c.jpg, smoke.png
 """
 import json
 from pathlib import Path
@@ -19,8 +19,8 @@ FLIP = json.loads((ROOT / "data/flip.json").read_text())
 rng = np.random.default_rng(7)
 
 
-def load(n):
-    return cv2.cvtColor(cv2.imread(str(SRC / f"p{n}.jpg")), cv2.COLOR_BGR2RGB).astype(np.float32) / 255
+def load(name):
+    return cv2.cvtColor(cv2.imread(str(SRC / f"{name}.jpg")), cv2.COLOR_BGR2RGB).astype(np.float32) / 255
 
 
 def save(img, name):
@@ -93,13 +93,14 @@ def clean_plate(img, poly):
 
 
 OUT.mkdir(parents=True, exist_ok=True)
-for n in range(1, 8):
-    img = load(n)
-    if n == 4:
+for src in sorted(SRC.glob("p*.jpg")):  # p1..p7 (version 15 s), p8, p9a, p9b (version 20 s)
+    name = src.stem
+    img = load(name)
+    if name == "p4":
         img = erase_2025(img)
-    save(grade(img), f"p{n}.jpg")
-    if n in (1, 2):
-        save(grade(clean_plate(img, FLIP[f"p{n}"]["poly"])), f"p{n}c.jpg")
+    save(grade(img), f"{name}.jpg")
+    if name in ("p1", "p2"):
+        save(grade(clean_plate(img, FLIP[name]["poly"])), f"{name}c.jpg")
 
 
 def smoke_texture(w=540, h=960, seed=3):
