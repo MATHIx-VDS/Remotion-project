@@ -3,7 +3,7 @@
 import React from 'react';
 import { AbsoluteFill, Audio, staticFile, useCurrentFrame } from 'remotion';
 import { Beams, Embers, FireGlow, Frame, Grain, Plate, Smoke, Vignette, beatEnv, light } from './components/Arena';
-import { Panel, Puff, Shock } from './components/Panel';
+import { Panel, Puff, Shock, panelBox } from './components/Panel';
 import { Kicker, MaskLine, Rise, Signature } from './components/Type';
 import { C, CUE, DATA, TL, clamp01, sponsorById } from './theme';
 
@@ -73,11 +73,15 @@ export const Scene: React.FC<{ id: string; f: number; L: Layout; audio?: boolean
       <MaskLine f={f} at={CUE.title2} y={L.titleY + L.titleSize * 0.9} size={L.titleSize} color={C.accent}>{v.titre[1]}</MaskLine>
 
       <Puff f={f} cx={540} cy={L.panelCy} size={L.panelSize} />
-      <Shock f={f} cx={540} cy={L.panelCy} size={L.panelSize} />
+      <Shock f={f} cx={540} cy={L.panelCy} size={L.panelSize} {...panelBox(sp, L.panelSize)} />
       <Panel f={f} sp={sp} cx={540} cy={L.panelCy} size={L.panelSize} />
 
-      {sp.nom && <MaskLine f={f} at={CUE.name} y={L.nameY} size={L.nameSize} color={C.ink} lh={1.05}>{sp.nom}</MaskLine>}
-      {sp.activite && <Rise f={f} at={CUE.activity} y={L.actY} size={L.actSize} color={C.dim}>{sp.activite}</Rise>}
+      {sp.nom && sp.afficherNom && <MaskLine f={f} at={CUE.name} y={L.nameY} size={L.nameSize} color={C.ink} lh={1.05}>{sp.nom}</MaskLine>}
+      {sp.activite && (
+        <Rise f={f} at={CUE.activity} y={sp.afficherNom ? L.actY : L.nameY + 8} size={sp.afficherNom ? L.actSize : L.actSize * 1.15} color={sp.afficherNom ? C.dim : C.ink}>
+          {sp.activite}
+        </Rise>
+      )}
       <Signature f={f} at={CUE.signature} y={L.sigY} h={L.sigH} merci={v.merci.replace(/ (votre)/, '\n$1')} handle={DATA.club.instagram} />
 
       <AbsoluteFill style={{ background: 'radial-gradient(60% 40% at 50% 44%, rgba(255,214,170,0.9), rgba(255,140,60,0.35) 60%, rgba(255,120,40,0) 100%)', mixBlendMode: 'screen', opacity: 0.45 * flash }} />

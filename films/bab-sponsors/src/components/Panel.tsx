@@ -24,8 +24,18 @@ const Placeholder: React.FC<{ size: number }> = ({ size }) => (
   </div>
 );
 
+/** Format de la plaque selon le logo : carrée par défaut, en bandeau pour un logo très large (wordmark). */
+export const panelBox = (sp: Sponsor, size: number) => {
+  const r = LOGOS[sp.id]?.ratio ?? 1;
+  if (r >= 2.2) return { w: size * 1.36, h: size * 0.6 };
+  if (r >= 1.5) return { w: size * 1.16, h: size * 0.84 };
+  return { w: size, h: size };
+};
+
 export const Panel: React.FC<{ f: number; sp: Sponsor; cx: number; cy: number; size: number }> = ({ f, sp, cx, cy, size }) => {
   const info = LOGOS[sp.id];
+  const { w, h } = panelBox(sp, size);
+  const pad = Math.min(w, h) * (w > h ? 0.2 : 0.12);
   const bg = sp.panneau || info?.panel || '#FFFFFF';
   const light = isLight(bg);
   const t = f - CUE.logo;
@@ -63,14 +73,14 @@ export const Panel: React.FC<{ f: number; sp: Sponsor; cx: number; cy: number; s
   return (
     <div
       style={{
-        position: 'absolute', left: cx - size / 2, top: cy - size / 2 + float, width: size, height: size,
+        position: 'absolute', left: cx - w / 2, top: cy - h / 2 + float, width: w, height: h,
         transform: `scale(${inScale * settle})`, opacity: op, filter: blur ? `blur(${blur}px)` : undefined,
       }}
     >
       {/* lueur orange derrière la plaque */}
       <div
         style={{
-          position: 'absolute', left: -size * 0.45, top: -size * 0.45, width: size * 1.9, height: size * 1.9, borderRadius: '50%',
+          position: 'absolute', left: w / 2 - size * 0.95, top: h / 2 - size * 0.95, width: size * 1.9, height: size * 1.9, borderRadius: '50%',
           background: 'radial-gradient(closest-side, rgba(255,110,30,0.42), rgba(255,90,31,0.12) 60%, rgba(255,90,31,0) 100%)',
           mixBlendMode: 'screen', opacity: clamp01(t / 10),
         }}
@@ -82,7 +92,7 @@ export const Panel: React.FC<{ f: number; sp: Sponsor; cx: number; cy: number; s
         }}
       >
         {info ? (
-          <Img src={staticFile(info.file)} style={{ position: 'absolute', inset: size * 0.12, width: size * 0.76, height: size * 0.76, objectFit: 'contain' }} />
+          <Img src={staticFile(info.file)} style={{ position: 'absolute', left: pad, top: pad, width: w - 2 * pad, height: h - 2 * pad, objectFit: 'contain' }} />
         ) : (
           <Placeholder size={size} />
         )}
@@ -92,7 +102,7 @@ export const Panel: React.FC<{ f: number; sp: Sponsor; cx: number; cy: number; s
         {sh >= 0 && (
           <div
             style={{
-              position: 'absolute', top: -size * 0.5, left: -size * 0.8 + sh * size * 2.3, width: size * 0.38, height: size * 2,
+              position: 'absolute', top: -size * 0.5, left: -size * 0.6 + sh * (w + size * 0.9), width: size * 0.38, height: size * 2,
               transform: 'rotate(22deg)', background: 'linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.55) 50%, rgba(255,255,255,0) 100%)',
               mixBlendMode: light ? 'soft-light' : 'screen',
             }}
@@ -108,15 +118,15 @@ export const Panel: React.FC<{ f: number; sp: Sponsor; cx: number; cy: number; s
 };
 
 /** Onde de choc orange autour de la plaque au moment de l'impact. */
-export const Shock: React.FC<{ f: number; cx: number; cy: number; size: number }> = ({ f, cx, cy, size }) => {
+export const Shock: React.FC<{ f: number; cx: number; cy: number; size: number; w?: number; h?: number }> = ({ f, cx, cy, size, w = size, h = size }) => {
   const t = f - CUE.logo;
   if (t < 0 || t > 30) return null;
   const k = easeOut(t / 30);
-  const s = size * (0.75 + 1.1 * k);
+  const g = 0.75 + 1.1 * k;
   return (
     <div
       style={{
-        position: 'absolute', left: cx - s / 2, top: cy - s / 2, width: s, height: s, borderRadius: size * 0.06,
+        position: 'absolute', left: cx - (w * g) / 2, top: cy - (h * g) / 2, width: w * g, height: h * g, borderRadius: size * 0.06,
         border: `${Math.max(2, 10 * (1 - k))}px solid ${C.accentHot}`, opacity: 0.85 * (1 - k),
         boxShadow: `0 0 40px rgba(255,110,30,${0.6 * (1 - k)})`, mixBlendMode: 'screen',
       }}

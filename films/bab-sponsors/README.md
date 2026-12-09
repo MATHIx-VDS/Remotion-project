@@ -21,6 +21,7 @@ Le dossier `out/exemple/` contient la démonstration du modèle, avec un emplace
   - La plaque est blanche par défaut.
   - Si le logo est dessiné sur un fond plein, elle prend la couleur de ce fond.
   - Si le logo est blanc, elle passe en sombre.
+  - Si le logo est très large (logo texte), la plaque prend la forme d'un bandeau.
 - **Signature.** Le vrai logo du club, détouré en sticker, accompagné de « Merci pour votre soutien » et du compte Instagram.
 - **Animation du Reel.**
   1. Les projecteurs s'allument en clignotant.
@@ -39,7 +40,8 @@ Le dossier `out/exemple/` contient la démonstration du modèle, avec un emplace
    ```json
    {
      "id": "debard",                         // court, sans espace ni accent : nom des fichiers
-     "nom": "Groupe Debard Automobiles",     // affiché sous le logo (laisser "" si le logo suffit)
+     "nom": "Groupe Debard Automobiles",     // nom du partenaire (légende, et sous le logo)
+     "afficherNom": true,                    // false si le logo contient déjà le nom (wordmark)
      "activite": "Concessionnaire · Brive",  // ligne grise sous le nom ("" pour l'enlever)
      "logo": "debard.png",                   // fichier dans assets/logos/
      "panneau": null,                        // couleur de plaque imposée, ex. "#0E2A5C" (null = automatique)
