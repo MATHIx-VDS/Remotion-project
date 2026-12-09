@@ -1,0 +1,11 @@
+{
+  "_doc": "Contour du panneau « ROUND » (pixels des images 1620×2880), avec deux encoches pour les mains qui le tiennent. Utilisé par scripts/prep.py (plateau propre derrière le panneau) et src/Voeux.tsx (découpe du panneau qui se retourne). pivot = axe horizontal du retournement.",
+  "p1": {
+    "poly": [[368, 828], [1320, 918], [1316, 1164], [1262, 1164], [1262, 1347], [412, 1299], [412, 1084], [361, 1084]],
+    "pivot": [838, 1088]
+  },
+  "p2": {
+    "poly": [[352, 831], [1301, 923], [1296, 1162], [1252, 1162], [1252, 1345], [415, 1296], [415, 1088], [347, 1088]],
+    "pivot": [822, 1088]
+  }
+}

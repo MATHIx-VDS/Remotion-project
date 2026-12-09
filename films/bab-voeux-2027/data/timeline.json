@@ -1,0 +1,45 @@
+{
+  "_doc": "Timeline unique du Reel (images à 60 i/s), lue par la vidéo (src/) ET par la bande-son (scripts/sound.py). Tempo 120 BPM : 1 temps = 30 images, 1 mesure = 2 s = 1 plan.",
+  "fps": 60,
+  "bpm": 120,
+  "total": 900,
+  "shots": [
+    { "id": 1, "from": 0, "img": "img/p1.png" },
+    { "id": 2, "from": 120, "img": "img/p2.png" },
+    { "id": 3, "from": 240, "img": "img/p3.png" },
+    { "id": 4, "from": 360, "img": "img/p4.png" },
+    { "id": 5, "from": 480, "img": "img/p5.png" },
+    { "id": 6, "from": 600, "img": "img/p6.png" },
+    { "id": 7, "from": 720, "img": "img/p7.png" }
+  ],
+  "cues": {
+    "bellOpen": 0,
+    "flip": 120,
+    "bonne": 240,
+    "annee": 360,
+    "an2027": 480,
+    "padHits": [480, 495, 525, 540, 570],
+    "riser": 570,
+    "flash": 600,
+    "teaser": 616,
+    "gala": 660,
+    "beatBack": 720,
+    "final": 750,
+    "club": 792,
+    "infos": 810,
+    "endBell": 840
+  },
+  "copy": {
+    "round": ["ROUND", "2026", "2027"],
+    "bonne": "BONNE",
+    "annee": "ANNÉE",
+    "an2027": "2027",
+    "an2027Emoji": "🥊",
+    "teaser": "Et cette année…",
+    "gala": ["LE GALA", "ARRIVE"],
+    "final": ["ON SE RETROUVE", "EN 2027"],
+    "finalEmoji": "🔥",
+    "club": "Boxe Académie Brive",
+    "infos": "Infos à venir"
+  }
+}

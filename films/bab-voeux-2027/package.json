@@ -1,0 +1,24 @@
+{
+  "name": "bab-voeux-2027",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Boxe Académie Brive · Reel vœux 2027 + annonce du gala (9:16, 15 s)",
+  "scripts": {
+    "studio": "remotion studio",
+    "prep": "python3 scripts/prep.py",
+    "audio": "python3 scripts/sound.py",
+    "render": "remotion render Voeux out/voeux-2027-gala.mp4 --crf=18 --codec=h264 --audio-codec=aac --audio-bitrate=320k",
+    "cover": "remotion still Cover out/cover-voeux-2027.jpg --image-format=jpeg --jpeg-quality=92"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.529",
+    "@remotion/motion-blur": "4.0.529",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "4.0.529"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "typescript": "^5.6.0"
+  }
+}
