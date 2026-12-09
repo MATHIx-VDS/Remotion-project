@@ -11,6 +11,24 @@ Trois Reels 9:16 (1080x1920, 60 i/s, H.264 CRF 18), sans son, avec couvertures e
 | `out/legendes.txt` | une légende par vidéo (CTA, 2 emojis max, hashtags) |
 | `out/beats.txt` | temps forts pour caler musique et bruitages |
 
+## Affiche « planning de la semaine » (image fixe)
+
+| Livrable | Contenu |
+|---|---|
+| `out/planning-semaine-post.jpg` | post 4:5 (1080×1350) : les 7 jours, tous les cours, encart « 2 séances d'essai offertes », adresse |
+| `out/planning-semaine-story.jpg` | même affiche en story 9:16 (1080×1920), marges de l'interface respectées |
+| `out/legende-planning-semaine.txt` | légende prête à coller |
+
+L'affiche ne lit pas `data/planning.ts` (données du Reel) mais **le planning en ligne du site** : `scripts/fetch-planning.py`
+copie dans `data/planning-site.json` le bloc `#planning-data` de boxe-academie.fr, tenu à jour dans l'administration du site.
+
+```bash
+npm run affiche   # récupère le planning du site puis rend le post et la story
+```
+
+Après chaque modification du planning sur le site, relancer `npm run affiche` : l'image suit (cours, horaires, publics, précisions).
+Le gabarit place lui-même les jours et les cours, réduit une précision trop longue, et cale l'encart d'essai sous la 2e colonne.
+
 ## Modifier le planning
 
 Tout vient de **`data/planning.ts`** (et **`data/boutique.ts`** pour la boutique) (cours, horaires, badges, accroches, textes de l'end card et du Téléthon).

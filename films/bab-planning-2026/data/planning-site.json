@@ -1,0 +1,258 @@
+{
+ "source": "https://www.boxe-academie.fr/",
+ "date": "2026-12-09",
+ "sessions": [
+  {
+   "day": 0,
+   "start": 735,
+   "dur": 45,
+   "name": "Cross Boxing",
+   "note": "Cardio midi",
+   "level": "Tous niveaux",
+   "cat": "cross"
+  },
+  {
+   "day": 0,
+   "start": 1080,
+   "dur": 60,
+   "name": "BodyBoxe",
+   "note": "",
+   "level": "Dès 15 ans",
+   "cat": "body"
+  },
+  {
+   "day": 0,
+   "start": 1080,
+   "dur": 90,
+   "name": "Boxe Anglaise",
+   "note": "Amateur",
+   "level": "Ados & adultes",
+   "cat": "anglaise"
+  },
+  {
+   "day": 0,
+   "start": 1140,
+   "dur": 90,
+   "name": "MMA Global",
+   "note": "",
+   "level": "Adultes",
+   "cat": "mma"
+  },
+  {
+   "day": 0,
+   "start": 1170,
+   "dur": 90,
+   "name": "Boxe Thaï · K1",
+   "note": "",
+   "level": "Adultes",
+   "cat": "kick"
+  },
+  {
+   "day": 1,
+   "start": 1080,
+   "dur": 60,
+   "name": "Body Karaté",
+   "note": "Avec Audrey",
+   "level": "Dès 15 ans",
+   "cat": "body"
+  },
+  {
+   "day": 1,
+   "start": 1140,
+   "dur": 90,
+   "name": "Boxe Anglaise",
+   "note": "Loisir",
+   "level": "Dès 15 ans",
+   "cat": "anglaise"
+  },
+  {
+   "day": 1,
+   "start": 1140,
+   "dur": 90,
+   "name": "MMA",
+   "note": "Cage contrôle",
+   "level": "Adultes",
+   "cat": "mma"
+  },
+  {
+   "day": 1,
+   "start": 1230,
+   "dur": 60,
+   "name": "Lady Boxe",
+   "note": "Loisir féminin",
+   "level": "Femmes",
+   "cat": "anglaise"
+  },
+  {
+   "day": 2,
+   "start": 990,
+   "dur": 45,
+   "name": "Baby Boxe",
+   "note": "",
+   "level": "4 à 6 ans",
+   "cat": "kick"
+  },
+  {
+   "day": 2,
+   "start": 990,
+   "dur": 60,
+   "name": "Kick Boxing",
+   "note": "",
+   "level": "6 à 9 ans",
+   "cat": "kick"
+  },
+  {
+   "day": 2,
+   "start": 1050,
+   "dur": 60,
+   "name": "Boxe Éducative",
+   "note": "",
+   "level": "Enfants / ados",
+   "cat": "anglaise"
+  },
+  {
+   "day": 2,
+   "start": 1050,
+   "dur": 60,
+   "name": "Kick Boxing",
+   "note": "",
+   "level": "10 à 14 ans",
+   "cat": "kick"
+  },
+  {
+   "day": 2,
+   "start": 1110,
+   "dur": 90,
+   "name": "Boxe Anglaise",
+   "note": "Amateur",
+   "level": "Ados & adultes",
+   "cat": "anglaise"
+  },
+  {
+   "day": 2,
+   "start": 1110,
+   "dur": 90,
+   "name": "Kick Boxing",
+   "note": "",
+   "level": "Adultes",
+   "cat": "kick"
+  },
+  {
+   "day": 2,
+   "start": 1200,
+   "dur": 90,
+   "name": "Boxe Française",
+   "note": "",
+   "level": "Ados & adultes",
+   "cat": "kick"
+  },
+  {
+   "day": 3,
+   "start": 1050,
+   "dur": 90,
+   "name": "Striking",
+   "note": "",
+   "level": "9 à 14 ans",
+   "cat": "mma"
+  },
+  {
+   "day": 3,
+   "start": 1110,
+   "dur": 60,
+   "name": "BodyBoxe",
+   "note": "",
+   "level": "Dès 15 ans",
+   "cat": "body"
+  },
+  {
+   "day": 3,
+   "start": 1140,
+   "dur": 90,
+   "name": "MMA",
+   "note": "Lutte et sol",
+   "level": "Adultes",
+   "cat": "mma"
+  },
+  {
+   "day": 3,
+   "start": 1170,
+   "dur": 90,
+   "name": "Boxe Anglaise",
+   "note": "Loisir",
+   "level": "Dès 15 ans",
+   "cat": "anglaise"
+  },
+  {
+   "day": 4,
+   "start": 1050,
+   "dur": 60,
+   "name": "Boxe Éducative",
+   "note": "",
+   "level": "Enfants / ados",
+   "cat": "anglaise"
+  },
+  {
+   "day": 4,
+   "start": 1110,
+   "dur": 90,
+   "name": "Boxe Anglaise",
+   "note": "Amateur",
+   "level": "Ados & adultes",
+   "cat": "anglaise"
+  },
+  {
+   "day": 4,
+   "start": 1140,
+   "dur": 90,
+   "name": "MMA",
+   "note": "Striking",
+   "level": "Adultes",
+   "cat": "mma"
+  },
+  {
+   "day": 4,
+   "start": 1200,
+   "dur": 60,
+   "name": "Lady Boxe",
+   "note": "Loisir féminin",
+   "level": "Femmes",
+   "cat": "anglaise"
+  },
+  {
+   "day": 5,
+   "start": 630,
+   "dur": 90,
+   "name": "Kick Boxing",
+   "note": "Enfants, ados et adultes",
+   "level": "Dès 6 ans",
+   "cat": "kick"
+  },
+  {
+   "day": 5,
+   "start": 630,
+   "dur": 90,
+   "name": "Boxe Française",
+   "note": "",
+   "level": "Ados & adultes",
+   "cat": "kick"
+  },
+  {
+   "day": 5,
+   "start": 930,
+   "dur": 90,
+   "name": "Open Mat",
+   "note": "Toutes disciplines · Sur invitation",
+   "level": "16 ans et plus",
+   "cat": "cross"
+  },
+  {
+   "day": 6,
+   "start": 600,
+   "dur": 90,
+   "name": "BodyBoxe",
+   "note": "",
+   "level": "Dès 15 ans",
+   "cat": "body"
+  }
+ ]
+}
