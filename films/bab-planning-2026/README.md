@@ -29,6 +29,22 @@ npm run affiche   # récupère le planning du site puis rend le post et la story
 Après chaque modification du planning sur le site, relancer `npm run affiche` : l'image suit (cours, horaires, publics, précisions).
 Le gabarit place lui-même les jours et les cours, réduit une précision trop longue, et cale l'encart d'essai sous la 2e colonne.
 
+## Images « planning du jour » (une par jour)
+
+| Fichier | Contenu |
+| --- | --- |
+| `out/planning-jour/post/1-lundi.jpg` … `7-dimanche.jpg` | « PLANNING DU [JOUR] », post 4:5 (1080×1350) |
+| `out/planning-jour/story/1-lundi.jpg` … `7-dimanche.jpg` | même image en story 9:16 (1080×1920) |
+| `out/planning-jour/{post,story}/8-repos.jpg` | « Pas de cours aujourd'hui » : jours de fermeture, fériés, vacances |
+| `out/planning-jour/legendes.txt` | une légende Instagram prête à copier pour chaque jour + repos |
+
+Les images ne portent pas de date : elles resservent chaque semaine. Les données viennent du planning en ligne du site
+(comme l'affiche de la semaine). Après une modification du planning sur le site :
+
+```bash
+npm run jours   # récupère le planning du site puis rend les 16 images et les légendes
+```
+
 ## Modifier le planning
 
 Tout vient de **`data/planning.ts`** (et **`data/boutique.ts`** pour la boutique) (cours, horaires, badges, accroches, textes de l'end card et du Téléthon).

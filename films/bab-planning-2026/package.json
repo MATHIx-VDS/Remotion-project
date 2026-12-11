@@ -7,7 +7,8 @@
     "studio": "remotion studio",
     "check": "tsc --noEmit",
     "render": "remotion render Planning out/planning-2026-2027.mp4 --crf=18 && remotion render Telethon out/telethon-2026.mp4 --crf=18 && remotion render Boutique out/boutique-noel-2026.mp4 --crf=18",
-    "affiche": "python3 scripts/fetch-planning.py && remotion still AffichePost out/planning-semaine-post.jpg --image-format=jpeg --jpeg-quality=93 && remotion still AfficheStory out/planning-semaine-story.jpg --image-format=jpeg --jpeg-quality=93"
+    "affiche": "python3 scripts/fetch-planning.py && remotion still AffichePost out/planning-semaine-post.jpg --image-format=jpeg --jpeg-quality=93 && remotion still AfficheStory out/planning-semaine-story.jpg --image-format=jpeg --jpeg-quality=93",
+    "jours": "python3 scripts/fetch-planning.py && node scripts/render-jours.mjs"
   },
   "dependencies": {
     "@remotion/cli": "4.0.529",
