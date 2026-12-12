@@ -1,0 +1,330 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Boxe Academie Brive//Partenaires//FR
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:partenaire-intersport-2026-12-15@boxe-academie.fr
+DTSTAMP:20261212T001917Z
+DTSTART;TZID=Europe/Paris:20261215T183000
+DTEND;TZID=Europe/Paris:20261215T184500
+SUMMARY:Publier : partenaire officiel Intersport
+DESCRIPTION:Reel : out/intersport/partenaire-intersport-reel.mp4\nStory : out/intersport/partenaire-intersport-story.jpg\n\nPARTENAIRE OFFICIEL · INTERSPORT\n\nMerci à Intersport de soutenir la Boxe Académie Brive (@boxe_academie_brive) cette saison 🙏\n\nNos partenaires font vivre le club : pensez à eux 🥊\n\n#BoxeAcademieBrive #Brive #Boxe #MMA #Partenaire
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT30M
+DESCRIPTION:Publication partenaire : Intersport
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:partenaire-midi-auto-tulle-2026-12-29@boxe-academie.fr
+DTSTAMP:20261212T001917Z
+DTSTART;TZID=Europe/Paris:20261229T183000
+DTEND;TZID=Europe/Paris:20261229T184500
+SUMMARY:Publier : partenaire officiel Midi Auto Tulle
+DESCRIPTION:Reel : out/midi-auto-tulle/partenaire-midi-auto-tulle-reel.mp4\nStory : out/midi-auto-tulle/partenaire-midi-auto-tulle-story.jpg\n\nPARTENAIRE OFFICIEL · MIDI AUTO TULLE\n\nMerci à Midi Auto Tulle de soutenir la Boxe Académie Brive (@boxe_academie_brive) cette saison 🙏\n\nNos partenaires font vivre le club : pensez à eux 🥊\n\n#BoxeAcademieBrive #Brive #Boxe #MMA #Partenaire
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT30M
+DESCRIPTION:Publication partenaire : Midi Auto Tulle
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:partenaire-credit-agricole-centre-france-2027-01-12@boxe-academie.fr
+DTSTAMP:20261212T001917Z
+DTSTART;TZID=Europe/Paris:20270112T183000
+DTEND;TZID=Europe/Paris:20270112T184500
+SUMMARY:Publier : partenaire officiel Crédit Agricole Centre France
+DESCRIPTION:Reel : out/credit-agricole-centre-france/partenaire-credit-agricole-centre-france-reel.mp4\nStory : out/credit-agricole-centre-france/partenaire-credit-agricole-centre-france-story.jpg\n\nPARTENAIRE OFFICIEL · CRÉDIT AGRICOLE CENTRE FRANCE\n\nMerci à Crédit Agricole Centre France de soutenir la Boxe Académie Brive (@boxe_academie_brive) cette saison 🙏\n\nNos partenaires font vivre le club : pensez à eux 🥊\n\n#BoxeAcademieBrive #Brive #Boxe #MMA #Partenaire
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT30M
+DESCRIPTION:Publication partenaire : Crédit Agricole Centre France
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:partenaire-tereva-2027-01-26@boxe-academie.fr
+DTSTAMP:20261212T001917Z
+DTSTART;TZID=Europe/Paris:20270126T183000
+DTEND;TZID=Europe/Paris:20270126T184500
+SUMMARY:Publier : partenaire officiel Téréva
+DESCRIPTION:Reel : out/tereva/partenaire-tereva-reel.mp4\nStory : out/tereva/partenaire-tereva-story.jpg\n\nPARTENAIRE OFFICIEL · TÉRÉVA\n\nMerci à Téréva de soutenir la Boxe Académie Brive (@boxe_academie_brive) cette saison 🙏\n\nNos partenaires font vivre le club : pensez à eux 🥊\n\n#BoxeAcademieBrive #Brive #Boxe #MMA #Partenaire
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT30M
+DESCRIPTION:Publication partenaire : Téréva
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:partenaire-inisup-2027-02-09@boxe-academie.fr
+DTSTAMP:20261212T001917Z
+DTSTART;TZID=Europe/Paris:20270209T183000
+DTEND;TZID=Europe/Paris:20270209T184500
+SUMMARY:Publier : partenaire officiel INISUP
+DESCRIPTION:Reel : out/inisup/partenaire-inisup-reel.mp4\nStory : out/inisup/partenaire-inisup-story.jpg\n\nPARTENAIRE OFFICIEL · INISUP\n\nMerci à INISUP de soutenir la Boxe Académie Brive (@boxe_academie_brive) cette saison 🙏\n\nNos partenaires font vivre le club : pensez à eux 🥊\n\n#BoxeAcademieBrive #Brive #Boxe #MMA #Partenaire
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT30M
+DESCRIPTION:Publication partenaire : INISUP
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:partenaire-pes-2027-02-23@boxe-academie.fr
+DTSTAMP:20261212T001917Z
+DTSTART;TZID=Europe/Paris:20270223T183000
+DTEND;TZID=Europe/Paris:20270223T184500
+SUMMARY:Publier : partenaire officiel PES
+DESCRIPTION:Reel : out/pes/partenaire-pes-reel.mp4\nStory : out/pes/partenaire-pes-story.jpg\n\nPARTENAIRE OFFICIEL · PES\n\nMerci à PES de soutenir la Boxe Académie Brive (@boxe_academie_brive) cette saison 🙏\n\nNos partenaires font vivre le club : pensez à eux 🥊\n\n#BoxeAcademieBrive #Brive #Boxe #MMA #Partenaire
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT30M
+DESCRIPTION:Publication partenaire : PES
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:partenaire-tdsc-2027-03-09@boxe-academie.fr
+DTSTAMP:20261212T001917Z
+DTSTART;TZID=Europe/Paris:20270309T183000
+DTEND;TZID=Europe/Paris:20270309T184500
+SUMMARY:Publier : partenaire officiel TDSC Équipementier
+DESCRIPTION:Reel : out/tdsc/partenaire-tdsc-reel.mp4\nStory : out/tdsc/partenaire-tdsc-story.jpg\n\nPARTENAIRE OFFICIEL · TDSC ÉQUIPEMENTIER\n\nMerci à TDSC Équipementier de soutenir la Boxe Académie Brive (@boxe_academie_brive) cette saison 🙏\n\nNos partenaires font vivre le club : pensez à eux 🥊\n\n#BoxeAcademieBrive #Brive #Boxe #MMA #Partenaire
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT30M
+DESCRIPTION:Publication partenaire : TDSC Équipementier
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:partenaire-festival-production-2027-03-23@boxe-academie.fr
+DTSTAMP:20261212T001917Z
+DTSTART;TZID=Europe/Paris:20270323T183000
+DTEND;TZID=Europe/Paris:20270323T184500
+SUMMARY:Publier : partenaire officiel Festival Production
+DESCRIPTION:Reel : out/festival-production/partenaire-festival-production-reel.mp4\nStory : out/festival-production/partenaire-festival-production-story.jpg\n\nPARTENAIRE OFFICIEL · FESTIVAL PRODUCTION\n\nMerci à Festival Production de soutenir la Boxe Académie Brive (@boxe_academie_brive) cette saison 🙏\n\nNos partenaires font vivre le club : pensez à eux 🥊\n\n#BoxeAcademieBrive #Brive #Boxe #MMA #Partenaire
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT30M
+DESCRIPTION:Publication partenaire : Festival Production
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:partenaire-capeneo-job-2027-04-06@boxe-academie.fr
+DTSTAMP:20261212T001917Z
+DTSTART;TZID=Europe/Paris:20270406T183000
+DTEND;TZID=Europe/Paris:20270406T184500
+SUMMARY:Publier : partenaire officiel Capeneo Job
+DESCRIPTION:Reel : out/capeneo-job/partenaire-capeneo-job-reel.mp4\nStory : out/capeneo-job/partenaire-capeneo-job-story.jpg\n\nPARTENAIRE OFFICIEL · CAPENEO JOB\n\nMerci à Capeneo Job de soutenir la Boxe Académie Brive (@boxe_academie_brive) cette saison 🙏\n\nNos partenaires font vivre le club : pensez à eux 🥊\n\n#BoxeAcademieBrive #Brive #Boxe #MMA #Partenaire
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT30M
+DESCRIPTION:Publication partenaire : Capeneo Job
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:partenaire-elaz-market-2027-04-20@boxe-academie.fr
+DTSTAMP:20261212T001917Z
+DTSTART;TZID=Europe/Paris:20270420T183000
+DTEND;TZID=Europe/Paris:20270420T184500
+SUMMARY:Publier : partenaire officiel Elaz Market
+DESCRIPTION:Reel : out/elaz-market/partenaire-elaz-market-reel.mp4\nStory : out/elaz-market/partenaire-elaz-market-story.jpg\n\nPARTENAIRE OFFICIEL · ELAZ MARKET\n\nMerci à Elaz Market de soutenir la Boxe Académie Brive (@boxe_academie_brive) cette saison 🙏\n\nNos partenaires font vivre le club : pensez à eux 🥊\n\n#BoxeAcademieBrive #Brive #Boxe #MMA #Partenaire
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT30M
+DESCRIPTION:Publication partenaire : Elaz Market
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:partenaire-bblox-2027-05-04@boxe-academie.fr
+DTSTAMP:20261212T001917Z
+DTSTART;TZID=Europe/Paris:20270504T183000
+DTEND;TZID=Europe/Paris:20270504T184500
+SUMMARY:Publier : partenaire officiel BBLOX
+DESCRIPTION:Reel : out/bblox/partenaire-bblox-reel.mp4\nStory : out/bblox/partenaire-bblox-story.jpg\n\nPARTENAIRE OFFICIEL · BBLOX\n\nMerci à BBLOX de soutenir la Boxe Académie Brive (@boxe_academie_brive) cette saison 🙏\n\nNos partenaires font vivre le club : pensez à eux 🥊\n\n#BoxeAcademieBrive #Brive #Boxe #MMA #Partenaire
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT30M
+DESCRIPTION:Publication partenaire : BBLOX
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:partenaire-devaud-tp-2027-05-18@boxe-academie.fr
+DTSTAMP:20261212T001917Z
+DTSTART;TZID=Europe/Paris:20270518T183000
+DTEND;TZID=Europe/Paris:20270518T184500
+SUMMARY:Publier : partenaire officiel Devaud TP
+DESCRIPTION:Reel : out/devaud-tp/partenaire-devaud-tp-reel.mp4\nStory : out/devaud-tp/partenaire-devaud-tp-story.jpg\n\nPARTENAIRE OFFICIEL · DEVAUD TP\n\nMerci à Devaud TP de soutenir la Boxe Académie Brive (@boxe_academie_brive) cette saison 🙏\n\nNos partenaires font vivre le club : pensez à eux 🥊\n\n#BoxeAcademieBrive #Brive #Boxe #MMA #Partenaire
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT30M
+DESCRIPTION:Publication partenaire : Devaud TP
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:partenaire-energie-19-2027-06-01@boxe-academie.fr
+DTSTAMP:20261212T001917Z
+DTSTART;TZID=Europe/Paris:20270601T183000
+DTEND;TZID=Europe/Paris:20270601T184500
+SUMMARY:Publier : partenaire officiel Énergie 19
+DESCRIPTION:Reel : out/energie-19/partenaire-energie-19-reel.mp4\nStory : out/energie-19/partenaire-energie-19-story.jpg\n\nPARTENAIRE OFFICIEL · ÉNERGIE 19\n\nMerci à Énergie 19 de soutenir la Boxe Académie Brive (@boxe_academie_brive) cette saison 🙏\n\nNos partenaires font vivre le club : pensez à eux 🥊\n\n#BoxeAcademieBrive #Brive #Boxe #MMA #Partenaire
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT30M
+DESCRIPTION:Publication partenaire : Énergie 19
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:partenaire-acom-brive-2027-06-15@boxe-academie.fr
+DTSTAMP:20261212T001917Z
+DTSTART;TZID=Europe/Paris:20270615T183000
+DTEND;TZID=Europe/Paris:20270615T184500
+SUMMARY:Publier : partenaire officiel @com Brive
+DESCRIPTION:Reel : out/acom-brive/partenaire-acom-brive-reel.mp4\nStory : out/acom-brive/partenaire-acom-brive-story.jpg\n\nPARTENAIRE OFFICIEL · @COM BRIVE\n\nMerci à @com Brive de soutenir la Boxe Académie Brive (@boxe_academie_brive) cette saison 🙏\n\nNos partenaires font vivre le club : pensez à eux 🥊\n\n#BoxeAcademieBrive #Brive #Boxe #MMA #Partenaire
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT30M
+DESCRIPTION:Publication partenaire : @com Brive
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:partenaire-loc-vaisselle-19-2027-06-29@boxe-academie.fr
+DTSTAMP:20261212T001917Z
+DTSTART;TZID=Europe/Paris:20270629T183000
+DTEND;TZID=Europe/Paris:20270629T184500
+SUMMARY:Publier : partenaire officiel Loc' Vaisselle 19
+DESCRIPTION:Reel : out/loc-vaisselle-19/partenaire-loc-vaisselle-19-reel.mp4\nStory : out/loc-vaisselle-19/partenaire-loc-vaisselle-19-story.jpg\n\nPARTENAIRE OFFICIEL · LOC' VAISSELLE 19\n\nMerci à Loc' Vaisselle 19 de soutenir la Boxe Académie Brive (@boxe_academie_brive) cette saison 🙏\n\nNos partenaires font vivre le club : pensez à eux 🥊\n\n#BoxeAcademieBrive #Brive #Boxe #MMA #Partenaire
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT30M
+DESCRIPTION:Publication partenaire : Loc' Vaisselle 19
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:partenaire-edenauto-2027-07-13@boxe-academie.fr
+DTSTAMP:20261212T001917Z
+DTSTART;TZID=Europe/Paris:20270713T183000
+DTEND;TZID=Europe/Paris:20270713T184500
+SUMMARY:Publier : partenaire officiel Edenauto
+DESCRIPTION:Reel : out/edenauto/partenaire-edenauto-reel.mp4\nStory : out/edenauto/partenaire-edenauto-story.jpg\n\nPARTENAIRE OFFICIEL · EDENAUTO\n\nMerci à Edenauto de soutenir la Boxe Académie Brive (@boxe_academie_brive) cette saison 🙏\n\nNos partenaires font vivre le club : pensez à eux 🥊\n\n#BoxeAcademieBrive #Brive #Boxe #MMA #Partenaire
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT30M
+DESCRIPTION:Publication partenaire : Edenauto
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:partenaire-victor-fortunato-2027-07-27@boxe-academie.fr
+DTSTAMP:20261212T001917Z
+DTSTART;TZID=Europe/Paris:20270727T183000
+DTEND;TZID=Europe/Paris:20270727T184500
+SUMMARY:Publier : partenaire officiel Victor Fortunato
+DESCRIPTION:Reel : out/victor-fortunato/partenaire-victor-fortunato-reel.mp4\nStory : out/victor-fortunato/partenaire-victor-fortunato-story.jpg\n\nPARTENAIRE OFFICIEL · VICTOR FORTUNATO\n\nMerci à Victor Fortunato de soutenir la Boxe Académie Brive (@boxe_academie_brive) cette saison 🙏\n\nNos partenaires font vivre le club : pensez à eux 🥊\n\n#BoxeAcademieBrive #Brive #Boxe #MMA #Partenaire
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT30M
+DESCRIPTION:Publication partenaire : Victor Fortunato
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:partenaire-bledina-2027-08-10@boxe-academie.fr
+DTSTAMP:20261212T001917Z
+DTSTART;TZID=Europe/Paris:20270810T183000
+DTEND;TZID=Europe/Paris:20270810T184500
+SUMMARY:Publier : partenaire officiel Blédina
+DESCRIPTION:Reel : out/bledina/partenaire-bledina-reel.mp4\nStory : out/bledina/partenaire-bledina-story.jpg\n\nPARTENAIRE OFFICIEL · BLÉDINA\n\nMerci à Blédina de soutenir la Boxe Académie Brive (@boxe_academie_brive) cette saison 🙏\n\nNos partenaires font vivre le club : pensez à eux 🥊\n\n#BoxeAcademieBrive #Brive #Boxe #MMA #Partenaire
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT30M
+DESCRIPTION:Publication partenaire : Blédina
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:partenaire-direct-cuisines-2027-08-24@boxe-academie.fr
+DTSTAMP:20261212T001917Z
+DTSTART;TZID=Europe/Paris:20270824T183000
+DTEND;TZID=Europe/Paris:20270824T184500
+SUMMARY:Publier : partenaire officiel Direct Cuisines
+DESCRIPTION:Reel : out/direct-cuisines/partenaire-direct-cuisines-reel.mp4\nStory : out/direct-cuisines/partenaire-direct-cuisines-story.jpg\n\nPARTENAIRE OFFICIEL · DIRECT CUISINES\n\nMerci à Direct Cuisines de soutenir la Boxe Académie Brive (@boxe_academie_brive) cette saison 🙏\n\nNos partenaires font vivre le club : pensez à eux 🥊\n\n#BoxeAcademieBrive #Brive #Boxe #MMA #Partenaire
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT30M
+DESCRIPTION:Publication partenaire : Direct Cuisines
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:partenaire-girerd-enr-2027-09-07@boxe-academie.fr
+DTSTAMP:20261212T001917Z
+DTSTART;TZID=Europe/Paris:20270907T183000
+DTEND;TZID=Europe/Paris:20270907T184500
+SUMMARY:Publier : partenaire officiel Girerd ENR
+DESCRIPTION:Reel : out/girerd-enr/partenaire-girerd-enr-reel.mp4\nStory : out/girerd-enr/partenaire-girerd-enr-story.jpg\n\nPARTENAIRE OFFICIEL · GIRERD ENR\n\nMerci à Girerd ENR de soutenir la Boxe Académie Brive (@boxe_academie_brive) cette saison 🙏\n\nNos partenaires font vivre le club : pensez à eux 🥊\n\n#BoxeAcademieBrive #Brive #Boxe #MMA #Partenaire
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT30M
+DESCRIPTION:Publication partenaire : Girerd ENR
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:partenaire-isoreno-2027-09-21@boxe-academie.fr
+DTSTAMP:20261212T001917Z
+DTSTART;TZID=Europe/Paris:20270921T183000
+DTEND;TZID=Europe/Paris:20270921T184500
+SUMMARY:Publier : partenaire officiel Isoreno France
+DESCRIPTION:Reel : out/isoreno/partenaire-isoreno-reel.mp4\nStory : out/isoreno/partenaire-isoreno-story.jpg\n\nPARTENAIRE OFFICIEL · ISORENO FRANCE\n\nMerci à Isoreno France de soutenir la Boxe Académie Brive (@boxe_academie_brive) cette saison 🙏\n\nNos partenaires font vivre le club : pensez à eux 🥊\n\n#BoxeAcademieBrive #Brive #Boxe #MMA #Partenaire
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT30M
+DESCRIPTION:Publication partenaire : Isoreno France
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:partenaire-vandb-2027-10-05@boxe-academie.fr
+DTSTAMP:20261212T001917Z
+DTSTART;TZID=Europe/Paris:20271005T183000
+DTEND;TZID=Europe/Paris:20271005T184500
+SUMMARY:Publier : partenaire officiel V and B
+DESCRIPTION:Reel : out/vandb/partenaire-vandb-reel.mp4\nStory : out/vandb/partenaire-vandb-story.jpg\n\nPARTENAIRE OFFICIEL · V AND B\n\nMerci à V and B de soutenir la Boxe Académie Brive (@boxe_academie_brive) cette saison 🙏\n\nNos partenaires font vivre le club : pensez à eux 🥊\n\n#BoxeAcademieBrive #Brive #Boxe #MMA #Partenaire
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT30M
+DESCRIPTION:Publication partenaire : V and B
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:partenaire-otago-2027-10-19@boxe-academie.fr
+DTSTAMP:20261212T001917Z
+DTSTART;TZID=Europe/Paris:20271019T183000
+DTEND;TZID=Europe/Paris:20271019T184500
+SUMMARY:Publier : partenaire officiel Otago
+DESCRIPTION:Reel : out/otago/partenaire-otago-reel.mp4\nStory : out/otago/partenaire-otago-story.jpg\n\nPARTENAIRE OFFICIEL · OTAGO\n\nMerci à Otago de soutenir la Boxe Académie Brive (@boxe_academie_brive) cette saison 🙏\n\nNos partenaires font vivre le club : pensez à eux 🥊\n\n#BoxeAcademieBrive #Brive #Boxe #MMA #Partenaire
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT30M
+DESCRIPTION:Publication partenaire : Otago
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:partenaire-rlt-serrurerie-2027-11-02@boxe-academie.fr
+DTSTAMP:20261212T001917Z
+DTSTART;TZID=Europe/Paris:20271102T183000
+DTEND;TZID=Europe/Paris:20271102T184500
+SUMMARY:Publier : partenaire officiel Serrurerie Métallerie
+DESCRIPTION:Reel : out/rlt-serrurerie/partenaire-rlt-serrurerie-reel.mp4\nStory : out/rlt-serrurerie/partenaire-rlt-serrurerie-story.jpg\n\nPARTENAIRE OFFICIEL\n\nMerci à notre partenaire de soutenir la Boxe Académie Brive (@boxe_academie_brive) cette saison 🙏\n\nNos partenaires font vivre le club : pensez à eux 🥊\n\n#BoxeAcademieBrive #Brive #Boxe #MMA #Partenaire
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT30M
+DESCRIPTION:Publication partenaire : Serrurerie Métallerie
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:partenaire-foureimmo-2027-11-16@boxe-academie.fr
+DTSTAMP:20261212T001917Z
+DTSTART;TZID=Europe/Paris:20271116T183000
+DTEND;TZID=Europe/Paris:20271116T184500
+SUMMARY:Publier : partenaire officiel foureimmo.fr
+DESCRIPTION:Reel : out/foureimmo/partenaire-foureimmo-reel.mp4\nStory : out/foureimmo/partenaire-foureimmo-story.jpg\n\nPARTENAIRE OFFICIEL\n\nMerci à notre partenaire de soutenir la Boxe Académie Brive (@boxe_academie_brive) cette saison 🙏\n\nNos partenaires font vivre le club : pensez à eux 🥊\n\n#BoxeAcademieBrive #Brive #Boxe #MMA #Partenaire
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT30M
+DESCRIPTION:Publication partenaire : foureimmo.fr
+END:VALARM
+END:VEVENT
+END:VCALENDAR

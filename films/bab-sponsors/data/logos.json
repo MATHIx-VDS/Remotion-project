@@ -1,1 +1,127 @@
-{}
+{
+ "intersport": {
+  "file": "logos/intersport.png",
+  "ratio": 9.4595,
+  "panel": "#FFFFFF"
+ },
+ "midi-auto-tulle": {
+  "file": "logos/midi-auto-tulle.png",
+  "ratio": 1.0256,
+  "panel": "#FFFFFF"
+ },
+ "credit-agricole-centre-france": {
+  "file": "logos/credit-agricole-centre-france.png",
+  "ratio": 4.4586,
+  "panel": "#FFFFFF"
+ },
+ "tereva": {
+  "file": "logos/tereva.png",
+  "ratio": 2.568,
+  "panel": "#FFFFFF"
+ },
+ "inisup": {
+  "file": "logos/inisup.png",
+  "ratio": 1.1978,
+  "panel": "#FFFFFF"
+ },
+ "pes": {
+  "file": "logos/pes.png",
+  "ratio": 2.6402,
+  "panel": "#14141A"
+ },
+ "tdsc": {
+  "file": "logos/tdsc.png",
+  "ratio": 2.1379,
+  "panel": "#FFFFFF"
+ },
+ "festival-production": {
+  "file": "logos/festival-production.png",
+  "ratio": 2.8803,
+  "panel": "#FFFFFF"
+ },
+ "capeneo-job": {
+  "file": "logos/capeneo-job.png",
+  "ratio": 3.1512,
+  "panel": "#FFFFFF"
+ },
+ "elaz-market": {
+  "file": "logos/elaz-market.png",
+  "ratio": 2.618,
+  "panel": "#FFFFFF"
+ },
+ "bblox": {
+  "file": "logos/bblox.png",
+  "ratio": 0.8397,
+  "panel": "#FFFFFF"
+ },
+ "devaud-tp": {
+  "file": "logos/devaud-tp.png",
+  "ratio": 1.6771,
+  "panel": "#FFFFFF"
+ },
+ "energie-19": {
+  "file": "logos/energie-19.png",
+  "ratio": 1.0764,
+  "panel": "#FFFFFF"
+ },
+ "acom-brive": {
+  "file": "logos/acom-brive.png",
+  "ratio": 2.9167,
+  "panel": "#FFFFFF"
+ },
+ "loc-vaisselle-19": {
+  "file": "logos/loc-vaisselle-19.png",
+  "ratio": 2.4734,
+  "panel": "#FFFFFF"
+ },
+ "edenauto": {
+  "file": "logos/edenauto.png",
+  "ratio": 2.2724,
+  "panel": "#FCFCFC"
+ },
+ "victor-fortunato": {
+  "file": "logos/victor-fortunato.png",
+  "ratio": 3.5279,
+  "panel": "#FFFFFF"
+ },
+ "bledina": {
+  "file": "logos/bledina.png",
+  "ratio": 2.1628,
+  "panel": "#FFFFFF"
+ },
+ "direct-cuisines": {
+  "file": "logos/direct-cuisines.png",
+  "ratio": 2.4948,
+  "panel": "#FFFFFF"
+ },
+ "girerd-enr": {
+  "file": "logos/girerd-enr.png",
+  "ratio": 1.7464,
+  "panel": "#FFFFFF"
+ },
+ "isoreno": {
+  "file": "logos/isoreno.png",
+  "ratio": 1.6526,
+  "panel": "#FFFFFF"
+ },
+ "vandb": {
+  "file": "logos/vandb.png",
+  "ratio": 1.8764,
+  "panel": "#FFFFFF"
+ },
+ "otago": {
+  "file": "logos/otago.png",
+  "ratio": 2.0266,
+  "panel": "#FFFFFF"
+ },
+ "rlt-serrurerie": {
+  "file": "logos/rlt-serrurerie.png",
+  "ratio": 2.1673,
+  "panel": "#FFFFFF"
+ },
+ "foureimmo": {
+  "file": "logos/foureimmo.png",
+  "ratio": 1.7466,
+  "panel": "#FFFFFF"
+ }
+}

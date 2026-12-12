@@ -31,11 +31,13 @@ else:
 
 
 def caption(p):
-    who = p["nom"] + (f" ({p['instagram']})" if p.get("instagram") else "")
+    # nom incertain (afficherNom: false) : la légende reste générique, à compléter à la main
+    sure = p.get("afficherNom", True)
+    who = (p["nom"] if sure else "notre partenaire") + (f" ({p['instagram']})" if p.get("instagram") else "")
     lines = [
-        f"PARTENAIRE OFFICIEL · {p['nom'].upper()}",
+        f"PARTENAIRE OFFICIEL · {p['nom'].upper()}" if sure else "PARTENAIRE OFFICIEL",
         "",
-        f"Merci à {who} de soutenir la {CLUB['nom']} cette saison.",
+        f"Merci à {who} de soutenir la {CLUB['nom']} ({CLUB['instagram']}) cette saison 🙏",
     ]
     if p.get("message"):
         lines.append(p["message"])
@@ -45,7 +47,7 @@ def caption(p):
         "",
         "Nos partenaires font vivre le club : pensez à eux 🥊",
         "",
-        "#BoxeAcademieBrive #Brive #Correze #Boxe #PartenaireOfficiel #SportLocal",
+        "#BoxeAcademieBrive #Brive #Boxe #MMA #Partenaire",
     ]
     return "\n".join(lines)
 
@@ -66,6 +68,8 @@ OUT.mkdir(exist_ok=True)
 for p in partners:
     (OUT / p["id"]).mkdir(exist_ok=True)
     (OUT / p["id"] / "legende.txt").write_text(caption(p) + "\n")
+# toutes les légendes dans un seul fichier, dans l'ordre des partenaires
+(OUT / "legendes-partenaires.txt").write_text("\n\n".join(f"===== {p['nom'].upper()} =====\n{caption(p)}" for p in partners) + "\n")
 
 with open(OUT / "planning-sponsors.csv", "w", newline="", encoding="utf-8-sig") as fh:
     w = csv.writer(fh, delimiter=";")

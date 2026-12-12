@@ -66,6 +66,23 @@ Le dossier `out/exemple/` contient la démonstration du modèle, avec un emplace
 
 Les textes communs se règlent dans le bloc `visuel` de `data/sponsors.json` : surtitre « Saison 2026 — 2027 », titre, remerciement.
 
+## Partenaires actuels et origine des logos
+
+25 partenaires, d'après la page « Ils nous font déjà confiance » de la plaquette du club (photo envoyée le 11/12/2026).
+
+- **Logos officiels téléchargés** : Intersport, Citroën (Midi Auto Tulle), Crédit Agricole, Téréva (Wikimedia Commons) ;
+  INISUP (inisup.fr) ; PES (p-e-s.fr, logo blanc, d'où le panneau sombre).
+- **Logos repris de la photo** (aucun fichier officiel trouvé en ligne) : TDSC, Festival Production, Capeneo Job, Elaz Market,
+  BBLOX, Devaud TP, Énergie 19, @com Brive, Loc' Vaisselle 19, Edenauto, Victor Fortunato, Blédina, Direct Cuisines,
+  Girerd ENR, Isoreno France, V and B, Otago, Serrurerie Métallerie (R L T), foureimmo.fr.
+  Éclairage du papier égalisé, puis agrandissement ×4 (Real-ESRGAN general-x4v3) : lisibles sur l'affiche, mais les petites
+  lignes de texte restent floues. Dès qu'un partenaire envoie son logo (PNG/SVG), le déposer dans `assets/logos/<id>.png`
+  puis `npm run prep && npm run render -- --stills <id>`.
+- **Nom non affiché** (lecture incertaine sur la photo) : Serrurerie Métallerie, foureimmo.fr. Leur légende reste générique.
+- **Non repris** (logo illisible ou nom inconnu sur la photo) : carré violet, chevron bleu, carte de visite noire, Le Collonges,
+  Esprit du Sud, « & … Noir », logo noir et rouge (« Truffe… »), logo bleu sur fond noir, deux logos ronds noirs,
+  menuiserie PVC Alu Bois.
+
 ## Publication toutes les deux semaines
 
 Le bloc `publication` de `data/sponsors.json` règle le planning : date de début, intervalle, heure, nombre de publications.
