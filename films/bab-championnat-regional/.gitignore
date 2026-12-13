@@ -1,0 +1,6 @@
+node_modules
+out/check/
+# photos du club (mineurs) : gardées hors du dépôt, à remettre dans assets/photos puis « npm run photos »
+assets/photos/
+public/photos/
+out/*.jpg
