@@ -31,29 +31,29 @@ images, remettre les photos dans `assets/photos` sous les noms utilisés dans `s
 
 Il n'y a aucune retouche locale ni génération : les visages, les corps et les tenues sont intacts.
 
-Les deux formats utilisent la photo d'équipe.
+## Concept : affiche de club
 
-## Concept : le podium
+L'équipe est détourée par `scripts/detourage.py`, qui utilise BiRefNet (licence MIT) au format ONNX, fichier
+`BiRefNet-general-epoch_244.onnx` des versions du projet rembg. Le modèle fait 970 Mo et n'est pas versionné.
+Seul le fond de la salle est retiré : les personnes ne sont pas modifiées.
 
-L'équipe se tient derrière un podium à trois marches :
+Le visuel est construit en trois plans :
 
-| Marche | Couleur | Contenu |
-| --- | --- | --- |
-| Centre, la plus haute | orange | 5 champions et leurs prénoms |
-| Gauche | blanc cassé | 4 vice-champions et leurs prénoms |
-| Droite | bronze | 3 médailles de bronze |
+1. derrière, un très grand « LES RÉSULTATS » orange, que les têtes de l'équipe recouvrent en partie ;
+2. au milieu, l'équipe ;
+3. devant les jambes, le bandeau blanc cassé des 3 qualifiés pour les championnats de France.
 
-- Les marches ne cachent que le bas des corps, jamais les visages.
-- En haut : le titre, puis le bandeau orange des 3 qualifiés pour les championnats de France.
-- Le haut de la photo, avec les bannières publicitaires de la salle, est assombri.
-- En bas : la signature du club et le site.
+Dessous, le bilan est présenté en tableau, une ligne par médaille avec les prénoms. La signature du club et le site
+ferment le visuel. Le fond est noir, avec un halo orangé derrière l'équipe, de fines diagonales et un grain léger.
 
-Couleurs : fond `#0B0B0D`, orange `#FF5A1F`, blanc cassé `#F4F1EC`, bronze `#B9773E`. Les titres et chiffres sont en Anton (SIL OFL, `@fontsource/anton`), les prénoms en Archivo, la police du site. Un grain très fin couvre l'ensemble.
+Couleurs : fond `#0B0B0D`, orange `#FF5A1F`, blanc cassé `#F4F1EC`, plus de petits filets or, argent et bronze. Les
+titres et chiffres sont en Anton (SIL OFL, `@fontsource/anton`), les prénoms en Archivo, la police du site.
 
 ## Refaire les images
 
 ```
 npm run photos     # retouche des photos (Python : opencv, numpy, pillow)
+python3 scripts/detourage.py <chemin du modèle BiRefNet .onnx>   # détourage de la photo d'équipe
 npm run render     # rend les deux JPEG dans out/
 npm run studio     # aperçu et réglages dans Remotion Studio
 ```
