@@ -31,29 +31,37 @@ images, remettre les photos dans `assets/photos` sous les noms utilisés dans `s
 
 Il n'y a aucune retouche locale ni génération : les visages, les corps et les tenues sont intacts.
 
-## Concept : affiche de club
+## Concept : nuit de victoire
 
-L'équipe est détourée par `scripts/detourage.py`, qui utilise BiRefNet (licence MIT) au format ONNX, fichier
-`BiRefNet-general-epoch_244.onnx` des versions du projet rembg. Le modèle fait 970 Mo et n'est pas versionné.
-Seul le fond de la salle est retiré : les personnes ne sont pas modifiées.
+Le héros du visuel est le vrai moment de la victoire : l'arbitre officiel lève le bras du boxeur de la Boxe Académie.
+Cette photo est détourée par `scripts/detourage.py`. Elle passe par BiRefNet (licence MIT), au format ONNX : c'est le
+fichier `BiRefNet-general-epoch_244.onnx` des versions du projet rembg (970 Mo, non versionné). L'officiel visible à
+l'arrière-plan entre les deux est retiré.
 
-Le visuel est construit en trois plans :
+Autour de cette photo :
 
-1. derrière, un très grand « LES RÉSULTATS » orange, que les têtes de l'équipe recouvrent en partie ;
-2. au milieu, l'équipe ;
-3. devant les jambes, le bandeau blanc cassé des 3 qualifiés pour les championnats de France.
+- un projecteur chaud éclaire la scène depuis le haut, avec une flaque de lumière au sol ;
+- des confettis dorés, orange et blancs tombent, générés avec une graine fixe pour que chaque rendu soit identique ;
+- le titre « LES RÉSULTATS » est en lettres dorées ;
+- le bandeau orange des qualifiés porte un petit drapeau tricolore, pour les championnats de France ;
+- le bilan est présenté sur de vraies médailles dessinées en SVG, avec un ruban orange et noir aux couleurs du club.
 
-Dessous, le bilan est présenté en tableau, une ligne par médaille avec les prénoms. La signature du club et le site
-ferment le visuel. Le fond est noir, avec un halo orangé derrière l'équipe, de fines diagonales et un grain léger.
+| Médaille | Chiffre | Sous la médaille |
+| --- | --- | --- |
+| Or, au centre | 5 | champions, avec leurs prénoms |
+| Argent | 4 | vice-champions, avec leurs prénoms |
+| Bronze | 3 | médailles de bronze |
 
-Couleurs : fond `#0B0B0D`, orange `#FF5A1F`, blanc cassé `#F4F1EC`, plus de petits filets or, argent et bronze. Les
-titres et chiffres sont en Anton (SIL OFL, `@fontsource/anton`), les prénoms en Archivo, la police du site.
+La signature du club et le site sont en bas. Le script sait aussi détourer la photo d'équipe (`groupe`).
+
+Couleurs : fond noir, orange `#FF5A1F`, blanc cassé `#F4F1EC`, et or pour la victoire. Les titres et chiffres sont en
+Anton (SIL OFL, `@fontsource/anton`), les prénoms en Archivo, la police du site.
 
 ## Refaire les images
 
 ```
 npm run photos     # retouche des photos (Python : opencv, numpy, pillow)
-python3 scripts/detourage.py <chemin du modèle BiRefNet .onnx>   # détourage de la photo d'équipe
+python3 scripts/detourage.py <modèle BiRefNet .onnx> victoire   # détourage de la photo de la victoire
 npm run render     # rend les deux JPEG dans out/
 npm run studio     # aperçu et réglages dans Remotion Studio
 ```
