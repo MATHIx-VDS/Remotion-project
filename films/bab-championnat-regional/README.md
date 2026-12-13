@@ -22,12 +22,12 @@ images, remettre les photos dans `assets/photos` sous les noms utilisés dans `s
 `scripts/enhance.py` produit les versions retouchées dans `public/photos`, avec des opérations globales seulement :
 
 - débruitage léger ;
-- balance des blancs mesurée sur les zones neutres ;
-- exposition ;
-- contraste ;
-- vibrance avec les peaux protégées ;
-- hautes lumières légèrement orangées ;
-- netteté.
+- balance des blancs qui retire une teinte verte mais garde la chaleur de la salle ;
+- tons moyens plus denses et noirs profonds ;
+- blancs adoucis, pour éviter l'effet « image blanche » ;
+- saturation franche, avec les peaux protégées ;
+- étalonnage chaud orangé ;
+- netteté légère.
 
 Il n'y a aucune retouche locale ni génération : les visages, les corps et les tenues sont intacts.
 
@@ -35,9 +35,16 @@ Le carré utilise la photo d'équipe. La story l'utilise aussi, avec trois photo
 
 ## Style
 
-- Couleurs : fond `#0B0B0D`, orange `#FF5A1F`, blanc cassé `#F4F1EC`.
-- Titres en Anton (SIL OFL, `@fontsource/anton`), texte en Archivo, la police du site.
-- Effets : grain de pellicule (`public/fx/grain.png`), lignes diagonales et cadre de viseur caméra.
+Mise en page éditoriale et sobre, sur une grille alignée à gauche :
+
+- une grande photo assombrie en haut et réchauffée vers le bas ;
+- un seul filet diagonal orange ;
+- un bandeau plein pour les qualifiés ;
+- un palmarès présenté comme un tableau de résultats ;
+- trois petites pastilles or, argent et bronze comme repères ;
+- un grain très fin.
+
+Couleurs : fond `#0B0B0D`, orange `#FF5A1F`, blanc cassé `#F4F1EC`. Les titres et chiffres sont en Anton (SIL OFL, `@fontsource/anton`), le texte en Archivo, la police du site.
 
 ## Refaire les images
 
