@@ -31,20 +31,24 @@ images, remettre les photos dans `assets/photos` sous les noms utilisés dans `s
 
 Il n'y a aucune retouche locale ni génération : les visages, les corps et les tenues sont intacts.
 
-Le carré utilise la photo d'équipe. La story l'utilise aussi, avec trois photos d'action en dessous : la victoire, le coin avec les gants et le high-kick.
+Les deux formats utilisent la photo d'équipe.
 
-## Style
+## Concept : le podium
 
-Mise en page éditoriale et sobre, sur une grille alignée à gauche :
+L'équipe se tient derrière un podium à trois marches :
 
-- une grande photo assombrie en haut et réchauffée vers le bas ;
-- un seul filet diagonal orange ;
-- un bandeau plein pour les qualifiés ;
-- un palmarès présenté comme un tableau de résultats ;
-- trois petites pastilles or, argent et bronze comme repères ;
-- un grain très fin.
+| Marche | Couleur | Contenu |
+| --- | --- | --- |
+| Centre, la plus haute | orange | 5 champions et leurs prénoms |
+| Gauche | blanc cassé | 4 vice-champions et leurs prénoms |
+| Droite | bronze | 3 médailles de bronze |
 
-Couleurs : fond `#0B0B0D`, orange `#FF5A1F`, blanc cassé `#F4F1EC`. Les titres et chiffres sont en Anton (SIL OFL, `@fontsource/anton`), le texte en Archivo, la police du site.
+- Les marches ne cachent que le bas des corps, jamais les visages.
+- En haut : le titre, puis le bandeau orange des 3 qualifiés pour les championnats de France.
+- Le haut de la photo, avec les bannières publicitaires de la salle, est assombri.
+- En bas : la signature du club et le site.
+
+Couleurs : fond `#0B0B0D`, orange `#FF5A1F`, blanc cassé `#F4F1EC`, bronze `#B9773E`. Les titres et chiffres sont en Anton (SIL OFL, `@fontsource/anton`), les prénoms en Archivo, la police du site. Un grain très fin couvre l'ensemble.
 
 ## Refaire les images
 
