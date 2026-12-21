@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Vacances de Noël · Boxe Académie Brive</title>
+  <link rel="stylesheet" href="../../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="affiche.css">
+</head>
+<!--
+  Affiche « Vacances de Noël ». Une seule page pour les deux variantes et les deux formats :
+    affiche.html?v=a&f=post   variante A « Lumière dorée », post 1080×1350
+    affiche.html?v=b&f=story  variante B « Fight card », story 1080×1920
+  Le texte est exactement celui fourni par le club (rien d'ajouté).
+-->
+<body>
+  <div class="slide" id="slide">
+    <div class="bg"></div>
+    <div class="deco" id="deco"></div>
+    <div class="grain"></div>
+
+    <div class="content">
+      <header class="brand"><img src="../../assets/logo.png" alt="Boxe Académie Brive"></header>
+
+      <h1 class="title"><span class="l1">Vacances</span><span class="l2">de Noël</span></h1>
+
+      <section class="cards">
+        <article class="card">
+          <div class="ico" data-ico="gant"></div>
+          <div class="txt">
+            <h2>Boxe anglaise amateur</h2>
+            <p>Cours <b>MAINTENUS</b> pendant les vacances</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="ico" data-ico="calendrier"></div>
+          <div class="txt">
+            <h2>LadyBoxe &amp; Boxe loisir</h2>
+            <p>Uniquement le <b>mardi 22/12</b></p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="ico" data-ico="message"></div>
+          <div class="txt">
+            <h2>MMA</h2>
+            <p>Infos sur le <b>groupe WhatsApp</b></p>
+          </div>
+        </article>
+      </section>
+
+      <section class="reprise">
+        <div class="ico" data-ico="reprise"></div>
+        <div class="txt">
+          <p class="k"><b>REPRISE</b> de tous les autres cours</p>
+          <p class="date">Lundi 4 janvier 2027</p>
+        </div>
+      </section>
+
+      <footer class="outro">
+        <p>On se retrouve en 2027 🥊</p>
+        <img class="logo-bas" src="../../assets/logo.png" alt="">
+      </footer>
+    </div>
+  </div>
+
+  <script src="affiche.js"></script>
+</body>
+</html>
