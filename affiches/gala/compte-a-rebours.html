@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Le Choc des Gaillards III · compte à rebours</title>
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="gala.css">
+</head>
+<body>
+<!-- filtres de matière pour les titres : relief métal (A) et béton érodé (B) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="bevel" x="-4%" y="-8%" width="108%" height="116%" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="2.6" result="b"/>
+    <feSpecularLighting in="b" surfaceScale="5" specularConstant="1.15" specularExponent="26" lighting-color="#ffffff" result="s1"><feDistantLight azimuth="235" elevation="42"/></feSpecularLighting>
+    <feSpecularLighting in="b" surfaceScale="5" specularConstant="1.1" specularExponent="16" lighting-color="#FF8A3D" result="s2"><feDistantLight azimuth="40" elevation="28"/></feSpecularLighting>
+    <feComposite in="s1" in2="SourceAlpha" operator="in" result="s1c"/>
+    <feComposite in="s2" in2="SourceAlpha" operator="in" result="s2c"/>
+    <feComposite in="SourceGraphic" in2="s1c" operator="arithmetic" k2="1" k3=".55" result="m1"/>
+    <feComposite in="m1" in2="s2c" operator="arithmetic" k2="1" k3=".75"/>
+  </filter>
+  <filter id="erode" x="-4%" y="-8%" width="108%" height="116%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".16" numOctaves="3" seed="9" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -30 0 0 0 22.3" result="holes"/>
+    <feComposite in="SourceGraphic" in2="holes" operator="in" result="t"/>
+    <feGaussianBlur in="t" stdDeviation="1.6" result="b"/>
+    <feSpecularLighting in="b" surfaceScale="3" specularConstant=".7" specularExponent="18" lighting-color="#FFB27A" result="s"><feDistantLight azimuth="20" elevation="35"/></feSpecularLighting>
+    <feComposite in="s" in2="t" operator="in" result="sc"/>
+    <feComposite in="t" in2="sc" operator="arithmetic" k2="1" k3=".5"/>
+  </filter>
+</svg>
+
+<div class="slide compte" id="slide" data-page="compte">
+  <div class="scene" id="scene"></div>
+  <div class="grain"></div>
+  <main class="content">
+    <img class="club" src="../../assets/logo.png" alt="Boxe Académie Brive">
+    <p class="num"><span class="j metal-j">J-</span><span class="n metal" id="n">30</span></p>
+    <p class="ev"><span class="metal">Le choc des gaillards</span> <span class="iii">III</span></p>
+    <p class="ev-date"><b>27 mars 2027</b> · Brive-la-Gaillarde</p>
+  </main>
+</div>
+<script src="scene.js"></script>
+<script>
+  if (GALA.v === 'b') {
+    const e = document.querySelector('.emblem'); if (e) e.remove();
+    document.querySelectorAll('.metal').forEach((e) => { e.classList.remove('metal'); e.classList.add('beton'); });
+  }
+  // le seul réglage : le nombre de jours, ?j=30
+  const j = (new URLSearchParams(location.search).get('j') || '30').replace(/\D/g, '').slice(0, 3) || '30';
+  document.getElementById('n').textContent = j;
+  // le nombre reste dans la zone utile, même à 3 chiffres
+  document.fonts.ready.then(() => {
+    const num = document.querySelector('.num'), max = 920;
+    const w = num.scrollWidth; if (w > max) num.style.fontSize = (parseFloat(getComputedStyle(num).fontSize) * max / w) + 'px';
+  });
+</script>
+</body>
+</html>

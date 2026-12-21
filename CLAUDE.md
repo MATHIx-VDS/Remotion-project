@@ -36,9 +36,21 @@ Sportif, dur, jeune, pas ringard.
 - Toujours montrer un aperçu et proposer des variantes avant de finaliser quand c'est demandé.
 - Photos de mineurs : ne pas les pousser sur GitHub.
 
+## Gala « Le Choc des Gaillards III »
+
+- Date : samedi 27 mars 2027, à partir de 18h00
+- Lieu : Espace des 3 Provinces, Brive-la-Gaillarde
+- Organisé par la Boxe Académie Brive
+- Fédérations partenaires : FFBoxe, FF Savate, FFKMDA (logos dans ./assets/ffboxe.png, ./assets/ffsavate.png,
+  ./assets/ffkmda.png). Ne jamais redessiner ces logos : utiliser les fichiers fournis tels quels, sans les déformer.
+- C'est la 3e édition : le chiffre romain « III » fait partie de l'identité de l'événement
+- Mission : lancer la pré-communication du gala sur l'Instagram du club
+- Photo éventuelle : ./assets/photo-gala.jpg (vraie photo du club). Pas de silhouette de boxeur générée par IA.
+- Visuels : `affiches/gala/` (affiche, save the date, compte à rebours J-XX)
+
 ## Demandes à venir (garder la même charte)
 
 - Visuels sponsors : un sponsor par visuel.
 - Planning du jour en image.
-- Annonce du gala.
+- Annonce du gala : voir la section Gala ci-dessus.
 - Vœux 2027.

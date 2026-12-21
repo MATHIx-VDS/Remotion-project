@@ -1,0 +1,178 @@
+/* Gala « Le Choc des Gaillards III » — charte du club : noir profond, orange du logo, blanc ; Anton + Inter. */
+:root {
+  --orange: #E8511E;
+  --orange-2: #FF7A2F;
+  --amber: #FFB25C;
+  --paper: #F3EFE9;
+  --title: 'Anton', Impact, sans-serif;
+  --text: 'Inter', system-ui, sans-serif;
+  /* métal brossé : stries horizontales */
+  --brushed: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='700' height='320'><filter id='b'><feTurbulence type='fractalNoise' baseFrequency='0.0025 0.8' numOctaves='2' seed='4'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23b)'/></svg>");
+  /* béton : grain fin + taches */
+  --concrete: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='420'><filter id='c'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' seed='5' result='f'/><feTurbulence type='fractalNoise' baseFrequency='0.018' numOctaves='4' seed='2' result='g'/><feBlend in='f' in2='g' mode='multiply'/><feColorMatrix type='saturate' values='0'/><feComponentTransfer><feFuncR type='linear' slope='0.75' intercept='0.42'/><feFuncG type='linear' slope='0.75' intercept='0.42'/><feFuncB type='linear' slope='0.75' intercept='0.42'/></feComponentTransfer></filter><rect width='100%' height='100%' filter='url(%23c)'/></svg>");
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #000; }
+.slide {
+  position: relative; width: 1080px; height: 1350px; overflow: hidden;
+  background: #030303; color: #fff; font-family: var(--text); -webkit-font-smoothing: antialiased;
+}
+.slide.story { height: 1920px; }
+.scene, .grain, .photo { position: absolute; inset: 0; }
+.scene { z-index: 1; }
+.scene svg { display: block; }
+.photo { z-index: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.25) brightness(.55); mix-blend-mode: luminosity; opacity: .55; }
+.grain {
+  z-index: 8; pointer-events: none; mix-blend-mode: overlay; opacity: .22;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* zone de contenu : 80 px de marge ; story : 270 px en haut et en bas (interface Instagram) */
+.content { position: absolute; z-index: 5; left: 80px; right: 80px; top: 80px; bottom: 80px; display: flex; flex-direction: column; }
+.story .content { top: 270px; bottom: 270px; }
+
+.club { display: block; height: 120px; width: auto; filter: drop-shadow(0 10px 26px rgba(0, 0, 0, .7)); }
+.title { font-family: var(--title); font-weight: 400; text-transform: uppercase; line-height: .9; }
+.title span { display: block; white-space: nowrap; }
+.date { font-family: var(--title); text-transform: uppercase; line-height: .95; color: var(--orange); white-space: nowrap; }
+.hour { font-weight: 800; text-transform: uppercase; letter-spacing: .14em; white-space: nowrap; }
+.lieu { text-transform: uppercase; white-space: nowrap; }
+.lieu b { font-weight: 800; }
+.orga { font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: rgba(255, 255, 255, .62); white-space: nowrap; }
+
+/* textures de titre */
+.metal {
+  color: transparent;
+  background-image: var(--brushed), linear-gradient(180deg, #ffffff 6%, #e1e2e4 30%, #a2a5aa 46%, #3c3e42 50%, #6e4a37 53%, #c4a08a 62%, #f6eee7 78%, #9a8e86 100%);
+  background-blend-mode: soft-light, normal; background-size: 700px 320px, 100% 100%;
+  -webkit-background-clip: text; background-clip: text;
+}
+.beton {
+  color: transparent;
+  background-image: var(--concrete), linear-gradient(180deg, #fbf8f3 0%, #e2ddd5 55%, #b7b0a6 100%);
+  background-blend-mode: multiply, normal; background-size: 420px 420px, 100% 100%;
+  -webkit-background-clip: text; background-clip: text;
+}
+
+/* logos des fédérations : emplacement réservé tant que le fichier n'est pas fourni */
+.fede { display: grid; place-items: center; }
+.fede img { display: block; }
+.fede.manque::before {
+  content: 'logo ' attr(data-nom); font: 700 17px/1 var(--text); letter-spacing: .08em; text-transform: uppercase; color: #9b958e;
+}
+
+/* ================= Variante A · « Métal » : symétrique, emblème III chromé, projecteur zénithal ================= */
+.va .content { align-items: center; text-align: center; }
+.va .emblem { position: relative; margin-top: 22px; }
+.va .emblem svg { display: block; overflow: visible; }
+.va .emblem::before {
+  content: ''; position: absolute; left: 50%; top: 52%; width: 520px; height: 420px; transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(255, 140, 60, .42), rgba(232, 81, 30, .12) 60%, transparent);
+  filter: blur(10px); z-index: -1;
+}
+.va .title { margin-top: 24px; filter: url(#bevel) drop-shadow(0 14px 22px rgba(0, 0, 0, .85)); }
+.va .title .t1 { font-size: 104px; letter-spacing: .085em; padding-left: .085em; }
+.va .title .t2 { font-size: 228px; margin-top: 6px; }
+.va .when { margin-top: 30px; }
+.va .date { font-size: 116px; text-shadow: 0 0 40px rgba(232, 81, 30, .45); }
+.va .hour { font-size: 28px; margin-top: 14px; }
+.va .lieu { margin-top: 30px; font-size: 25px; letter-spacing: .07em; }
+.va .lieu span { color: rgba(255, 255, 255, .75); font-weight: 500; }
+.va .lieu span::before { content: '—'; margin: 0 .5em; color: var(--orange); }
+.va .orga { margin-top: 14px; font-size: 18px; }
+.va .fedes { margin-top: auto; display: flex; gap: 22px; }
+.va .fede {
+  width: 196px; height: 92px; border-radius: 14px; background: var(--paper);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .55), inset 0 0 0 1px rgba(255, 255, 255, .5);
+  --aire: 6200; --hmax: 70;
+}
+
+.va.story .club { height: 132px; }
+.va.story .emblem { margin-top: 34px; }
+.va.story .title { margin-top: 30px; }
+.va.story .title .t1 { font-size: 106px; }
+.va.story .title .t2 { font-size: 232px; }
+.va.story .when { margin-top: 40px; }
+.va.story .date { font-size: 132px; }
+.va.story .hour { font-size: 32px; margin-top: 18px; }
+.va.story .lieu { margin-top: 40px; font-size: 27px; }
+.va.story .lieu b, .va.story .lieu span { display: block; }
+.va.story .lieu span { margin-top: 10px; }
+.va.story .lieu span::before { content: none; }
+.va.story .orga { margin-top: 22px; font-size: 20px; }
+.va.story .fede { width: 214px; height: 104px; --aire: 7600; --hmax: 80; }
+
+/* ================= Variante B · « Béton » : asymétrique, coin de ring orange marqué III, lumière latérale ================= */
+.vb .content { align-items: flex-start; }
+.vb .club { height: 128px; }
+.vb .title { margin-top: auto; filter: url(#erode) drop-shadow(0 16px 24px rgba(0, 0, 0, .9)); }
+.vb .title .t1 { font-size: 112px; letter-spacing: .02em; width: fit-content; }
+.vb .title .t2 { font-size: 214px; margin-top: 4px; }
+.vb .when { margin-top: 36px; display: flex; flex-direction: column; }
+.vb .date { font-size: 128px; text-shadow: 0 0 46px rgba(232, 81, 30, .4); }
+.vb .hour { margin-top: 14px; font-size: 27px; padding-left: 18px; border-left: 6px solid var(--orange); line-height: 1.1; }
+.vb .lieu { margin-top: 34px; font-size: 25px; letter-spacing: .06em; line-height: 1.35; }
+.vb .lieu b, .vb .lieu span { display: block; }
+.vb .lieu span { color: rgba(255, 255, 255, .75); font-weight: 500; }
+.vb .orga { margin-top: 12px; font-size: 18px; }
+.vb .fedes {
+  margin-top: 40px; align-self: stretch; height: 104px; border-radius: 16px; background: var(--paper);
+  display: flex; align-items: center; box-shadow: 0 18px 40px rgba(0, 0, 0, .6);
+}
+.vb .fede { flex: 1 1 0; height: 100%; --aire: 6400; --hmax: 72; }
+.vb .fede + .fede { border-left: 2px solid rgba(0, 0, 0, .12); }
+
+.vb.story .club { height: 150px; }
+.vb.story .title .t1 { font-size: 120px; }
+.vb.story .title .t2 { font-size: 226px; }
+.vb.story .when { margin-top: 48px; }
+.vb.story .date { font-size: 138px; }
+.vb.story .hour { font-size: 30px; }
+.vb.story .lieu { margin-top: 44px; font-size: 28px; }
+.vb.story .orga { font-size: 20px; margin-top: 16px; }
+.vb.story .fedes { margin-top: 56px; height: 118px; }
+.vb.story .fede { --aire: 7800; --hmax: 82; }
+
+/* ================= Save the date ================= */
+.std .content { align-items: center; text-align: center; }
+.std .kicker { font-weight: 800; text-transform: uppercase; letter-spacing: .42em; padding-left: .42em; font-size: 26px; color: rgba(255, 255, 255, .9); white-space: nowrap; }
+.std .big-date { font-family: var(--title); line-height: .95; color: var(--orange); white-space: nowrap; text-shadow: 0 0 50px rgba(232, 81, 30, .45); }
+.std.va .club { height: 130px; }
+.std.va .emblem { margin-top: auto; }
+.std.va .kicker { margin-top: 64px; }
+.std.va .big-date { margin-top: 18px; font-size: 176px; margin-bottom: auto; }
+.std.vb .club { order: 3; height: 150px; margin-top: 46px; }
+.std.vb .kicker { margin-top: auto; }
+.std.vb .big-date { margin-top: 16px; font-size: 176px; }
+.std.story .club { height: 150px; }
+.std.va.story .emblem svg { width: 420px; }
+.std.story .kicker { font-size: 30px; }
+.std.story .big-date { font-size: 196px; }
+.std.vb.story .club { height: 170px; margin-top: 70px; }
+
+/* ================= Compte à rebours J-XX ================= */
+.compte .num { font-family: var(--title); line-height: .82; white-space: nowrap; }
+.compte .num .j { color: var(--orange); }
+.compte .ev { font-family: var(--title); text-transform: uppercase; line-height: .95; white-space: nowrap; }
+.compte .ev-date { font-weight: 800; text-transform: uppercase; letter-spacing: .16em; white-space: nowrap; }
+.compte .ev-date b { color: var(--orange); font-weight: 800; }
+.compte.va .content { align-items: center; text-align: center; }
+.compte.va .club { height: 120px; }
+.compte.va .kicker, .compte.vb .kicker { font-weight: 800; text-transform: uppercase; letter-spacing: .3em; font-size: 24px; color: rgba(255, 255, 255, .85); white-space: nowrap; }
+.compte.va .kicker { margin-top: auto; padding-left: .3em; }
+.compte.va .num { font-size: 400px; margin-top: auto; filter: url(#bevel) drop-shadow(0 16px 26px rgba(0, 0, 0, .9)); }
+.compte.va .ev { margin-top: 40px; font-size: 76px; filter: url(#bevel) drop-shadow(0 8px 14px rgba(0, 0, 0, .8)); }
+.compte.va .ev .iii { color: var(--orange); -webkit-text-fill-color: var(--orange); }
+.compte.va .ev-date { margin-top: 18px; font-size: 26px; margin-bottom: auto; }
+.compte.vb .content { align-items: flex-start; }
+.compte.vb .club { height: 128px; }
+.compte.vb .kicker { margin-top: auto; }
+.compte.vb .num { font-size: 420px; margin-top: auto; filter: url(#erode) drop-shadow(0 18px 26px rgba(0, 0, 0, .9)); }
+.compte.vb .ev { margin-top: 34px; font-size: 80px; filter: url(#erode) drop-shadow(0 8px 14px rgba(0, 0, 0, .8)); }
+.compte.vb .ev .iii { color: var(--orange); -webkit-text-fill-color: var(--orange); }
+.compte.vb .ev-date { margin-top: 18px; font-size: 26px; padding-left: 18px; border-left: 6px solid var(--orange); line-height: 1.1; }
+.compte.story .club { height: 150px; }
+.compte.story .kicker { font-size: 28px; }
+.compte.story .num { font-size: 480px; }
+.compte.story .ev { font-size: 90px; }
+.compte.story .ev-date { font-size: 30px; }

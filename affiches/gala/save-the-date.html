@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Le Choc des Gaillards III · save the date</title>
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="gala.css">
+</head>
+<body>
+<!-- filtres de matière pour les titres : relief métal (A) et béton érodé (B) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="bevel" x="-4%" y="-8%" width="108%" height="116%" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="2.6" result="b"/>
+    <feSpecularLighting in="b" surfaceScale="5" specularConstant="1.15" specularExponent="26" lighting-color="#ffffff" result="s1"><feDistantLight azimuth="235" elevation="42"/></feSpecularLighting>
+    <feSpecularLighting in="b" surfaceScale="5" specularConstant="1.1" specularExponent="16" lighting-color="#FF8A3D" result="s2"><feDistantLight azimuth="40" elevation="28"/></feSpecularLighting>
+    <feComposite in="s1" in2="SourceAlpha" operator="in" result="s1c"/>
+    <feComposite in="s2" in2="SourceAlpha" operator="in" result="s2c"/>
+    <feComposite in="SourceGraphic" in2="s1c" operator="arithmetic" k2="1" k3=".55" result="m1"/>
+    <feComposite in="m1" in2="s2c" operator="arithmetic" k2="1" k3=".75"/>
+  </filter>
+  <filter id="erode" x="-4%" y="-8%" width="108%" height="116%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".16" numOctaves="3" seed="9" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -30 0 0 0 22.3" result="holes"/>
+    <feComposite in="SourceGraphic" in2="holes" operator="in" result="t"/>
+    <feGaussianBlur in="t" stdDeviation="1.6" result="b"/>
+    <feSpecularLighting in="b" surfaceScale="3" specularConstant=".7" specularExponent="18" lighting-color="#FFB27A" result="s"><feDistantLight azimuth="20" elevation="35"/></feSpecularLighting>
+    <feComposite in="s" in2="t" operator="in" result="sc"/>
+    <feComposite in="t" in2="sc" operator="arithmetic" k2="1" k3=".5"/>
+  </filter>
+</svg>
+
+<div class="slide std" id="slide" data-page="std">
+  <div class="scene" id="scene"></div>
+  <div class="grain"></div>
+  <main class="content">
+    <img class="club" src="../../assets/logo.png" alt="Boxe Académie Brive">
+    <!-- A : l'emblème III en chrome, façon chiffre romain à barres -->
+    <div class="emblem" aria-label="III">
+      <svg viewBox="0 0 360 380" width="300">
+        <defs>
+          <linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffffff"/><stop offset=".28" stop-color="#d9dbde"/><stop offset=".46" stop-color="#8e9298"/>
+            <stop offset=".5" stop-color="#3f4247"/><stop offset=".6" stop-color="#b5b8bc"/><stop offset=".8" stop-color="#f4f5f6"/><stop offset="1" stop-color="#7d8086"/>
+          </linearGradient>
+          <filter id="bevelE" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+            <feGaussianBlur in="SourceAlpha" stdDeviation="3.2" result="b"/>
+            <feSpecularLighting in="b" surfaceScale="6" specularConstant="1.2" specularExponent="26" lighting-color="#fff" result="s1"><feDistantLight azimuth="235" elevation="40"/></feSpecularLighting>
+            <feSpecularLighting in="b" surfaceScale="6" specularConstant="1.2" specularExponent="14" lighting-color="#FF8A3D" result="s2"><feDistantLight azimuth="40" elevation="24"/></feSpecularLighting>
+            <feComposite in="s1" in2="SourceAlpha" operator="in" result="s1c"/>
+            <feComposite in="s2" in2="SourceAlpha" operator="in" result="s2c"/>
+            <feComposite in="SourceGraphic" in2="s1c" operator="arithmetic" k2="1" k3=".55" result="m1"/>
+            <feComposite in="m1" in2="s2c" operator="arithmetic" k2="1" k3=".8" result="m2"/>
+            <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000" flood-opacity=".85"/>
+          </filter>
+        </defs>
+        <g filter="url(#bevelE)" fill="url(#chrome)">
+          <rect x="0" y="0" width="360" height="44" rx="3"/>
+          <rect x="0" y="336" width="360" height="44" rx="3"/>
+          <rect x="40" y="62" width="68" height="256" rx="2"/>
+          <rect x="146" y="62" width="68" height="256" rx="2"/>
+          <rect x="252" y="62" width="68" height="256" rx="2"/>
+        </g>
+      </svg>
+    </div>
+    <p class="kicker">Save the date</p>
+    <p class="big-date">27.03.2027</p>
+  </main>
+</div>
+<script src="scene.js"></script>
+<script>
+  if (GALA.v === 'b') {
+    const e = document.querySelector('.emblem'); if (e) e.remove();
+    document.querySelectorAll('.metal').forEach((e) => { e.classList.remove('metal'); e.classList.add('beton'); });
+  }
+  if (GALA.v === 'a' && GALA.f === 'story') document.querySelector('.emblem svg').setAttribute('width', '420');
+  if (GALA.v === 'a' && GALA.f === 'post') document.querySelector('.emblem svg').setAttribute('width', '360');
+</script>
+</body>
+</html>
